@@ -61,6 +61,9 @@ la tapa el texto.
   turista de Barajas; `evento-daniela.webp`: de Parla a Almería.
   `evento-parto.webp`: ¡Que viene!; `evento-maletin.webp`: el maletín;
   `evento-final.webp`: noche de final.
+  Del 28-11-2026: `evento-perro`, `-nochevieja`, `-abuelo`, `-atocha`,
+  `-pedida`, `-influencer`, `-dolares`, `-despedida`, `-clon`, `-dormido`,
+  `-inspector` y `-bernabeu` (`.webp`).
 - `chat-<foto>.webp`: fotos del grupo de la flota, cuadradas (512 px):
   `chat-rueda.webp` (pinchazo, un Corolla), `chat-arbol.webp` (Paconi
   contra un árbol, un Mercedes), `chat-amanecer.webp`, `chat-planta.webp`

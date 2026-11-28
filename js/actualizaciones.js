@@ -797,6 +797,10 @@
         {
           "n": 177,
           "texto": "Doce eventos de clientes nuevos: un perro gigante, la Nochevieja en Sol, un abuelo perdido, un ejecutivo que pierde el AVE, una pedida de mano, un influencer, un turista con dólares, una despedida de soltera, un taxi clonado, un cliente dormido, un inspector y la salida de un concierto en el Bernabéu. Seis de ellos pueden regalarte un objeto para tus conductores. Sus ilustraciones llegarán pronto."
+        },
+        {
+          "n": 178,
+          "texto": "Los doce eventos nuevos ya tienen todos su ilustración."
         }
       ]
     }
