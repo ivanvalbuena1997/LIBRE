@@ -2261,7 +2261,7 @@ button.ficha-objeto:focus-visible { outline: 3px solid var(--marca); outline-off
 .nodo-boton:focus-visible { outline: 3px solid var(--marca); outline-offset: 2px; }
 .nodo-marca { position: absolute; right: -4px; bottom: -4px; display: none; width: 18px; height: 18px; border-radius: 50%; align-items: center; justify-content: center; }
 .nodo-marca .icono { display: none; width: 12px; height: 12px; stroke-width: 3; }
-.nodo-niveles { display: flex; gap: 2px; margin-top: 2px; }
+.nodo-niveles { display: flex; gap: 2px; height: 4px; margin-top: 2px; }
 .nodo-niveles i { width: 7px; height: 4px; border-radius: 2px; background: var(--tinte-neutro); }
 .nodo-niveles i.hecho { background: var(--marca); }
 .nodo-precio { font-family: var(--letra-titulo); font-weight: 800; font-size: 11px; line-height: 1.2; white-space: nowrap; }

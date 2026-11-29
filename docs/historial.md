@@ -229,3 +229,4 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 181. Cinco objetos nuevos: la Pegatina «Aceptamos Bizum», las Luces LED de colores y el Paquete de pañuelos (B), el Asiento con masaje (S+) y el Puré de J.A. (LEGENDARIO), el mejor objeto del juego contra la espera y el cansancio.
 182. Las Taquillas tienen tres niveles más: el almacén llega a 60, 80 y hasta 100 objetos (15.000, 40.000 y 100.000 €).
 183. Todas las ramas de mejoras tienen ya diez: catorce mejoras nuevas para la partida avanzada, entre ellas las Reseñas de cinco estrellas, la Parada en IFEMA, el Radio-taxi 24 horas, el Taller de chapa, la Asesoría laboral y la Academia de taxistas.
+184. El árbol de mejoras queda como una cuadrícula: las cinco ramas tienen la misma altura y cada mejora está a la par de las de las otras ramas.

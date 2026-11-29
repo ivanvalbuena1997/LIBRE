@@ -827,6 +827,10 @@
         {
           "n": 183,
           "texto": "Todas las ramas de mejoras tienen ya diez: catorce mejoras nuevas para la partida avanzada, entre ellas las Reseñas de cinco estrellas, la Parada en IFEMA, el Radio-taxi 24 horas, el Taller de chapa, la Asesoría laboral y la Academia de taxistas."
+        },
+        {
+          "n": 184,
+          "texto": "El árbol de mejoras queda como una cuadrícula: las cinco ramas tienen la misma altura y cada mejora está a la par de las de las otras ramas."
         }
       ]
     }

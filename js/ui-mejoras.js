@@ -162,7 +162,8 @@
       '<button type="button" class="nodo-boton" data-nodo="' + m.id + '" aria-label="' + ui.esc(m.nombre) +
       (m.niveles ? ', nivel ' + nivel + ' de ' + m.niveles.length : '') + '">' +
       iconoMejora(m.id) + '<span class="nodo-marca">' + ICONO_HECHO + ICONO_CANDADO + '</span></button>' +
-      htmlNiveles(m, nivel) +
+      // Sin niveles, una fila vacía del mismo alto: así todas las ramas van alineadas (Iván, 29-11-2026).
+      (m.niveles ? htmlNiveles(m, nivel) : '<span class="nodo-niveles" aria-hidden="true"></span>') +
       '<span class="nodo-precio">' + (siguiente ? eurosCorto(siguiente.precio) : 'Hecha') + '</span></li>';
   }
 
