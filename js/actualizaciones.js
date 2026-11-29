@@ -831,6 +831,10 @@
         {
           "n": 184,
           "texto": "El árbol de mejoras queda como una cuadrícula: las cinco ramas tienen la misma altura y cada mejora está a la par de las de las otras ramas."
+        },
+        {
+          "n": 185,
+          "texto": "Iconos de mejoras retocados: Propinas lleva el símbolo del euro y las que se repetían o no se entendían tienen dibujo propio (el paraguas del seguro a todo riesgo, la corona VIP, los auriculares del radio-taxi, la llave del concesionario, el spray del taller de chapa, el copo de nieve del climatizador, la bombona de GLP y los asientos de toda la flota)."
         }
       ]
     }

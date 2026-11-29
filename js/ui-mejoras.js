@@ -15,7 +15,7 @@
     callejero: '<path d="M4 5l5-2 6 2 5-2v16l-5 2-6-2-5 2z"/><path d="M9 3v16M15 5v16"/>',
     limpieza: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
     publicidad: '<path d="M3 10v4h4l8 4V6l-8 4z"/><path d="M18 9a4 4 0 0 1 0 6M7 14l1.5 5h3L10 15"/>',
-    propinas: '<circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.3c-.4-.9-1.4-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2 0 2.8 5 1.5 5 4.3 0 1.2-1.1 2-2.5 2-1.1 0-2.1-.6-2.5-1.5M12 6v1.8M12 16.2V18"/>',
+    propinas: '<circle cx="12" cy="12" r="8.5"/><path d="M15 8.6a4 4 0 1 0 0 6.8M7.5 10.8h5.5M7.5 13.2h5.5"/>',
     datafono: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/>',
     clientesFijos: '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14a5 5 0 0 1 4.5 5"/>',
     hoteles: '<path d="M4 17h16M6 17a6 6 0 0 1 12 0M12 11V8.5M10 8.5h4M3 20h18"/>',
@@ -33,13 +33,10 @@
     neumaticosAltaGama: '<circle cx="10" cy="14" r="7.5"/><circle cx="10" cy="14" r="2.8"/><path d="M10 6.5v4.7M10 16.8v4.7M2.5 14h4.7M12.8 14h4.7"/><path d="M16.5 4.5h5M19 2v5"/>',
     hibridos: '<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4M12 8.5l-2.5 4h3l-2.5 4"/>',
     // Bombona de gas (GLP).
-    glp: '<rect x="6" y="7" width="12" height="14" rx="5"/><path d="M9 7V4h6v3M12 2v2M6 13h12"/>',
+    glp: '<path d="M7 9a5 5 0 0 1 10 0v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M9.5 4.5h5M12 4.5V6M7 12h10M7 16h10"/>',
     // Climatizador bizona (Iván, 23-11-2026, con una imagen de referencia): una
     // hélice de cuatro aspas dentro de un aro abierto, con líneas de aire.
-    climatizador: '<path d="M19.2 8.2A8.5 8.5 0 1 0 19.2 15.8"/><circle cx="11.5" cy="12" r="1.3"/>' +
-      [0, 90, 180, 270].map(function (a) {
-        return '<path transform="rotate(' + a + ' 11.5 12)" d="M11.5 10.7C10.8 8.6 11.2 6.2 13 5.9c1.6-.2 2 1.6 1.1 3.1-.7 1-1.6 1.6-2.6 1.7z"/>';
-      }).join('') + '<path d="M17 5.5h4.5M2.5 18.5h4.5"/>',
+    climatizador: '<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M10 5l2 2 2-2M10 19l2-2 2 2"/>',
     // Máquina de café: una taza humeante.
     cafeCochera: '<path d="M5 10h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"/><path d="M16 12h1.5a2.5 2.5 0 0 1 0 5H16M8 3c-1 1 1 2 0 4M12 3c-1 1 1 2 0 4"/>',
     mecanico: '<path d="M15 4a4 4 0 0 0-4.5 5.5L4 16l4 4 6.5-6.5A4 4 0 0 0 20 9l-3 1-2-2 1-3z"/>',
@@ -64,15 +61,15 @@
     resenas: '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
     empresas: '<rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M7 7h1M10 7h1M7 11h1M10 11h1M7 15h1M10 15h1M17 13h1M17 17h1"/>',
     bodas: '<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 5l2-2 2 2-2 2z"/>',
-    vip: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4M15 13l1 2 1-2"/>',
+    vip: '<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/><path d="M5 19h14"/>',
     hospitales: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/>',
     ifema: '<path d="M3 20V10l9-6 9 6v10z"/><path d="M8 20v-6h8v6M3 10h18"/>',
-    radio24: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/><path d="M5 4l-2 2M19 4l2 2"/>',
+    radio24: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5h-2"/>',
     diagnostico: '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M6 12h3l2-4 2 7 2-3h3M9 21h6M12 17v4"/>',
-    asientosFlota: '<path d="M8 3h5a2 2 0 0 1 2 2v8h3a2 2 0 0 1 2 2v2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 17v4M18 17v4"/>',
-    todoRiesgo: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
-    chapa: '<path d="M4 20l6-6M14 4l6 6-4 4-6-6z"/><path d="M9 15l-2-2"/>',
-    concesionario: '<path d="M4 15l1.5-5A2 2 0 0 1 7.4 8.6h9.2a2 2 0 0 1 1.9 1.4L20 15v3h-2.5M6.5 18H4v-3"/><circle cx="8" cy="18" r="1.8"/><circle cx="16" cy="18" r="1.8"/><path d="M10 18h4M12 3v3M10.5 4.5h3"/>',
+    asientosFlota: '<path d="M11 3h3.5A1.5 1.5 0 0 1 16 4.5V10h2.5A1.5 1.5 0 0 1 20 11.5V13"/><path d="M5 7h3.5A1.5 1.5 0 0 1 10 8.5V14h2.5a1.5 1.5 0 0 1 1.5 1.5V18H6.5A1.5 1.5 0 0 1 5 16.5z"/><path d="M7 18v3M13 18v3"/>',
+    todoRiesgo: '<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 3v1M12 12v6a2 2 0 0 0 4 0"/>',
+    chapa: '<rect x="7" y="8" width="9" height="13" rx="1.5"/><path d="M9 8V5h5v3M11.5 5V3.5h2M17.5 4.5h.01M19.5 3h.01M19.5 6h.01M21 4.5h.01M7 12h9"/>',
+    concesionario: '<circle cx="7.5" cy="12" r="4"/><circle cx="7.5" cy="12" r="1.2"/><path d="M11.5 12H21M17 12v3M20 12v2"/>',
     asesoria: '<path d="M12 4v16M5 20h14M6 8h12M6 8l-3 6a3 3 0 0 0 6 0zM18 8l-3 6a3 3 0 0 0 6 0z"/>',
     academia: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>',
     incognito: '<path d="M2 11h20"/><path d="M5.5 11l1.8-6a1 1 0 0 1 1.3-.6L12 5.6l3.4-1.2a1 1 0 0 1 1.3.6l1.8 6"/><circle cx="7.5" cy="16.5" r="3"/><circle cx="16.5" cy="16.5" r="3"/><path d="M10.5 16.5c1-.7 2-.7 3 0"/>'

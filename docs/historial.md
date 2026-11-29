@@ -230,3 +230,4 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 182. Las Taquillas tienen tres niveles más: el almacén llega a 60, 80 y hasta 100 objetos (15.000, 40.000 y 100.000 €).
 183. Todas las ramas de mejoras tienen ya diez: catorce mejoras nuevas para la partida avanzada, entre ellas las Reseñas de cinco estrellas, la Parada en IFEMA, el Radio-taxi 24 horas, el Taller de chapa, la Asesoría laboral y la Academia de taxistas.
 184. El árbol de mejoras queda como una cuadrícula: las cinco ramas tienen la misma altura y cada mejora está a la par de las de las otras ramas.
+185. Iconos de mejoras retocados: Propinas lleva el símbolo del euro y las que se repetían o no se entendían tienen dibujo propio (el paraguas del seguro a todo riesgo, la corona VIP, los auriculares del radio-taxi, la llave del concesionario, el spray del taller de chapa, el copo de nieve del climatizador, la bombona de GLP y los asientos de toda la flota).
