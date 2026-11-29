@@ -36,7 +36,7 @@
     glp: '<path d="M7 9a5 5 0 0 1 10 0v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M9.5 4.5h5M12 4.5V6M7 12h10M7 16h10"/>',
     // Climatizador bizona (Iván, 23-11-2026, con una imagen de referencia): una
     // hélice de cuatro aspas dentro de un aro abierto, con líneas de aire.
-    climatizador: '<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M10 5l2 2 2-2M10 19l2-2 2 2"/>',
+    climatizador: '<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M12.0 6.4L10.2 4.6M12.0 6.4L13.8 4.6M7.2 9.2L4.7 9.9M7.2 9.2L6.5 6.7M7.2 14.8L6.5 17.3M7.2 14.8L4.7 14.1M12.0 17.6L13.8 19.4M12.0 17.6L10.2 19.4M16.8 14.8L19.3 14.1M16.8 14.8L17.5 17.3M16.8 9.2L17.5 6.7M16.8 9.2L19.3 9.9"/>',
     // Máquina de café: una taza humeante.
     cafeCochera: '<path d="M5 10h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"/><path d="M16 12h1.5a2.5 2.5 0 0 1 0 5H16M8 3c-1 1 1 2 0 4M12 3c-1 1 1 2 0 4"/>',
     mecanico: '<path d="M15 4a4 4 0 0 0-4.5 5.5L4 16l4 4 6.5-6.5A4 4 0 0 0 20 9l-3 1-2-2 1-3z"/>',
