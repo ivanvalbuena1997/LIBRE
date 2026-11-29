@@ -95,3 +95,20 @@ Con −15 % y 6 puntos, con 6 licencias se acerca a un LEGENDARIO y con
 más licencias lo pasaría (cuantos más conductores, más rinde).
 
 **Decisión de Iván (26-11-2026):** −15 % de espera y 6 puntos.
+
+## Don Ramón (29-11-2026)
+
+`SOLO=leg,ram,leg6,ram6 node tests/unicos.js 6 30` (pocas semillas: ruido).
+Frente a un B en el turno de día:
+
+| Versión | 3 licencias (pronto / tarde) | 6 licencias (pronto / tarde) |
+| --- | --- | --- |
+| Primera: solo −5 % de espera a los demás | +42 / +43 | +18 / +47 |
+| −30 % espera, +50 % propinas, −50 % bajas, sin impagos; −12 % a los demás | +92 / +91 | +91 / +115 |
+
+(Un LEGENDARIO con dos cualidades: +64 / +69 con 3 licencias.) Con la
+primera era el ÚNICO más flojo, por debajo de un LEGENDARIO, siendo la
+recompensa final del juego. **Decisión (Iván, 29-11-2026): la segunda.** El
+bot no ve la experiencia (sube a sus conductores al nivel 5 a mano) y
+mide con 3 o 6 licencias; con flotas grandes, lo que da a los demás rinde
+más.

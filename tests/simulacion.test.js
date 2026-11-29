@@ -3334,7 +3334,7 @@ prueba('La mejora final: con todo al máximo trae a Don Ramón, gratis, que ense
   const ramon = e.reserva[e.reserva.length - 1];
   e.reserva.pop();
   e.licencias[1].turnos.dia = ramon;
-  assert.ok(Math.abs(sim.factoresConductor(e, otro).espera / sinEl - 0.95) < 1e-9);
+  assert.ok(Math.abs(sim.factoresConductor(e, otro).espera / sinEl - config.conductores.unicos.maestro.dirige.efecto.espera) < 1e-9);
 });
 
 console.log(pasadas + ' pruebas correctas');

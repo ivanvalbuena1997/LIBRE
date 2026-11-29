@@ -939,7 +939,11 @@
         },
         // El viejo taxista de la introducción (Iván, 29-11-2026): llega con la
         // mejora final, «El viejo taxista vuelve» (gratis: ya la has pagado).
-        // Maestro: a los demás, −5 % de espera y un 25 % más de experiencia.
+        // Maestro: a los demás, −12 % de espera y un 25 % más de experiencia.
+        // Él, de serie: −30 % de espera, +50 % de propinas, la mitad de bajas
+        // y nadie se le va sin pagar. Iván, 29-11-2026, tras medirlo con el
+        // bot (docs/analisis-unicos.md): +90–115 € por jornada frente a un B,
+        // entre Paconi con su planta y El Pelado a doble turno.
         maestro: {
           nombre: 'Don Ramón', categoriaBase: 'L', imagen: 'imagenes/unico-maestro.webp',
           descripcion: 'El taxista que te vendió su licencia y su viejo Corolla la noche que te despidieron. Cuarenta años en la plaza. Se ha enterado de lo que has montado y vuelve, porque esto no se lo pierde.',
@@ -953,7 +957,8 @@
           gratis: true,
           baja: { prob: 0.03, jornadasMin: 1, jornadasMax: 1 },
           saludo: true,
-          dirige: { efecto: { espera: 0.95 }, experiencia: 1.25 }
+          efecto: { espera: 0.7, propina: 1.5, baja: 0.5, sinImpagos: true },
+          dirige: { efecto: { espera: 0.88 }, experiencia: 1.25 }
         }
       }
     },
@@ -2094,7 +2099,7 @@
       // las demás al máximo. Trae a Don Ramón, gratis, a tus candidatos.
       {
         id: 'leyenda', nombre: 'El viejo taxista vuelve', rama: 'final', requiereTodas: true, precio: 1000000,
-        descripcion: 'El taxista que te vendió su licencia se entera de lo que has montado y vuelve a la plaza: Don Ramón, un conductor ÚNICO, gratis. Enseña el oficio a toda la flota: los demás esperan un 5 % menos y ganan un 25 % más de experiencia.',
+        descripcion: 'El taxista que te vendió su licencia se entera de lo que has montado y vuelve a la plaza: Don Ramón, un conductor ÚNICO, gratis. Enseña el oficio a toda la flota: los demás esperan un 12 % menos y ganan un 25 % más de experiencia.',
         efecto: { unico: 'maestro' }
       }
     ]

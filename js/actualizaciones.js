@@ -839,6 +839,10 @@
         {
           "n": 186,
           "texto": "La mejora final del juego: «El viejo taxista vuelve», un millón de euros y solo con todas las demás mejoras al máximo. Don Ramón, el taxista que te vendió su licencia en la introducción, vuelve a la plaza como conductor ÚNICO, gratis, y enseña el oficio a toda tu flota."
+        },
+        {
+          "n": 187,
+          "texto": "Don Ramón, más fuerte: ahora tiene cuarenta años de oficio (menos espera, más propinas, menos bajas y nadie se le va sin pagar) y a los demás les quita un 12 % de espera."
         }
       ]
     }

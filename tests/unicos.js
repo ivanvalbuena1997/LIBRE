@@ -39,6 +39,7 @@ const LEG = { categoria: 'L', cualidad: 'simpatico', cualidad2: 'conoceCiudad' }
 const PAC = { categoria: 'L', unico: 'paconi' };
 const PEL = { categoria: 'L', unico: 'pelado' };
 const DAN = { categoria: 'L', unico: 'daniela' };
+const RAM = { categoria: 'L', unico: 'maestro' };
 // `t`: el que se mide, en el día de la 2.ª licencia. Con `noche`, el de la
 // noche (y `t` en el día; null = día vacío: El Pelado lo dobla).
 const PRUEBAS = [
@@ -57,6 +58,8 @@ const PRUEBAS = [
   { id: 'dan', nombre: 'Daniela (3 licencias)', t: DAN },
   { id: 'leg6', nombre: 'LEGENDARIO (6 licencias)', t: LEG, licencias: 6 },
   { id: 'dan6', nombre: 'Daniela (6 licencias)', t: DAN, licencias: 6 },
+  { id: 'ram', nombre: 'Don Ramón (3 licencias)', t: RAM },
+  { id: 'ram6', nombre: 'Don Ramón (6 licencias)', t: RAM, licencias: 6 },
   { id: 'dan6Pac', nombre: 'Daniela (6 licencias) con Paconi de día en la 3.ª', t: DAN, licencias: 6, paconi: true }
 ];
 // SOLO=dan,dan6 node tests/unicos.js: solo esas (y su referencia).

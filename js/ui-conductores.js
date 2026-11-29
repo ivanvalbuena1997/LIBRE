@@ -316,6 +316,13 @@
     if (u.plusKm) hab.push('<strong>Plus de kilómetros:</strong> ' + ui.euros(u.plusKm) + ' por cada km de su jornada, al cerrar la caja.');
     if (u.efecto && u.efecto.sinImpagos) hab.push('<strong>Nadie se le va sin pagar.</strong>');
     if (u.baja && !u.baja.prob) hab.push('<strong>Nunca se pone malo.</strong>');
+    // Lo suyo de serie que le favorece (Don Ramón): espera, propinas, bajas.
+    const deSerie = {};
+    Object.keys(u.efecto || {}).forEach(function (k) {
+      const v = u.efecto[k];
+      if (typeof v === 'number' && ((k === 'propina' && v > 1) || (k !== 'propina' && v < 1))) deSerie[k] = v;
+    });
+    if (Object.keys(deSerie).length && !(u.efecto.pinchazo > 1)) hab.push('<strong>Cuarenta años de oficio:</strong> ' + ui.esc(textoEfecto(deSerie)) + '.');
     if (u.dirige && u.dirige.experiencia) {
       // El maestro (Don Ramón): enseña el oficio a los demás.
       const d = u.dirige;
