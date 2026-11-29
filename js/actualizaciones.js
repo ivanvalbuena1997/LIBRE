@@ -811,6 +811,10 @@
         {
           "n": 179,
           "texto": "Las caras encajan con los nombres: Mamadou sale con cara de hombre negro, Mei con rasgos asiáticos e Ionuț nunca con cara de hombre negro. Si ya tenías alguno con una cara que no encajaba, se la cambia al abrir la partida."
+        },
+        {
+          "n": 180,
+          "texto": "Ionuț se llama ahora Bogdan, un nombre rumano más fácil de leer. Los Ionuț que ya tengas en tu flota conservan su nombre."
         }
       ]
     }

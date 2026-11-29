@@ -817,9 +817,10 @@
         // Fátima; las que ya se llamaban Daniela lo conservan) y entran
         // nombres de fuera, como en el taxi de verdad.
         // `caras`: solo esas (Mamadou: hombres negros; Mei: rasgos asiáticos);
-        // `sinCaras`: todas menos esas (Ionuț, sin las de hombres negros).
+        // `sinCaras`: todas menos esas (Bogdan, sin las de hombres negros).
+        // Bogdan era Ionuț hasta el 29-11-2026 (los que ya se llamaban así lo conservan).
         // Iván, 29-11-2026: que la cara encaje con el nombre.
-        { nombre: 'Ionuț', sinCaras: ['h18', 'h20', 'h24', 'h26'], sexo: 'h', edad: 'media', piel: 1, cara: 'cuadrada', pelo: 'corto', colorPelo: 'castano', gafas: null, barba: 'barba', ropa: 4 },
+        { nombre: 'Bogdan', sinCaras: ['h18', 'h20', 'h24', 'h26'], sexo: 'h', edad: 'media', piel: 1, cara: 'cuadrada', pelo: 'corto', colorPelo: 'castano', gafas: null, barba: 'barba', ropa: 4 },
         { nombre: 'Mamadou', caras: ['h18', 'h20', 'h24', 'h26'], sexo: 'h', edad: 'joven', piel: 4, cara: 'alargada', pelo: 'rizado', colorPelo: 'negro', gafas: null, barba: 'perilla', ropa: 5 },
         { nombre: 'Mei', caras: ['m02', 'm06', 'm17'], sexo: 'm', edad: 'media', piel: 2, cara: 'redonda', pelo: 'largo', colorPelo: 'negro', gafas: 'redondas', barba: null, ropa: 3, pendientes: true }
       ],

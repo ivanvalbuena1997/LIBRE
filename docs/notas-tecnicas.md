@@ -110,7 +110,7 @@ nombra sin decir en qué archivo están: búscalas con grep.
   `Libre.retratos.svg()`, que da `<img class="retrato-cara">`. Los avisos
   llevan `retrato: caraDe(t)`. La migración 38 → 39 da cara
   (`asignarCara()`) a conductores, candidatos y despedidos.
-- Personajes (`config.conductores.personajes`, 35 desde el 26-11-2026: Daniela pasó a ser Fátima y entraron Ionuț, Mamadou y Mei): el
+- Personajes (`config.conductores.personajes`, 35 desde el 26-11-2026: Daniela pasó a ser Fátima y entraron Ionuț (Bogdan desde el 29-11-2026), Mamadou y Mei): el
   índice es el retrato que guarda cada conductor, así que los nuevos van
   siempre al final. Piezas en `js/retratos.js`: además de cara, pelo, gafas
   y barba, `gafas: 'sol'`, `gorra` (color de ropa 1–6), `cuello`

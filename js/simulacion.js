@@ -1727,7 +1727,7 @@
   /*
    * Cara al azar de su sexo, sin repetir las de la flota. Con `personaje`
    * (Iván, 29-11-2026), las que encajan con su nombre (`caras` o, al revés,
-   * `sinCaras` del personaje: Mamadou, Mei, Ionuț); si están todas cogidas,
+   * `sinCaras` del personaje: Mamadou, Mei, Bogdan); si están todas cogidas,
    * cualquiera libre de su sexo, para no atascarse.
    */
   function carasDePersonaje(p, sexo) {

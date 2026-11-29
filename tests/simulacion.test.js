@@ -3281,13 +3281,13 @@ prueba('Grupo: si llega El Pelado con Paconi en la flota (o al revés), se pican
   assert.ok(suyos.length >= 4, 'el pique, entre los dos');
 });
 
-prueba('Caras: Mamadou y Mei con caras que encajan, Ionuț sin las de hombres negros; se corrigen al cargar', function () {
+prueba('Caras: Mamadou y Mei con caras que encajan, Bogdan sin las de hombres negros; se corrigen al cargar', function () {
   const c = config.conductores;
   const idx = function (n) { return c.personajes.findIndex(function (p) { return p.nombre === n; }); };
   const e = sim.crearEstadoInicial(0);
   for (let i = 0; i < 30; i++) {
     e.azar = 1000 + i;
-    ['Mamadou', 'Mei', 'Ionuț'].forEach(function (n) {
+    ['Mamadou', 'Mei', 'Bogdan'].forEach(function (n) {
       const p = c.personajes[idx(n)];
       const cara = sim.sortearCara(e, p.sexo, {}, p);
       if (p.caras) assert.ok(p.caras.indexOf(cara) !== -1, n + ' ' + cara);

@@ -258,7 +258,7 @@
       if (estado.lluvia && !estado.lluvia.tipo) estado.lluvia.tipo = 'chubasco';
     },
     // 45 → 46: la cara encaja con el nombre (Iván, 29-11-2026): Mamadou, Mei
-    // e Ionuț que tuvieran una que no, reciben otra (también candidatos y despedidos).
+    // e Ionuț (hoy Bogdan) que tuvieran una que no, reciben otra (también candidatos y despedidos).
     45: function (estado) {
       const sim = Libre.sim;
       sim.todosLosConductores(estado).forEach(function (x) { sim.corregirCara(estado, x.t); });
