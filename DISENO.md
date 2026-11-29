@@ -340,7 +340,7 @@ Tres objetos no son un factor y no tienen tope: la **Cámara de seguridad** deja
 ### 5.7 Objetos y almacén
 
 - **Encontrarlos:** cada carrera de un conductor tiene un 0,9 % de dar un objeto (más según su categoría; hasta el 19-11-2026, un 1,2 %: un jugador de final de partida se quejó de que salían demasiados). Medido: con 1 conductor B sale uno cada ~5 jornadas (~7 por hora de juego); con 7 conductores, ~35 por hora; con 20 de categorías altas y Jornada larga 5, ~160 por hora (antes ~218). Tú no encuentras. Se sortea la categoría con los pesos de la tabla de arriba y, dentro de ella, el objeto. Sale un aviso con su retrato.
-- **Almacén:** guarda 10 objetos sin equipar (hasta 40 con Taquillas). Si está lleno, lo encontrado espera en una **bandeja** hasta que vendes algo: nada se vende solo.
+- **Almacén:** guarda 10 objetos sin equipar (hasta 100 con Taquillas). Si está lleno, lo encontrado espera en una **bandeja** hasta que vendes algo: nada se vende solo.
 - **Equipar:** desde la ficha de cada conductor, en sus huecos, sin repetir objeto. Quitarlo lo devuelve al almacén.
 - **Vender:** B 20 €, A 50 €, S 150 €, S+ 400 €, LEGENDARIO 1.200 € (Iván, 18-11-2026; antes, 40 / 120 / 400 / 1.200 / 4.000 €, y vender ganaba a equipar). Entra en la caja como «Venta de objetos».
 - **Frase:** cada objeto tiene su chiste (Iván, 18-11-2026), que sale en su panel del Almacén.
@@ -479,7 +479,7 @@ Cinco ramas, y cada una es una cadena (Iván, 18-11-2026): solo la primera no pi
 | --- | --- | --- |
 | Sacudir esterillas (5 niveles) | 450 / 720 / 990 / 1.350 / 1.800 € | Cada conductor encuentra de 0,50–2 € a 3–8 € al acabar su turno |
 | Jornada larga (5 niveles) | 500 / 700 / 1.000 / 1.400 / 1.900 € | El día dura 10, 20, 30, 45 y 60 s más |
-| Taquillas (3 niveles) | 600 / 1.800 / 4.500 € | Almacén de 20, 30 y 40 objetos |
+| Taquillas (6 niveles) | 600 / 1.800 / 4.500 / 15.000 / 40.000 / 100.000 € | Almacén de 20, 30, 40, 60, 80 y 100 objetos (los tres últimos, desde el 29-11-2026) |
 | Curso gestión de zonas | 2.000 € | Los conductores van cada hora a la zona que más deja |
 | Máquina de café en la cochera (2 niveles) | 2.200 / 3.300 € | Cansancio (23-11-2026): descansos un 22 % y luego un 38 % más cortos (unos 23 y 18,5 min; Iván subió 5 puntos cada nivel el mismo día, antes 25 y 20 min) para toda la flota, tú incluido. Va entre el Curso de zonas y RRHH (al final de la rama costaría más de 25.000 €), así que RRHH la pide antes |
 | Departamento de RRHH (5 niveles) | 2.500 / 3.500 / 6.000 / 10.000 / 15.000 € | Candidatos de mejor categoría: los B bajan del 65 % al 55, 45, 35, 25 y 15 %; los LEGENDARIOS suben del 0,5 % al 1, 2, 3, 5 y 8 %. Al comprar un nivel salen candidatos nuevos |

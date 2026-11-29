@@ -1163,7 +1163,7 @@ prueba('el almacén guarda 10 objetos y «Taquillas» lo amplía por niveles', f
     assert.ok(comprarConRequisitos(e, 'taquillas').ok);
     assert.strictEqual(sim.capacidadAlmacen(e), 10 + n.efecto.almacen, 'nivel ' + (i + 1));
   });
-  assert.strictEqual(sim.capacidadAlmacen(e), 40);
+  assert.strictEqual(sim.capacidadAlmacen(e), 100);
 });
 
 prueba('Deflectores de viento: barata, abre Vehículo y baja las bajas, con tope', function () {

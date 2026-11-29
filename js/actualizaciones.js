@@ -819,6 +819,10 @@
         {
           "n": 181,
           "texto": "Cinco objetos nuevos: la Pegatina «Aceptamos Bizum», las Luces LED de colores y el Paquete de pañuelos (B), el Asiento con masaje (S+) y el Puré de J.A. (LEGENDARIO), el mejor objeto del juego contra la espera y el cansancio."
+        },
+        {
+          "n": 182,
+          "texto": "Las Taquillas tienen tres niveles más: el almacén llega a 60, 80 y hasta 100 objetos (15.000, 40.000 y 100.000 €)."
         }
       ]
     }

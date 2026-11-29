@@ -1928,7 +1928,11 @@
         niveles: [
           { precio: 600, descripcion: 'Almacén de 20 objetos.', efecto: { almacen: 10 } },
           { precio: 1800, descripcion: 'Almacén de 30 objetos.', efecto: { almacen: 20 } },
-          { precio: 4500, descripcion: 'Almacén de 40 objetos.', efecto: { almacen: 30 } }
+          { precio: 4500, descripcion: 'Almacén de 40 objetos.', efecto: { almacen: 30 } },
+          // Iván, 29-11-2026: en una partida avanzada 40 se quedaban cortos.
+          { precio: 15000, descripcion: 'Almacén de 60 objetos.', efecto: { almacen: 50 } },
+          { precio: 40000, descripcion: 'Almacén de 80 objetos.', efecto: { almacen: 70 } },
+          { precio: 100000, descripcion: 'Almacén de 100 objetos.', efecto: { almacen: 90 } }
         ]
       },
       {

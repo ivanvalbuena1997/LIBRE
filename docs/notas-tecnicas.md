@@ -136,7 +136,7 @@ nombra sin decir en qué archivo están: búscalas con grep.
   categoría por pesos y objeto al azar dentro de ella), con aviso y sin ir
   al ticket; tú no encuentras. Van al almacén
   (`estado.objetos`, como mucho `capacidadAlmacen()` sin equipar: 10, y
-  hasta 40 con la mejora «Taquillas» de Conductores y jornada) y, si está
+  hasta 100 con la mejora «Taquillas», 6 niveles, de Conductores y jornada) y, si está
   lleno, a `estado.bandeja` hasta que vendas algo (nada se vende solo).
   `combinarObjetos(estado, id, elegidos)` cambia
   `cuantosParaCombinar(categoría)` sin equipar de una categoría
