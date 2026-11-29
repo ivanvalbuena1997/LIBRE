@@ -208,7 +208,7 @@
   function icono(nombre, clase) {
     const archivo = archivoIcono(nombre);
     if (archivo) {
-      return '<img class="icono icono-dibujo ' + (clase || '') + '" src="iconos/' + archivo + '" alt="" width="48" height="48" draggable="false">';
+      return '<img class="icono icono-dibujo ' + (clase || '') + '" src="iconos/' + archivo + '" alt="" width="48" height="48" draggable="false" onerror="this.style.visibility=\'hidden\'">';
     }
     return '<svg class="icono ' + (clase || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICONOS[nombre] || '') + '</svg>';
   }

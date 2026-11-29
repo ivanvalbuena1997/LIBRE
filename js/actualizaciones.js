@@ -815,6 +815,10 @@
         {
           "n": 180,
           "texto": "Ionuț se llama ahora Bogdan, un nombre rumano más fácil de leer. Los Ionuț que ya tengas en tu flota conservan su nombre."
+        },
+        {
+          "n": 181,
+          "texto": "Cinco objetos nuevos: la Pegatina «Aceptamos Bizum», las Luces LED de colores y el Paquete de pañuelos (B), el Asiento con masaje (S+) y el Puré de J.A. (LEGENDARIO), el mejor objeto del juego contra la espera y el cansancio. Sus dibujos llegarán pronto."
         }
       ]
     }
