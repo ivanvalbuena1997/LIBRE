@@ -3306,5 +3306,36 @@ prueba('Caras: Mamadou y Mei con caras que encajan, Bogdan sin las de hombres ne
   assert.ok(c.personajes[idx('Mamadou')].caras.indexOf(m.licencias[0].turnos.noche.cara) !== -1);
 });
 
+prueba('La mejora final: con todo al máximo trae a Don Ramón, gratis, que enseña a los demás', function () {
+  const e = flotaDe(2);
+  e.dinero = 1e9;
+  const final = config.mejoras.find(function (m) { return m.requiereTodas; });
+  assert.ok(final && final.precio === 1000000);
+  assert.ok(sim.faltaParaMejora(e, final).todas > 0, 'sin todo, no');
+  assert.ok(!sim.comprarMejora(e, final.id).ok);
+  config.mejoras.forEach(function (m) {
+    if (m.requiereTodas) return;
+    e.mejoras[m.id] = m.niveles ? m.niveles.length : 1;
+  });
+  e.empresa = e.empresa || { nombre: 'Prueba', jornada: 0 };
+  assert.strictEqual(sim.faltaParaMejora(e, final), null);
+  const antes = e.dinero;
+  assert.ok(sim.comprarMejora(e, final.id).ok);
+  assert.strictEqual(e.dinero, antes - final.precio);
+  const i = e.candidatos.findIndex(function (c) { return c.unico === 'maestro'; });
+  assert.ok(i !== -1, 'Don Ramón, entre los candidatos');
+  assert.strictEqual(sim.precioCandidato(e.candidatos[i]), 0, 'gratis');
+  const otro = e.licencias[0].turnos.noche;
+  const sinEl = sim.factoresConductor(e, otro).espera;
+  const dinero = e.dinero;
+  assert.ok(sim.contratarAReserva(e, i).ok);
+  assert.strictEqual(e.dinero, dinero, 'no cuesta nada');
+  // En la reserva no dirige: con turno, sí.
+  const ramon = e.reserva[e.reserva.length - 1];
+  e.reserva.pop();
+  e.licencias[1].turnos.dia = ramon;
+  assert.ok(Math.abs(sim.factoresConductor(e, otro).espera / sinEl - 0.95) < 1e-9);
+});
+
 console.log(pasadas + ' pruebas correctas');
 

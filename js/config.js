@@ -936,6 +936,24 @@
           paga: 25,
           // Cuida de su hermano Álvaro: ese día no viene y no dirige.
           baja: { prob: 0.08, jornadasMin: 1, jornadasMax: 1, texto: 'Hoy no puedo, cuido de Álvaro.' }
+        },
+        // El viejo taxista de la introducción (Iván, 29-11-2026): llega con la
+        // mejora final, «El viejo taxista vuelve» (gratis: ya la has pagado).
+        // Maestro: a los demás, −5 % de espera y un 25 % más de experiencia.
+        maestro: {
+          nombre: 'Don Ramón', categoriaBase: 'L', imagen: 'imagenes/unico-maestro.webp',
+          descripcion: 'El taxista que te vendió su licencia y su viejo Corolla la noche que te despidieron. Cuarenta años en la plaza. Se ha enterado de lo que has montado y vuelve, porque esto no se lo pierde.',
+          frases: [
+            'Cuarenta años en la plaza, chaval. Cuarenta.',
+            'Esta calle antes era de doble sentido.',
+            'El taxímetro no miente. El cliente, a veces.',
+            'Al jefe lo subí yo una noche de lluvia.',
+            'Por Embajadores se llega antes. Hazme caso.'
+          ],
+          gratis: true,
+          baja: { prob: 0.03, jornadasMin: 1, jornadasMax: 1 },
+          saludo: true,
+          dirige: { efecto: { espera: 0.95 }, experiencia: 1.25 }
         }
       }
     },
@@ -1642,6 +1660,11 @@
         { id: 'amanecer', foto: 'amanecer', lineas: [['c1', 'Esto no lo ve un oficinista.']] },
         { id: 'videojuego', lineas: [['c1', 'Un niño me ha preguntado si el taxímetro es un videojuego.'], ['c2', 'Lo es si llevas racha.']] },
         { id: 'sospechoso', lineas: [['c1', 'Hoy no ha llovido, no ha pinchado nadie y no me ha vomitado nadie.'], ['c2', 'Sospechoso. 🤔']] },
+        // Don Ramón, el viejo taxista (Iván, 29-11-2026).
+        { id: 'llegaMaestro', cuando: 'llega:maestro', lineas: [['maestro', 'Buenos días, chavales. Vuelvo a la plaza. Al jefe le enseñé yo el oficio.'], ['c1', '¡Bienvenido, maestro! 🙌'], ['tu', 'Bienvenido a casa, Don Ramón.']] },
+        { id: 'maestroAtajo', requiere: ['maestro'], lineas: [['maestro', 'Hoy os enseño un atajo por Embajadores, chavales.'], ['c1', '¿Otro?'], ['maestro', 'Este es bueno de verdad.']] },
+        { id: 'maestroCaja', requiere: ['maestro'], lineas: [['maestro', 'Al jefe lo subí yo una noche de lluvia. Llevaba una caja de cartón y cara de funeral.'], ['c1', '¿Y ahora?'], ['maestro', 'Ahora me paga él a mí. La vida, chaval.']] },
+        { id: 'maestroPaconi', requiere: ['maestro', 'paconi'], lineas: [['paconi', 'Don Ramón, ¿usted conoció Madrid sin la M-30?'], ['maestro', 'Conocí Madrid sin semáforos, chico.'], ['paconi', 'Engañoso.']] },
         // Iván, 27-11-2026.
         { id: 'cucarachos', lineas: [['c1', 'Cada vez más cucarachos 🤮…'], ['c2', 'Últimamente contratan a cualquiera.']] },
         { id: 'emt', lineas: [['c1', 'Los de la EMT me la tienen jurada, ¡casi me da!'], ['c2', 'Putos rectángulos, siempre jodiendo.']] },
@@ -2066,6 +2089,13 @@
         id: 'academia', nombre: 'Academia de taxistas', rama: 'jornada', requiere: 'cazatalentos', precio: 150000,
         descripcion: 'Formación para todos: tus conductores ganan un 25 % más de experiencia.',
         efecto: { experiencia: 1.25 }
+      },
+      // La mejora final (Iván, 29-11-2026): debajo del árbol, solo con todas
+      // las demás al máximo. Trae a Don Ramón, gratis, a tus candidatos.
+      {
+        id: 'leyenda', nombre: 'El viejo taxista vuelve', rama: 'final', requiereTodas: true, precio: 1000000,
+        descripcion: 'El taxista que te vendió su licencia se entera de lo que has montado y vuelve a la plaza: Don Ramón, un conductor ÚNICO, gratis. Enseña el oficio a toda la flota: los demás esperan un 5 % menos y ganan un 25 % más de experiencia.',
+        efecto: { unico: 'maestro' }
       }
     ]
   };

@@ -12,7 +12,8 @@ la tapa el texto.
 - `unico-<id>.webp`: retrato de cada conductor ÚNICO
   (`config.conductores.unicos.<id>.imagen`), cuadrado, 256 × 256 (se ve en
   círculos de 36 a 88 px). `unico-paconi.webp`: Paconi; `unico-pelado.webp`: El Pelado;
-  `unico-daniela.webp`: Daniela.
+  `unico-daniela.webp`: Daniela;
+  `unico-maestro.webp`: Don Ramón, recortado de `intro-2.webp`.
 - `caras/`: retratos ilustrados de los conductores normales (256 × 256),
   recortados de hojas de 3 × 3 que genera Iván: `h01`… hombres, `m01`…
   mujeres (`config.conductores.caras`). Para añadir más: recortarlas y

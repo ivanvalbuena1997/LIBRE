@@ -506,6 +506,8 @@ Cinco ramas, y cada una es una cadena (Iván, 18-11-2026): solo la primera no pi
 | Taller y seguros | Asesoría laboral | 80.000 € | Finiquitos a mitad de precio |
 | Conductores y jornada | Academia de taxistas | 150.000 € | Los conductores ganan un 25 % más de experiencia |
 
+**La mejora final: «El viejo taxista vuelve»** (Iván, 29-11-2026). Debajo de las cinco ramas, unida a todas, con borde dorado y la cara de Don Ramón (en gris mientras está bloqueada). **1.000.000 €** y solo se puede comprar con **todas las demás mejoras al máximo**. Trae a **Don Ramón**, el taxista de la introducción que te vendió su licencia y su Corolla, como conductor ÚNICO **gratis** (sale el primero entre los candidatos y queda en tu agenda). Rinde como un LEGENDARIO, sin topes, y **enseña el oficio**: mientras tiene turno, los demás conductores esperan un 5 % menos y ganan un 25 % más de experiencia. Se pone malo en el 3 % de sus turnos (una jornada). Su llegada se celebra en el grupo de la flota y tiene sus conversaciones (el atajo por Embajadores, la noche que te subió con la caja de cartón, y una con Paconi). Retrato recortado de la segunda escena de la introducción.
+
 ---
 
 ### 5.10 Historia y personajes guía (Iván, 25-11-2026; en construcción)

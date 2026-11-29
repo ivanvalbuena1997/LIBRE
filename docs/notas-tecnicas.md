@@ -821,3 +821,12 @@ nombra sin decir en qué archivo están: búscalas con grep.
   `finiquito` (lo usa `costeDespido(t, estado)`; sin `estado`, sin mejoras)
   y `experiencia` (multiplica `niveles.porCarrera` en
   `terminarCarreraConductor()`). Iconos en `ICONOS_MEJORA`.
+- La mejora final (Iván, 29-11-2026): `leyenda`, `rama: 'final'` (fuera de
+  `ramasMejoras`), `requiereTodas` (`faltaParaMejora()` exige todas las
+  demás al máximo) y `efecto.unico` (al comprarla, `comprarMejora()` pone al
+  ÚNICO en la agenda y entre los candidatos). Don Ramón (`unicos.maestro`):
+  `gratis` (`precioCandidato()` da 0), `saludo` (`pistaLlegaUnico()` deja
+  'llega:maestro' al contratarle) y `dirige: { efecto, experiencia }` (el
+  efecto entra en `aportesConductor()`; la experiencia multiplica la de los
+  demás en `terminarCarreraConductor()`). En el árbol, `htmlFinal()` y
+  `iconoMejora()` enseña la cara del ÚNICO que trae.

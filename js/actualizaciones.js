@@ -835,6 +835,10 @@
         {
           "n": 185,
           "texto": "Iconos de mejoras retocados: Propinas lleva el símbolo del euro y las que se repetían o no se entendían tienen dibujo propio (el paraguas del seguro a todo riesgo, la corona VIP, los auriculares del radio-taxi, la llave del concesionario, el spray del taller de chapa, el copo de nieve del climatizador, la bombona de GLP y los asientos de toda la flota)."
+        },
+        {
+          "n": 186,
+          "texto": "La mejora final del juego: «El viejo taxista vuelve», un millón de euros y solo con todas las demás mejoras al máximo. Don Ramón, el taxista que te vendió su licencia en la introducción, vuelve a la plaza como conductor ÚNICO, gratis, y enseña el oficio a toda tu flota."
         }
       ]
     }

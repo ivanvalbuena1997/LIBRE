@@ -400,6 +400,14 @@
    * ({ sociedad: true }). La interfaz y el bot lo leen de aquí.
    */
   function faltaParaMejora(estado, mejora) {
+    // La final: todas las demás al máximo (Iván, 29-11-2026).
+    if (mejora.requiereTodas) {
+      const falta = cfg().mejoras.filter(function (x) {
+        return x !== mejora && !x.requiereTodas && nivelMejora(estado, x.id) < (x.niveles ? x.niveles.length : 1);
+      });
+      if (falta.length) return { todas: falta.length, texto: 'todas las mejoras al máximo (te faltan ' + falta.length + ')' };
+      return null;
+    }
     if (mejora.requiere && !nivelMejora(estado, mejora.requiere)) {
       return { mejora: mejora.requiere, texto: buscarMejora(mejora.requiere).nombre };
     }
@@ -449,6 +457,12 @@
     // Con mejores probabilidades de candidatos, salen otros nuevos al momento.
     const e = mejora.niveles ? mejora.niveles[siguiente.nivel - 1].efecto : mejora.efecto;
     if (e.pesosCandidatos) sortearCandidatos(estado);
+    // Trae a un ÚNICO (la mejora final): a tu agenda y el primero de los candidatos.
+    if (e.unico) {
+      const h = estado.historia;
+      if (h && h.agenda && h.agenda.indexOf(e.unico) === -1) h.agenda.push(e.unico);
+      ofrecerUnico(estado, e.unico);
+    }
     return exito(mejora.nombre + (mejora.niveles ? ' nivel ' + siguiente.nivel : '') + ': hecho.');
   }
 
@@ -748,6 +762,7 @@
    */
   function pistaLlegaUnico(estado, t) {
     const u = unicoDe(t);
+    if (u && u.saludo) { pistaChat(estado, 'llega:' + t.unico, null); return; }
     if (!u || !(u.incompatibles || []).length) return;
     const hay = (u.incompatibles || []).some(function (i) { return unicoEnFlota(estado, i.id || i); });
     if (hay) pistaChat(estado, 'llega:' + t.unico, null);
@@ -1812,6 +1827,7 @@
   /* Lo que cuesta contratar a un candidato (según su categoría). */
   function precioCandidato(candidato) {
     // Un ÚNICO que se ofrece en un evento puede venir con descuento (hasta el cierre).
+    if (candidato.unico && buscarUnico(candidato.unico) && buscarUnico(candidato.unico).gratis) return 0;
     return (buscarCategoria(candidato.categoria) || cfg().categorias[0]).contratar * (1 - (candidato.descuento || 0));
   }
 
@@ -3578,7 +3594,9 @@
     turno.facturado = (turno.facturado || 0) + cobrado;
     apuntarFacturado(estado, turno, cobrado);
     // Academia de taxistas (29-11-2026): más experiencia por carrera.
-    ganarExperiencia(estado, resumen, turno, cfg().conductores.niveles.porCarrera * modificadores(estado).experiencia);
+    // Y un ÚNICO que enseña (Don Ramón, con `dirige.experiencia`), a los demás.
+    const maestros = quienesDirigen(estado).reduce(function (f, x) { return x.t === turno ? f : f * (x.u.dirige.experiencia || 1); }, 1);
+    ganarExperiencia(estado, resumen, turno, cfg().conductores.niveles.porCarrera * modificadores(estado).experiencia * maestros);
     ganarExperienciaPersonaje(estado, resumen, cfg().personaje.experiencia.carreraConductor);
     hallazgo(estado, resumen, turno);
   }

@@ -2247,6 +2247,19 @@ button.ficha-objeto:focus-visible { outline: 3px solid var(--marca); outline-off
   border: 1.5px solid var(--linea); font-size: 11px; font-weight: 800; line-height: 1.3; white-space: nowrap;
   overflow: hidden; text-overflow: ellipsis;
 }
+.arbol-rama { padding-bottom: 14px; }
+.arbol-rama::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 3px; height: 14px; margin-left: -1.5px; background: var(--linea); }
+/* La mejora final, debajo: una barra une las cinco ramas y baja hasta ella. */
+.arbol-final { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; }
+.arbol-final::before { content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 3px; border-radius: 2px; background: var(--linea); }
+.arbol-final ol { list-style: none; margin: 0; padding: 0; }
+.nodo--final .nodo-boton { width: 72px; height: 72px; border-width: 3px; border-color: var(--medalla-oro); }
+.nodo--final .nodo-boton > .icono { width: 34px; height: 34px; }
+.arbol-final .nodo--final[data-nodo-estado] .nodo-boton { border-color: var(--medalla-oro); background: var(--rango-oro-tinte); padding: 2px; }
+.mejora-cara { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.arbol-final .nodo--final[data-nodo-estado="bloqueada"] .mejora-cara { filter: grayscale(0.85); opacity: 0.75; }
+.mejora-icono .mejora-cara { display: block; }
+.arbol-final-nombre { margin-top: var(--esp-1); font-size: var(--t-mini); font-weight: 800; color: var(--tinta-suave); }
 .arbol-rama ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; }
 .nodo { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding-top: 14px; width: 100%; }
 /* La línea que lo une con el anterior de su rama (o con el nombre de la rama). */

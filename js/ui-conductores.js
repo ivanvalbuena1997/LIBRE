@@ -316,7 +316,12 @@
     if (u.plusKm) hab.push('<strong>Plus de kilómetros:</strong> ' + ui.euros(u.plusKm) + ' por cada km de su jornada, al cerrar la caja.');
     if (u.efecto && u.efecto.sinImpagos) hab.push('<strong>Nadie se le va sin pagar.</strong>');
     if (u.baja && !u.baja.prob) hab.push('<strong>Nunca se pone malo.</strong>');
-    if (u.dirige) {
+    if (u.dirige && u.dirige.experiencia) {
+      // El maestro (Don Ramón): enseña el oficio a los demás.
+      const d = u.dirige;
+      hab.push('<strong>El maestro:</strong> enseña el oficio a toda la flota: los demás conductores esperan un ' + pct(1 - d.efecto.espera) +
+        ' menos y ganan un ' + pct(d.experiencia - 1) + ' más de experiencia.');
+    } else if (u.dirige) {
       const d = u.dirige;
       if (d.efecto && d.efecto.espera) hab.push('<strong>Segunda jefa:</strong> los demás conductores esperan un ' + pct(1 - d.efecto.espera) + ' menos entre carreras.');
       if (d.porcentaje) hab.push('<strong>Las cuentas claras:</strong> los conductores se quedan ' + Math.round(d.porcentaje * 100) + ' puntos menos de cada carrera.');
@@ -353,7 +358,9 @@
     if (u.kmExtra) deb.push('Hace un ' + pct(u.kmExtra) + ' más de km: vuelve en vacío de los viajes largos y usa el coche para lo suyo.');
     if (u.efecto && u.efecto.pinchazo > 1) deb.push('Sufre un ' + pct(u.efecto.pinchazo - 1) + ' más de pinchazos.');
     if (u.baja && u.baja.prob && u.baja.texto) deb.push('El ' + pct(u.baja.prob) + ' de las jornadas no viene («' + ui.esc(u.baja.texto) + '») y ese día no dirige.');
-    else if (u.baja && u.baja.prob) deb.push('Se pone malo en el ' + pct(u.baja.prob) + ' de sus turnos (bajas de ' + u.baja.jornadasMin + '–' + u.baja.jornadasMax + ' jornadas).');
+    else if (u.baja && u.baja.prob) deb.push('Se pone malo en el ' + pct(u.baja.prob) + ' de sus turnos (bajas de ' +
+      (u.baja.jornadasMin === u.baja.jornadasMax ? u.baja.jornadasMin + (u.baja.jornadasMin === 1 ? ' jornada' : ' jornadas')
+        : u.baja.jornadasMin + '–' + u.baja.jornadasMax + ' jornadas') + ').');
     if (u.sinIncognito) deb.push('Nunca trabaja de incógnito.');
     (u.incompatibles || []).forEach(function (i) {
       const v = Libre.sim.buscarUnico(i.id || i);

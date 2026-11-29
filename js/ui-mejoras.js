@@ -75,6 +75,10 @@
     incognito: '<path d="M2 11h20"/><path d="M5.5 11l1.8-6a1 1 0 0 1 1.3-.6L12 5.6l3.4-1.2a1 1 0 0 1 1.3.6l1.8 6"/><circle cx="7.5" cy="16.5" r="3"/><circle cx="16.5" cy="16.5" r="3"/><path d="M10.5 16.5c1-.7 2-.7 3 0"/>'
   };
   function iconoMejora(id) {
+    // La final lleva la cara de Don Ramón, el ÚNICO que trae.
+    const m = Libre.config.mejoras.find(function (x) { return x.id === id; });
+    const u = m && m.efecto && m.efecto.unico && Libre.config.conductores.unicos[m.efecto.unico];
+    if (u) return '<img class="mejora-cara" src="' + ui.esc(u.imagen) + '" alt="">';
     return '<svg class="icono" viewBox="0 0 24 24" aria-hidden="true">' + (ICONOS_MEJORA[id] || ICONOS_MEJORA.limpieza) + '</svg>';
   }
 
@@ -154,7 +158,7 @@
   function htmlNodo(estado, m) {
     const nivel = Libre.sim.nivelMejora(estado, m.id);
     const siguiente = Libre.sim.siguienteNivel(estado, m.id);
-    const unido = !m.requiere || Libre.sim.nivelMejora(estado, m.requiere) > 0;
+    const unido = m.requiereTodas ? !Libre.sim.faltaParaMejora(estado, m) : !m.requiere || Libre.sim.nivelMejora(estado, m.requiere) > 0;
     return '<li class="nodo' + (unido ? ' unido' : '') + '" data-mejora="' + m.id + '" data-nodo-estado="' + estadoNodo(estado, m) + '">' +
       '<button type="button" class="nodo-boton" data-nodo="' + m.id + '" aria-label="' + ui.esc(m.nombre) +
       (m.niveles ? ', nivel ' + nivel + ' de ' + m.niveles.length : '') + '">' +
@@ -180,6 +184,14 @@
       ui.botonCerrarHoja('data-cerrar-mejora', 'Cerrar') + '</div>' + htmlFicha(estado, m) + '</div>';
   }
 
+  /* La mejora final, debajo de las cinco ramas y unida a todas (Iván, 29-11-2026). */
+  function htmlFinal(estado) {
+    const m = Libre.config.mejoras.find(function (x) { return x.requiereTodas; });
+    if (!m) return '';
+    return '<div class="arbol-final"><ol aria-label="Mejora final">' + htmlNodo(estado, m).replace('class="nodo', 'class="nodo nodo--final') + '</ol>' +
+      '<span class="arbol-final-nombre">' + ui.esc(m.nombre) + '</span></div>';
+  }
+
   const seccionMejoras = {
     id: 'sec-mejoras',
     firma: function (estado) {
@@ -197,7 +209,7 @@
       return '<div class="pantalla-titulo"><h2 class="ui-titulo ui-titulo--pantalla">Mejoras</h2>' +
         '<span>' + Object.keys(estado.mejoras).filter(function (k) { return estado.mejoras[k]; }).length + ' de ' + c.mejoras.length + '</span></div>' +
         '<div class="arbol"><div class="arbol-raiz"><img src="docs/logo/libre-icono.svg" alt="Libre"></div>' +
-        '<div class="arbol-ramas">' + columnas + '</div></div>' + htmlHojaMejora(estado);
+        '<div class="arbol-ramas">' + columnas + '</div>' + htmlFinal(estado) + '</div>' + htmlHojaMejora(estado);
     },
     actualizar: function (estado) {
       // El dinero cambia cada fotograma: el estado de cada nodo se pinta aquí.
