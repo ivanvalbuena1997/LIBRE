@@ -226,4 +226,4 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 
 179. Las caras encajan con los nombres: Mamadou sale con cara de hombre negro, Mei con rasgos asiáticos e Ionuț nunca con cara de hombre negro. Si ya tenías alguno con una cara que no encajaba, se la cambia al abrir la partida.
 180. Ionuț se llama ahora Bogdan, un nombre rumano más fácil de leer. Los Ionuț que ya tengas en tu flota conservan su nombre.
-181. Cinco objetos nuevos: la Pegatina «Aceptamos Bizum», las Luces LED de colores y el Paquete de pañuelos (B), el Asiento con masaje (S+) y el Puré de J.A. (LEGENDARIO), el mejor objeto del juego contra la espera y el cansancio. Sus dibujos llegarán pronto.
+181. Cinco objetos nuevos: la Pegatina «Aceptamos Bizum», las Luces LED de colores y el Paquete de pañuelos (B), el Asiento con masaje (S+) y el Puré de J.A. (LEGENDARIO), el mejor objeto del juego contra la espera y el cansancio.
