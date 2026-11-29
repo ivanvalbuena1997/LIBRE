@@ -257,6 +257,14 @@
     23: function (estado) {
       if (estado.lluvia && !estado.lluvia.tipo) estado.lluvia.tipo = 'chubasco';
     },
+    // 45 → 46: la cara encaja con el nombre (Iván, 29-11-2026): Mamadou, Mei
+    // e Ionuț que tuvieran una que no, reciben otra (también candidatos y despedidos).
+    45: function (estado) {
+      const sim = Libre.sim;
+      sim.todosLosConductores(estado).forEach(function (x) { sim.corregirCara(estado, x.t); });
+      (estado.candidatos || []).forEach(function (t) { sim.corregirCara(estado, t); });
+      (estado.exConductores || []).forEach(function (t) { sim.corregirCara(estado, t); });
+    },
     // 44 → 45: pedir otras placas (Iván, 26-11-2026): la cuenta del día, a cero.
     44: function (estado) {
       if (estado.otrasPlacasHoy === undefined) estado.otrasPlacasHoy = 0;

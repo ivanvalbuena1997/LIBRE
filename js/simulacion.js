@@ -1724,14 +1724,33 @@
    * sin repetir las de tu flota, la reserva ni las `apartadas`. null si el
    * banco está vacío (se ve la cara por piezas del personaje).
    */
-  function sortearCara(estado, sexo, apartadas) {
+  /*
+   * Cara al azar de su sexo, sin repetir las de la flota. Con `personaje`
+   * (Iván, 29-11-2026), las que encajan con su nombre (`caras` o, al revés,
+   * `sinCaras` del personaje: Mamadou, Mei, Ionuț); si están todas cogidas,
+   * cualquiera libre de su sexo, para no atascarse.
+   */
+  function carasDePersonaje(p, sexo) {
+    const banco = (cfg().conductores.caras || {})[sexo] || [];
+    if (p && p.caras) return banco.filter(function (id) { return p.caras.indexOf(id) !== -1; });
+    if (p && p.sinCaras) return banco.filter(function (id) { return p.sinCaras.indexOf(id) === -1; });
+    return banco;
+  }
+  function sortearCara(estado, sexo, apartadas, personaje) {
     const banco = (cfg().conductores.caras || {})[sexo] || [];
     if (!banco.length) return null;
     const usadas = Object.assign({}, apartadas);
     todosLosConductores(estado).forEach(function (x) { if (x.t.cara) usadas[x.t.cara] = true; });
+    const suyas = carasDePersonaje(personaje, sexo).filter(function (id) { return !usadas[id]; });
     const libres = banco.filter(function (id) { return !usadas[id]; });
-    const lista = libres.length ? libres : banco;
+    const lista = suyas.length ? suyas : libres.length ? libres : banco;
     return lista[Math.floor(azar(estado) * lista.length)];
+  }
+  /* ¿Su cara encaja con su nombre? (para cambiarla en las partidas de antes) */
+  function caraEncaja(t) {
+    const p = t && !t.unico && cfg().conductores.personajes[t.retrato];
+    if (!p || !t.cara) return true;
+    return carasDePersonaje(p, p.sexo).indexOf(t.cara) !== -1;
   }
   /* Lo que se dibuja de un conductor o candidato: su cara ilustrada, el retrato de su ÚNICO o su personaje. */
   function caraDe(t) {
@@ -1742,7 +1761,15 @@
   function asignarCara(estado, t) {
     if (!t || t.unico || t.cara) return;
     const p = cfg().conductores.personajes[t.retrato];
-    t.cara = sortearCara(estado, p ? p.sexo : 'h', {});
+    t.cara = sortearCara(estado, p ? p.sexo : 'h', {}, p);
+  }
+  /* Cambia la cara de quien la tiene que no encaja con su nombre (migración 45 → 46). */
+  function corregirCara(estado, t) {
+    if (!t || t.unico || caraEncaja(t)) return;
+    const p = cfg().conductores.personajes[t.retrato];
+    const antes = t.cara;
+    t.cara = null;
+    t.cara = sortearCara(estado, p.sexo, {}, p) || antes;
   }
 
   // ----------------------------------------------- Rasgos de los conductores
@@ -2028,7 +2055,7 @@
     for (let i = 0; i < c.candidatos; i++) {
       const retrato = sortearPersonaje(estado, apartados);
       apartados[retrato] = true;
-      const cara = sortearCara(estado, c.personajes[retrato].sexo, carasApartadas);
+      const cara = sortearCara(estado, c.personajes[retrato].sexo, carasApartadas, c.personajes[retrato]);
       if (cara) carasApartadas[cara] = true;
       const categoria = sortearCategoria(estado, pesos);
       const r = sortearRasgos(estado, cualidades, categoria);
@@ -4442,6 +4469,8 @@
     enTurno,
     caraDe,
     asignarCara,
+    corregirCara,
+    caraEncaja,
     sortearCara,
     eventoPendiente,
     buscarEventoCliente,

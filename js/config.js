@@ -17,7 +17,7 @@
   Libre.config = {
     // Sube este número cuando cambie la forma del estado guardado y añade
     // una migración en guardado.js.
-    versionGuardado: 45,
+    versionGuardado: 46,
 
     reloj: {
       // Decisión de diseño: un día de juego dura 2 minutos reales al principio.
@@ -816,9 +816,12 @@
         // Iván, 26-11-2026: Daniela pasa a ser solo la ÚNICA (en su sitio,
         // Fátima; las que ya se llamaban Daniela lo conservan) y entran
         // nombres de fuera, como en el taxi de verdad.
-        { nombre: 'Ionuț', sexo: 'h', edad: 'media', piel: 1, cara: 'cuadrada', pelo: 'corto', colorPelo: 'castano', gafas: null, barba: 'barba', ropa: 4 },
-        { nombre: 'Mamadou', sexo: 'h', edad: 'joven', piel: 4, cara: 'alargada', pelo: 'rizado', colorPelo: 'negro', gafas: null, barba: 'perilla', ropa: 5 },
-        { nombre: 'Mei', sexo: 'm', edad: 'media', piel: 2, cara: 'redonda', pelo: 'largo', colorPelo: 'negro', gafas: 'redondas', barba: null, ropa: 3, pendientes: true }
+        // `caras`: solo esas (Mamadou: hombres negros; Mei: rasgos asiáticos);
+        // `sinCaras`: todas menos esas (Ionuț, sin las de hombres negros).
+        // Iván, 29-11-2026: que la cara encaje con el nombre.
+        { nombre: 'Ionuț', sinCaras: ['h18', 'h20', 'h24', 'h26'], sexo: 'h', edad: 'media', piel: 1, cara: 'cuadrada', pelo: 'corto', colorPelo: 'castano', gafas: null, barba: 'barba', ropa: 4 },
+        { nombre: 'Mamadou', caras: ['h18', 'h20', 'h24', 'h26'], sexo: 'h', edad: 'joven', piel: 4, cara: 'alargada', pelo: 'rizado', colorPelo: 'negro', gafas: null, barba: 'perilla', ropa: 5 },
+        { nombre: 'Mei', caras: ['m02', 'm06', 'm17'], sexo: 'm', edad: 'media', piel: 2, cara: 'redonda', pelo: 'largo', colorPelo: 'negro', gafas: 'redondas', barba: null, ropa: 3, pendientes: true }
       ],
       /*
        * Conductores ÚNICOS (fase 2 de la historia, Iván 25-11-2026): un

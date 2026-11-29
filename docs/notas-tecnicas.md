@@ -95,6 +95,11 @@ nombra sin decir en qué archivo están: búscalas con grep.
   sobre su color (`--rareza-*` en `:root`; gris, verde, azul, morado y
   amarillo). Las casillas de objeto llevan además el dibujo sobre un tinte
   de su categoría (`claseFondo()`).
+- Caras que encajan con el nombre (Iván, 29-11-2026; versión 46): un
+  personaje puede llevar `caras` (solo esas) o `sinCaras` (todas menos
+  esas); `sortearCara(estado, sexo, apartadas, personaje)` las usa y, si
+  están todas cogidas, coge cualquiera libre. La migración 45 → 46 cambia
+  con `corregirCara()` las que no encajan (`caraEncaja()`).
 - Caras ilustradas (Iván, 26-11-2026; versión 39 del guardado):
   `config.conductores.caras` (`carpeta`, bancos `h` y `m` de ids; archivos
   en `imagenes/caras/<id>.webp`, recortados de hojas de 3 × 3) y `sexo` en

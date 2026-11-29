@@ -803,6 +803,16 @@
           "texto": "Los doce eventos nuevos ya tienen todos su ilustración."
         }
       ]
+    },
+    {
+      "fecha": "2026-11-29",
+      "titulo": "Caras y nombres",
+      "cambios": [
+        {
+          "n": 179,
+          "texto": "Las caras encajan con los nombres: Mamadou sale con cara de hombre negro, Mei con rasgos asiáticos e Ionuț nunca con cara de hombre negro. Si ya tenías alguno con una cara que no encajaba, se la cambia al abrir la partida."
+        }
+      ]
     }
   ];
 })(globalThis);

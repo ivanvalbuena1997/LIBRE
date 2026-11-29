@@ -3281,5 +3281,30 @@ prueba('Grupo: si llega El Pelado con Paconi en la flota (o al revés), se pican
   assert.ok(suyos.length >= 4, 'el pique, entre los dos');
 });
 
+prueba('Caras: Mamadou y Mei con caras que encajan, Ionuț sin las de hombres negros; se corrigen al cargar', function () {
+  const c = config.conductores;
+  const idx = function (n) { return c.personajes.findIndex(function (p) { return p.nombre === n; }); };
+  const e = sim.crearEstadoInicial(0);
+  for (let i = 0; i < 30; i++) {
+    e.azar = 1000 + i;
+    ['Mamadou', 'Mei', 'Ionuț'].forEach(function (n) {
+      const p = c.personajes[idx(n)];
+      const cara = sim.sortearCara(e, p.sexo, {}, p);
+      if (p.caras) assert.ok(p.caras.indexOf(cara) !== -1, n + ' ' + cara);
+      if (p.sinCaras) assert.ok(p.sinCaras.indexOf(cara) === -1, n + ' ' + cara);
+    });
+  }
+  // Un Mamadou de antes con una cara que no encaja: al migrar, otra.
+  require('../js/guardado.js');
+  e.dinero = 1e7;
+  assert.ok(sim.contratarConductor(e, e.licencias[0].id, 'noche', 0).ok);
+  const t = e.licencias[0].turnos.noche;
+  t.retrato = idx('Mamadou'); t.nombre = 'Mamadou'; t.cara = 'h01';
+  const viejo = JSON.parse(JSON.stringify(e));
+  viejo.version = 45;
+  const m = globalThis.Libre.guardado.migrar(viejo);
+  assert.ok(c.personajes[idx('Mamadou')].caras.indexOf(m.licencias[0].turnos.noche.cara) !== -1);
+});
+
 console.log(pasadas + ' pruebas correctas');
 
