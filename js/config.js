@@ -1756,6 +1756,28 @@
         descripcion: 'Vecinos y oficinas que te llaman a ti: un 8 % más de demanda en todas las zonas.',
         efecto: { demanda: 1.08 }
       },
+      // Iván, 29-11-2026: diez mejoras por rama; las nuevas, al final y caras
+      // (partida avanzada). Equilibrio.
+      {
+        id: 'resenas', nombre: 'Reseñas de cinco estrellas', rama: 'clientes', requiere: 'clientesFijos', precio: 10000,
+        descripcion: 'Tus taxis tienen fama en internet: un 5 % más de demanda en todas las zonas.',
+        efecto: { demanda: 1.05 }
+      },
+      {
+        id: 'empresas', nombre: 'Contrato con empresas', rama: 'clientes', requiere: 'resenas', precio: 25000,
+        descripcion: 'Oficinas que solo llaman a tu flota: un 6 % más de demanda y un 10 % menos de búsqueda.',
+        efecto: { demanda: 1.06, busqueda: 0.9 }
+      },
+      {
+        id: 'bodas', nombre: 'Bodas y eventos', rama: 'clientes', requiere: 'empresas', precio: 50000,
+        descripcion: 'Coches para bodas, comuniones y cenas de empresa: las propinas son un 30 % más grandes.',
+        efecto: { propinaImporte: 1.3 }
+      },
+      {
+        id: 'vip', nombre: 'Tarjeta de cliente VIP', rama: 'clientes', requiere: 'bodas', precio: 100000,
+        descripcion: 'Los mejores clientes, siempre contigo: 5 puntos más de probabilidad de propina y un 4 % más de demanda.',
+        efecto: { propinaProb: 0.05, demanda: 1.04 }
+      },
       // ---- Rama: Ciudad y radio
       {
         // Iván, 18-11-2026: los hoteles del centro te llaman. Equilibrio.
@@ -1795,6 +1817,21 @@
         id: 'app', nombre: 'App de pedidos', rama: 'ciudad', requiere: 'colaBarajas', precio: 4050,   // −10 % (Iván, 19-11-2026)
         descripcion: 'Los clientes te piden por el móvil: otro 30 % menos de tiempo buscando.',
         efecto: { busqueda: 0.7 }
+      },
+      {
+        id: 'hospitales', nombre: 'Acuerdo con hospitales', rama: 'ciudad', requiere: 'app', precio: 12000,
+        descripcion: 'Las salidas de los hospitales llaman a tu flota: un 15 % menos de búsqueda.',
+        efecto: { busqueda: 0.85 }
+      },
+      {
+        id: 'ifema', nombre: 'Parada en IFEMA', rama: 'ciudad', requiere: 'hospitales', precio: 35000,
+        descripcion: 'Ferias, congresos y conciertos: un 8 % más de demanda en todas las zonas.',
+        efecto: { demanda: 1.08 }
+      },
+      {
+        id: 'radio24', nombre: 'Radio-taxi 24 horas', rama: 'ciudad', requiere: 'ifema', precio: 90000,
+        descripcion: 'Centralita abierta día y noche: un 20 % menos de búsqueda.',
+        efecto: { busqueda: 0.8 }
       },
       // ---- Rama: Vehículo
       {
@@ -1846,6 +1883,16 @@
         descripcion: 'Aire acondicionado a gusto de cada uno en toda tu flota: todos se cansan un 25 % menos, tú también.',
         efecto: { cansancio: 0.75 }
       },
+      {
+        id: 'diagnostico', nombre: 'Diagnóstico por ordenador', rama: 'vehiculo', requiere: 'climatizador', precio: 20000,
+        descripcion: 'Detecta los fallos antes de que rompan: averías un 20 % más baratas y un 15 % menos de pinchazos.',
+        efecto: { averiaCoste: 0.8, pinchazo: 0.85 }
+      },
+      {
+        id: 'asientosFlota', nombre: 'Asientos ergonómicos en toda la flota', rama: 'vehiculo', requiere: 'diagnostico', precio: 60000,
+        descripcion: 'Doce horas sentado se notan menos: un 15 % menos de cansancio y de bajas.',
+        efecto: { cansancio: 0.85, baja: 0.85 }
+      },
       // ---- Rama: Taller y seguros
       {
         id: 'mecanico', nombre: 'Mecánico propio', rama: 'taller',
@@ -1892,6 +1939,26 @@
           { precio: 4500, descripcion: 'Un 60 % más barata.', efecto: { tasaSociedad: 0.4 } },
           { precio: 7000, descripcion: 'Un 90 % más barata.', efecto: { tasaSociedad: 0.1 } }
         ]
+      },
+      {
+        id: 'todoRiesgo', nombre: 'Seguro a todo riesgo', rama: 'taller', requiere: 'gestoria', precio: 10000,
+        descripcion: 'Una póliza mejor negociada: el seguro, un 30 % más barato.',
+        efecto: { seguro: 0.7 }
+      },
+      {
+        id: 'chapa', nombre: 'Taller de chapa y pintura', rama: 'taller', requiere: 'todoRiesgo', precio: 25000,
+        descripcion: 'Las averías, en casa: un 30 % más baratas y un 30 % más cortas.',
+        efecto: { averiaCoste: 0.7, averiaDias: 0.7 }
+      },
+      {
+        id: 'concesionario', nombre: 'Concesionario de confianza', rama: 'taller', requiere: 'chapa', precio: 50000,
+        descripcion: 'Un amigo en el concesionario: los coches, un 15 % más baratos.',
+        efecto: { precioCoche: 0.85 }
+      },
+      {
+        id: 'asesoria', nombre: 'Asesoría laboral', rama: 'taller', requiere: 'concesionario', precio: 80000,
+        descripcion: 'Despedir sale más barato: los finiquitos, a mitad de precio.',
+        efecto: { finiquito: 0.5 }
       },
       // ---- Rama: Conductores y jornada (Incógnito al volante pasó a las
       // mejoras de tu personaje el 24-11-2026: personaje.mejoras).
@@ -1994,6 +2061,11 @@
         id: 'cazatalentos', nombre: 'Cazatalentos', rama: 'jornada', requiere: 'incognito', precio: 25000,
         descripcion: 'Un cazatalentos te busca conductores cuando quieras: en la hoja de candidatos, «Buscar otros» trae tres nuevos al momento. La primera búsqueda del día cuesta 1.000 € y cada una más, el doble; al cerrar la caja vuelve a 1.000 €.',
         efecto: { rebuscar: true }
+      },
+      {
+        id: 'academia', nombre: 'Academia de taxistas', rama: 'jornada', requiere: 'cazatalentos', precio: 150000,
+        descripcion: 'Formación para todos: tus conductores ganan un 25 % más de experiencia.',
+        efecto: { experiencia: 1.25 }
       }
     ]
   };

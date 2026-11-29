@@ -823,6 +823,10 @@
         {
           "n": 182,
           "texto": "Las Taquillas tienen tres niveles más: el almacén llega a 60, 80 y hasta 100 objetos (15.000, 40.000 y 100.000 €)."
+        },
+        {
+          "n": 183,
+          "texto": "Todas las ramas de mejoras tienen ya diez: catorce mejoras nuevas para la partida avanzada, entre ellas las Reseñas de cinco estrellas, la Parada en IFEMA, el Radio-taxi 24 horas, el Taller de chapa, la Asesoría laboral y la Academia de taxistas."
         }
       ]
     }

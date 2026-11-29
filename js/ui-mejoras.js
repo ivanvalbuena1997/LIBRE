@@ -60,6 +60,21 @@
     // Sombrero y gafas, como el icono de incógnito de Chrome (Iván, 20-11-2026).
     // Cazatalentos: una lupa con una persona dentro.
     cazatalentos: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.2 15.2L21 21"/><circle cx="10.5" cy="8.8" r="2"/><path d="M7 14c.7-1.6 2-2.4 3.5-2.4s2.8.8 3.5 2.4"/>',
+    // Las de diez por rama (Iván, 29-11-2026).
+    resenas: '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+    empresas: '<rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M7 7h1M10 7h1M7 11h1M10 11h1M7 15h1M10 15h1M17 13h1M17 17h1"/>',
+    bodas: '<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 5l2-2 2 2-2 2z"/>',
+    vip: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4M15 13l1 2 1-2"/>',
+    hospitales: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/>',
+    ifema: '<path d="M3 20V10l9-6 9 6v10z"/><path d="M8 20v-6h8v6M3 10h18"/>',
+    radio24: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/><path d="M5 4l-2 2M19 4l2 2"/>',
+    diagnostico: '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M6 12h3l2-4 2 7 2-3h3M9 21h6M12 17v4"/>',
+    asientosFlota: '<path d="M8 3h5a2 2 0 0 1 2 2v8h3a2 2 0 0 1 2 2v2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 17v4M18 17v4"/>',
+    todoRiesgo: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    chapa: '<path d="M4 20l6-6M14 4l6 6-4 4-6-6z"/><path d="M9 15l-2-2"/>',
+    concesionario: '<path d="M4 15l1.5-5A2 2 0 0 1 7.4 8.6h9.2a2 2 0 0 1 1.9 1.4L20 15v3h-2.5M6.5 18H4v-3"/><circle cx="8" cy="18" r="1.8"/><circle cx="16" cy="18" r="1.8"/><path d="M10 18h4M12 3v3M10.5 4.5h3"/>',
+    asesoria: '<path d="M12 4v16M5 20h14M6 8h12M6 8l-3 6a3 3 0 0 0 6 0zM18 8l-3 6a3 3 0 0 0 6 0z"/>',
+    academia: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>',
     incognito: '<path d="M2 11h20"/><path d="M5.5 11l1.8-6a1 1 0 0 1 1.3-.6L12 5.6l3.4-1.2a1 1 0 0 1 1.3.6l1.8 6"/><circle cx="7.5" cy="16.5" r="3"/><circle cx="16.5" cy="16.5" r="3"/><path d="M10.5 16.5c1-.7 2-.7 3 0"/>'
   };
   function iconoMejora(id) {

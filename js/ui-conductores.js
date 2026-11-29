@@ -559,7 +559,7 @@
     }
 
     const zona = x.enReserva ? 'Reserva' : c.zonas[t.zona] ? c.zonas[t.zona].nombre : t.zona;
-    const coste = Libre.sim.costeDespido(t);
+    const coste = Libre.sim.costeDespido(t, estado);
     const aviso = textoEstadoTurno(estado, lic, t);
     const pausa = Libre.sim.enPausa(estado);
     return '<div class="hoja-fondo" data-cerrar-ficha></div>' +

@@ -298,7 +298,7 @@
       cuotaEmisora: false, dejarVolante: false, gestionZonas: false, incognito: false,
       propinaProb: 0, propinaImporte: 1, averiaDias: 1, averiaCoste: 1,
       monedasMin: 0, monedasMax: 0, almacen: 0, baja: 1, pinchazo: 1, porcentajeConductor: 1,
-      pesosCandidatos: null, publicidad: 0, pinchazoHoras: 0, pinchazoCoste: 1, precioCoche: 1, tasaSociedad: 1, rebuscar: false, cansancio: 1, descanso: 1, rachaMaximo: 0, rachaReaccion: 0
+      pesosCandidatos: null, publicidad: 0, pinchazoHoras: 0, pinchazoCoste: 1, precioCoche: 1, tasaSociedad: 1, rebuscar: false, finiquito: 1, experiencia: 1, cansancio: 1, descanso: 1, rachaMaximo: 0, rachaReaccion: 0
     };
     cfg().mejoras.forEach(function (mejora) {
       const nivel = nivelMejora(estado, mejora.id);
@@ -333,6 +333,8 @@
       if (e.tasaSociedad) m.tasaSociedad *= e.tasaSociedad;
       if (e.rebuscar) m.rebuscar = true;
       if (e.cansancio) m.cansancio *= e.cansancio;
+      if (e.finiquito) m.finiquito *= e.finiquito;
+      if (e.experiencia) m.experiencia *= e.experiencia;
       if (e.descanso) m.descanso *= e.descanso;
       if (e.rachaMaximo) m.rachaMaximo += e.rachaMaximo;
       if (e.rachaReaccion) m.rachaReaccion += e.rachaReaccion;
@@ -3049,9 +3051,11 @@
   }
 
   /* Finiquito por despedir a un conductor: base más un importe por nivel. */
-  function costeDespido(t) {
+  function costeDespido(t, estado) {
     const f = cfg().conductores.finiquito;
-    return f.base + f.porNivel * nivelConductor(t);
+    // Asesoría laboral (Iván, 29-11-2026): más barato. Sin estado, sin mejoras.
+    const m = estado ? modificadores(estado).finiquito : 1;
+    return (f.base + f.porNivel * nivelConductor(t)) * m;
   }
 
   /*
@@ -3065,7 +3069,7 @@
   function despedir(estado, licenciaId, turno, gratis) {
     const t = turnoConductor(estado, licenciaId, turno);
     if (!t) return fallo('Ahí no hay ningún conductor.');
-    const coste = gratis ? 0 : costeDespido(t);
+    const coste = gratis ? 0 : costeDespido(t, estado);
     if (estado.dinero < coste) return fallo('No te llega para el finiquito de ' + t.nombre + ': ' + Libre.ui_euros(coste) + '.');
     estado.objetos = estado.objetos || {};
     estado.bandeja = estado.bandeja || [];
@@ -3573,7 +3577,8 @@
     turno.carreras = (turno.carreras || 0) + 1;
     turno.facturado = (turno.facturado || 0) + cobrado;
     apuntarFacturado(estado, turno, cobrado);
-    ganarExperiencia(estado, resumen, turno, cfg().conductores.niveles.porCarrera);
+    // Academia de taxistas (29-11-2026): más experiencia por carrera.
+    ganarExperiencia(estado, resumen, turno, cfg().conductores.niveles.porCarrera * modificadores(estado).experiencia);
     ganarExperienciaPersonaje(estado, resumen, cfg().personaje.experiencia.carreraConductor);
     hallazgo(estado, resumen, turno);
   }

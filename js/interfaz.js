@@ -526,7 +526,7 @@
     const hallado = ui.estadoActual && ui.conductorDe(ui.estadoActual, args[0] + '|' + args[1]);
     const x = hallado && hallado.t;
     if (!x) return false;
-    return confirm('¿Despedir a ' + x.nombre + '? El finiquito cuesta ' + ui.euros(Libre.sim.costeDespido(x)) +
+    return confirm('¿Despedir a ' + x.nombre + '? El finiquito cuesta ' + ui.euros(Libre.sim.costeDespido(x, ui.estadoActual)) +
       ((x.objetos || []).length ? ' y sus objetos vuelven al almacén.' : '.'));
   }
 

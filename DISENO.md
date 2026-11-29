@@ -487,6 +487,25 @@ Cinco ramas, y cada una es una cadena (Iván, 18-11-2026): solo la primera no pi
 | Modo incógnito | 15.000 € | Tus conductores de nivel 10 trabajan también los días que libra su licencia (tú no). Riesgo: un «pesetas» (otro taxista) puede pillarlos cargando (ver 5.8). Medido con 5 licencias y 10 conductores de nivel 10: un +27 % de neto; se paga en ~35 jornadas |
 | Cazatalentos | 25.000 € | Idea 11 (Iván, 22-11-2026): la última de la rama, de final de partida. En la hoja de candidatos sale «Buscar otros candidatos · 1.000 €», que trae tres nuevos al momento. Cada búsqueda del mismo día cuesta el doble (1.000 → 2.000 → 4.000 €…) y al cerrar la caja vuelve a 1.000 €, para que no se pueda rebuscar sin límite hasta sacar un LEGENDARIO. Lo que se paga no va al ticket (como contratar). Icono: una lupa con una persona dentro |
 
+**Diez mejoras por rama** (Iván, 29-11-2026): se añadieron catorce, todas al final de su rama y caras, para la partida avanzada (el principio de la partida no cambia: medido con el bot).
+
+| Rama | Mejora | Precio | Qué hace |
+| --- | --- | --- | --- |
+| Clientes | Reseñas de cinco estrellas | 10.000 € | +5 % de demanda |
+| Clientes | Contrato con empresas | 25.000 € | +6 % de demanda, −10 % de búsqueda |
+| Clientes | Bodas y eventos | 50.000 € | Propinas un 30 % más grandes |
+| Clientes | Tarjeta de cliente VIP | 100.000 € | +5 puntos de probabilidad de propina, +4 % de demanda |
+| Ciudad y radio | Acuerdo con hospitales | 12.000 € | −15 % de búsqueda |
+| Ciudad y radio | Parada en IFEMA | 35.000 € | +8 % de demanda |
+| Ciudad y radio | Radio-taxi 24 horas | 90.000 € | −20 % de búsqueda |
+| Vehículo | Diagnóstico por ordenador | 20.000 € | Averías un 20 % más baratas, −15 % de pinchazos |
+| Vehículo | Asientos ergonómicos en toda la flota | 60.000 € | −15 % de cansancio y de bajas |
+| Taller y seguros | Seguro a todo riesgo | 10.000 € | Seguro un 30 % más barato |
+| Taller y seguros | Taller de chapa y pintura | 25.000 € | Averías un 30 % más baratas y más cortas |
+| Taller y seguros | Concesionario de confianza | 50.000 € | Coches un 15 % más baratos |
+| Taller y seguros | Asesoría laboral | 80.000 € | Finiquitos a mitad de precio |
+| Conductores y jornada | Academia de taxistas | 150.000 € | Los conductores ganan un 25 % más de experiencia |
+
 ---
 
 ### 5.10 Historia y personajes guía (Iván, 25-11-2026; en construcción)

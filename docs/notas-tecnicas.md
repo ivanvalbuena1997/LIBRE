@@ -816,3 +816,8 @@ nombra sin decir en qué archivo están: búscalas con grep.
   y `htmlPdf()`. `chatAlInstante(estado,
   tipo)` escribe al momento: las de 'baja:paconi', desde la baja de
   `sortearInicioDeTurnos()` (y su baja no deja la pista 'baja').
+- Diez mejoras por rama (Iván, 29-11-2026): catorce nuevas al final de las
+  ramas (ver DISENO.md). Dos efectos nuevos en `modificadores()`:
+  `finiquito` (lo usa `costeDespido(t, estado)`; sin `estado`, sin mejoras)
+  y `experiencia` (multiplica `niveles.porCarrera` en
+  `terminarCarreraConductor()`). Iconos en `ICONOS_MEJORA`.
