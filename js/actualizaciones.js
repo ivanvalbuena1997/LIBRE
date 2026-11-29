@@ -843,6 +843,10 @@
         {
           "n": 187,
           "texto": "Don Ramón, más fuerte: ahora tiene cuarenta años de oficio (menos espera, más propinas, menos bajas y nadie se le va sin pagar) y a los demás les quita un 12 % de espera."
+        },
+        {
+          "n": 188,
+          "texto": "Logo nuevo: el Corolla blanco con su franja roja y la luz verde, delante del Metrópolis al amanecer, con el mismo estilo que las ilustraciones del juego. Sale en la pestaña del navegador, en el icono del móvil y en el árbol de mejoras."
         }
       ]
     }

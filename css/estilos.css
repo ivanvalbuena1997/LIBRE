@@ -2235,7 +2235,7 @@ button.ficha-objeto:focus-visible { outline: 3px solid var(--marca); outline-off
 #sec-mejoras > .pantalla-titulo { margin-bottom: var(--esp-4); }
 .arbol { display: flex; flex-direction: column; align-items: center; padding-bottom: var(--esp-6); }
 .arbol-raiz { position: relative; display: flex; justify-content: center; padding-bottom: 18px; }
-.arbol-raiz img { width: 56px; height: 56px; border-radius: 50%; box-shadow: 0 2px 6px var(--sombra-placa); }
+.arbol-raiz img { width: 64px; height: 64px; border-radius: 14px; box-shadow: 0 2px 6px var(--sombra-placa); }
 /* Tronco: del logo a la línea que reparte las ramas. */
 .arbol-raiz::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 3px; height: 18px; margin-left: -1.5px; background: var(--dinero); }
 .arbol-ramas { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; padding-top: 14px; }

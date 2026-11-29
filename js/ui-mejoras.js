@@ -208,7 +208,7 @@
       }).join('');
       return '<div class="pantalla-titulo"><h2 class="ui-titulo ui-titulo--pantalla">Mejoras</h2>' +
         '<span>' + Object.keys(estado.mejoras).filter(function (k) { return estado.mejoras[k]; }).length + ' de ' + c.mejoras.length + '</span></div>' +
-        '<div class="arbol"><div class="arbol-raiz"><img src="docs/logo/libre-icono.svg" alt="Libre"></div>' +
+        '<div class="arbol"><div class="arbol-raiz"><img src="docs/logo/libre-icono.webp" alt="Libre"></div>' +
         '<div class="arbol-ramas">' + columnas + '</div>' + htmlFinal(estado) + '</div>' + htmlHojaMejora(estado);
     },
     actualizar: function (estado) {
