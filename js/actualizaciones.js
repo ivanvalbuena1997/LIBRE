@@ -857,6 +857,10 @@
         {
           "n": 189,
           "texto": "El grupo de la flota te pregunta cosas: un adelanto, librar por la comunión de una hija, un curso de inglés, cambiar de turno… Respondes con un botón, te contestan y, debajo, en pequeño, ves lo que te ha costado o lo que han ganado."
+        },
+        {
+          "n": 190,
+          "texto": "Nueve conversaciones nuevas de charla en el grupo de la flota: el GPS por dentro del Retiro, las croquetas de una señora, los patinetes, el aire acondicionado en enero, la cena de la flota…"
         }
       ]
     }

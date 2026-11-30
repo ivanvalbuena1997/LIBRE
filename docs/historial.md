@@ -238,3 +238,4 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 ## 30 de noviembre de 2026 · Preguntas en el grupo
 
 189. El grupo de la flota te pregunta cosas: un adelanto, librar por la comunión de una hija, un curso de inglés, cambiar de turno… Respondes con un botón, te contestan y, debajo, en pequeño, ves lo que te ha costado o lo que han ganado.
+190. Nueve conversaciones nuevas de charla en el grupo de la flota: el GPS por dentro del Retiro, las croquetas de una señora, los patinetes, el aire acondicionado en enero, la cena de la flota…

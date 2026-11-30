@@ -1760,6 +1760,16 @@
         { id: 'maestroAtajo', requiere: ['maestro'], lineas: [['maestro', 'Hoy os enseño un atajo por Embajadores, chavales.'], ['c1', '¿Otro?'], ['maestro', 'Este es bueno de verdad.']] },
         { id: 'maestroCaja', requiere: ['maestro'], lineas: [['maestro', 'Al jefe lo subí yo una noche de lluvia. Llevaba una caja de cartón y cara de funeral.'], ['c1', '¿Y ahora?'], ['maestro', 'Ahora me paga él a mí. La vida, chaval.']] },
         { id: 'maestroPaconi', requiere: ['maestro', 'paconi'], lineas: [['paconi', 'Don Ramón, ¿usted conoció Madrid sin la M-30?'], ['maestro', 'Conocí Madrid sin semáforos, chico.'], ['paconi', 'Engañoso.']] },
+        // Charla general (Iván, 30-11-2026: hasta 25).
+        { id: 'gps', lineas: [['c1', 'El GPS me ha mandado por dentro del Retiro. Por dentro.'], ['c2', '¿Y fuiste?'], ['c1', 'Casi.']] },
+        { id: 'abuela', lineas: [['c1', 'Una señora me ha dado un táper de croquetas por llevarla al médico.'], ['c2', '¿Quedan?'], ['c1', 'No. 😋']] },
+        { id: 'patinete', lineas: [['c1', 'Hoy he esquivado catorce patinetes. Catorce.'], ['c2', 'Récord personal. Yo llevo nueve y es la una.']] },
+        { id: 'aire', lineas: [['c1', '¿Alguien más tiene un cliente que pide el aire a tope en enero?'], ['c2', 'Y otro que pide la calefacción en agosto. Siempre.']] },
+        { id: 'propinaCaramelo', lineas: [['c1', 'Me han dado de propina un caramelo de menta y un «Dios se lo pague».'], ['c2', 'Algo es algo.']] },
+        { id: 'semaforo', lineas: [['c1', 'El semáforo de Cibeles hoy ha durado más que mi matrimonio.'], ['c2', 'Eso no es difícil. 😂']] },
+        { id: 'perdido', lineas: [['c1', 'Me ha preguntado un turista dónde está «la Plaza Mayor de Barcelona».'], ['c2', '¿Y qué le has dicho?'], ['c1', 'Que suba, que le llevo. A Barcelona no, eh.']] },
+        { id: 'radioFutbol', lineas: [['c1', 'Un cliente del Atleti y la radio con el gol del Madrid. Silencio absoluto hasta Moncloa.'], ['c2', 'Momento de tensión.']] },
+        { id: 'cena', lineas: [['c1', '¿Cuándo hacemos la cena de la flota?'], ['c2', 'Cuando pague el jefe.'], ['c1', 'Entonces nunca.']] },
         // Iván, 27-11-2026.
         { id: 'cucarachos', lineas: [['c1', 'Cada vez más cucarachos 🤮…'], ['c2', 'Últimamente contratan a cualquiera.']] },
         { id: 'emt', lineas: [['c1', 'Los de la EMT me la tienen jurada, ¡casi me da!'], ['c2', 'Putos rectángulos, siempre jodiendo.']] },
