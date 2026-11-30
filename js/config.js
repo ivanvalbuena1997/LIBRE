@@ -1635,7 +1635,7 @@
        * Bajo la respuesta sale en pequeño lo que conlleva (dinero y experiencia).
        */
       preguntas: {
-        prob: 0.4,
+        prob: 0.2,
         sinRespuesta: 'Bueno, ya veo que el jefe no contesta. 😒',
         lista: [
           { id: 'adelanto', lineas: [['c1', 'Jefe, ¿me podría adelantar 200 € este mes? Se me ha roto la lavadora.']],
