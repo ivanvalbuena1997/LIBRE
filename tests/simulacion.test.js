@@ -12,6 +12,7 @@ const config = globalThis.Libre.config;
 // Las pruebas miden ritmos sin días de libranza; las de libranza la encienden.
 config.licencias.libranza = false;
 config.historia.eventos.activos = false;   // los eventos de clientes paran el reloj: los encienden sus pruebas
+config.chat.preguntas.prob = 0;   // las preguntas del grupo, solo en sus pruebas
 // Igual con la regla de una sola licencia (solo la primera mejora de cada
 // rama): la apaga aquí y la prueba suya la enciende.
 const LICENCIAS_RESTO_RAMA = config.licenciasParaRestoDeRama;
@@ -3335,6 +3336,62 @@ prueba('La mejora final: con todo al máximo trae a Don Ramón, gratis, que ense
   e.reserva.pop();
   e.licencias[1].turnos.dia = ramon;
   assert.ok(Math.abs(sim.factoresConductor(e, otro).espera / sinEl - config.conductores.unicos.maestro.dirige.efecto.espera) < 1e-9);
+});
+
+prueba('Grupo: preguntas con dos respuestas, lo que conllevan y su nota; caducan si no respondes', function () {
+  config.chat.preguntas.prob = 1;
+  try {
+    const e = sim.crearEstadoInicial(0);
+    e.azar = 5;
+    e.dinero = 1e6;
+    sim.comprarLicencia(e); sim.comprarLicencia(e);
+    e.licencias.forEach(function (l) {
+      if (!l.vehiculo) sim.comprarVehiculo(e, l.id);
+      ['dia', 'noche'].forEach(function (tn) { if (!l.turnos[tn]) sim.contratarConductor(e, l.id, tn, 0); });
+    });
+    assert.ok(sim.montarSociedad(e, 'Prueba').ok);
+    assert.ok(sim.enviarPrimerMensaje(e, 'Hola').ok);
+    const ids = config.chat.preguntas.lista.map(function (q) { return q.id; });
+    const caja = { dia: 4, chat: [], carreras: 0, ingresos: 0, extras: 0, combustible: 0, conductores: 0, fijos: 0, otros: 0, incidencias: {} };
+    // Solo el adelanto.
+    e.chat.recientes = ids.filter(function (x) { return x !== 'adelanto'; });
+    sim.abrirPregunta(e, caja, []);
+    const m = e.chat.mensajes.find(function (x) { return x.pregunta && x.pregunta.id === 'adelanto'; });
+    assert.ok(m, 'sale la pregunta');
+    const quien = sim.todosLosConductores(e).find(function (x) { return x.t.id === m.pregunta.c1; }).t;
+    const xp = quien.xp || 0, dinero = e.dinero;
+    const r = sim.responderPregunta(e, m.pregunta.clave, 0);
+    assert.ok(r.ok, r.mensaje);
+    assert.strictEqual(e.dinero, dinero - 200);
+    assert.strictEqual(quien.xp, xp + 30);
+    const ultimo = e.chat.mensajes[e.chat.mensajes.length - 1];
+    assert.ok(/200/.test(ultimo.nota) && /experiencia/.test(ultimo.nota), ultimo.nota);
+    assert.ok(e.chat.mensajes.some(function (x) { return x.de === 'tu' && x.texto === 'Claro, ahora te los paso.'; }));
+    assert.ok(!sim.responderPregunta(e, m.pregunta.clave, 1).ok, 'una sola vez');
+    // Otra sin responder: al siguiente cierre, caduca con su queja.
+    e.chat.recientes = ids.filter(function (x) { return x !== 'futbolista'; });
+    caja.dia = 5;
+    sim.abrirPregunta(e, caja, []);
+    const f = e.chat.mensajes.find(function (x) { return x.pregunta && x.pregunta.id === 'futbolista'; });
+    assert.ok(f);
+    e.chat.recientes = ids.slice();
+    caja.dia = 6;
+    sim.abrirPregunta(e, caja, []);
+    assert.ok(f.pregunta.caducada);
+    assert.strictEqual(e.chat.mensajes[e.chat.mensajes.length - 1].texto, config.chat.preguntas.sinRespuesta);
+    // Cambio de turno: se intercambian de verdad.
+    e.chat.recientes = ids.filter(function (x) { return x !== 'cambioTurno'; });
+    caja.dia = 7;
+    sim.abrirPregunta(e, caja, []);
+    const ct = e.chat.mensajes.find(function (x) { return x.pregunta && x.pregunta.id === 'cambioTurno'; });
+    const a = ct.pregunta.c1, b = ct.pregunta.c2;
+    assert.ok(sim.responderPregunta(e, ct.pregunta.clave, 0).ok);
+    const turnoDe = function (id) { let tn = null; e.licencias.forEach(function (l) { ['dia', 'noche'].forEach(function (t) { if (l.turnos[t] && l.turnos[t].id === id) tn = t; }); }); return tn; };
+    assert.strictEqual(turnoDe(a), 'noche');
+    assert.strictEqual(turnoDe(b), 'dia');
+  } finally {
+    config.chat.preguntas.prob = 0;
+  }
 });
 
 console.log(pasadas + ' pruebas correctas');

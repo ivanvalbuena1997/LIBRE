@@ -234,3 +234,7 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 186. La mejora final del juego: «El viejo taxista vuelve», un millón de euros y solo con todas las demás mejoras al máximo. Don Ramón, el taxista que te vendió su licencia en la introducción, vuelve a la plaza como conductor ÚNICO, gratis, y enseña el oficio a toda tu flota.
 187. Don Ramón, más fuerte: ahora tiene cuarenta años de oficio (menos espera, más propinas, menos bajas y nadie se le va sin pagar) y a los demás les quita un 12 % de espera.
 188. Logo nuevo: el Corolla blanco con su franja roja y la luz verde, delante del Metrópolis al amanecer, con el mismo estilo que las ilustraciones del juego. Sale en la pestaña del navegador, en el icono del móvil y en el árbol de mejoras.
+
+## 30 de noviembre de 2026 · Preguntas en el grupo
+
+189. El grupo de la flota te pregunta cosas: un adelanto, librar por la comunión de una hija, un curso de inglés, cambiar de turno… Respondes con un botón, te contestan y, debajo, en pequeño, ves lo que te ha costado o lo que han ganado.

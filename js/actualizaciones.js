@@ -849,6 +849,16 @@
           "texto": "Logo nuevo: el Corolla blanco con su franja roja y la luz verde, delante del Metrópolis al amanecer, con el mismo estilo que las ilustraciones del juego. Sale en la pestaña del navegador, en el icono del móvil y en el árbol de mejoras."
         }
       ]
+    },
+    {
+      "fecha": "2026-11-30",
+      "titulo": "Preguntas en el grupo",
+      "cambios": [
+        {
+          "n": 189,
+          "texto": "El grupo de la flota te pregunta cosas: un adelanto, librar por la comunión de una hija, un curso de inglés, cambiar de turno… Respondes con un botón, te contestan y, debajo, en pequeño, ves lo que te ha costado o lo que han ganado."
+        }
+      ]
     }
   ];
 })(globalThis);

@@ -249,7 +249,7 @@
       '</dl>';
   }
 
-  const MOTIVO_PARADA = { pinchazo: 'Pinchazo', vomito: 'Limpieza', lluvia: 'Lluvia', pesetas: 'Multa', descanso: 'Descansando', evento: 'Con un cliente' };
+  const MOTIVO_PARADA = { pinchazo: 'Pinchazo', vomito: 'Limpieza', lluvia: 'Lluvia', pesetas: 'Multa', descanso: 'Descansando', evento: 'Con un cliente', lavadero: 'En el lavadero' };
   const TEXTO_SITUACION = { libranza: 'Libranza', averia: 'Avería', baja: 'De baja', vacio: 'Sin conductor', dirigiendo: 'Dirigiendo' };
 
   /*

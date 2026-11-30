@@ -830,3 +830,14 @@ nombra sin decir en qué archivo están: búscalas con grep.
   efecto entra en `aportesConductor()`; la experiencia multiplica la de los
   demás en `terminarCarreraConductor()`). En el árbol, `htmlFinal()` y
   `iconoMejora()` enseña la cara del ÚNICO que trae.
+- Preguntas en el grupo (Iván, 30-11-2026): `config.chat.preguntas` (`prob`,
+  `sinRespuesta`, `lista` con `opciones` y `resultados`). `abrirPregunta()`
+  al final de `chatAlCierre()` caduca la abierta y, con `prob`, abre otra:
+  el último mensaje lleva `pregunta: { id, clave, hecho, c1, c2, objeto }`.
+  `responderPregunta(estado, clave, i)` aplica el resultado (incidencia
+  'grupo', `ganarExperiencia()`, baja, `paradoHasta` con motivo 'lavadero',
+  `guardarObjeto()`, `equiparObjeto()`, `t.pagaExtra` de Daniela, que suma
+  `ajustesUnicos()`, o el cambio de turno) y deja la `nota` en la última
+  respuesta. La pista 'hallazgo' (con `objeto`) la deja `hallazgo()`. En
+  pantalla, `htmlResponder()` (`data-chat-responder`) y `.chat-nota`. Las
+  pruebas las apagan (`prob = 0`) salvo la suya.

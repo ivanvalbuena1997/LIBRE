@@ -599,6 +599,14 @@
       const despedirChat = ev.target.closest('[data-chat-despedir]');
       if (despedirChat) { ui.chatConfirmarDespido = Number(despedirChat.dataset.chatDespedir); opciones.redibujar(); return; }
       if (ev.target.closest('[data-chat-despedir-no]')) { ui.chatConfirmarDespido = null; opciones.redibujar(); return; }
+      const responder = ev.target.closest('[data-chat-responder]');
+      if (responder) {
+        const partes = responder.dataset.chatResponder.split('|');
+        ui.chatAlFinal = true;
+        const r = ui.ejecutar('responderPregunta', [partes[0], Number(partes[1])]);
+        if (r && r.eventos) ui.mostrarEventos(r.eventos);
+        return;
+      }
       const despedirSi = ev.target.closest('[data-chat-despedir-si]');
       if (despedirSi) {
         ui.chatConfirmarDespido = null;

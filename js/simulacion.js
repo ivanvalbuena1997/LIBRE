@@ -729,7 +729,7 @@
   }
 
   /* Apunta lo que ha pasado en la jornada (`t`, el conductor; null si nadie). */
-  function pistaChat(estado, tipo, t) {
+  function pistaChat(estado, tipo, t, extra) {
     if (!estado.chat || !estado.caja || !estado.caja.hoy) return;
     // Lo de quien no conduce (Daniela) va con su propia pista (danielaCuida).
     if (noConduce(t)) return;
@@ -740,7 +740,7 @@
     if (lista.length >= 30) return;
     // Quien no conduce (Daniela) no cuenta sus pinchazos ni sus fiebres.
     const quien = t && t.quien === 'conductor' && !noConduce(t) ? t.id : null;
-    lista.push({ tipo, quien });
+    lista.push(Object.assign({ tipo, quien }, extra));
   }
 
   /* Conductores con turno que pueden escribir (no Daniela: ella tiene sus frases). */
@@ -906,6 +906,183 @@
       // Si no se puede (le ha tocado de c1 al mismo ÚNICO que habla), se reintenta.
       if (escribirConversacion(estado, conv, caja.dia, null)) { usadas.push(conv.id); if (conv.grupo) grupos.push(conv.grupo); escritas++; }
     }
+    abrirPregunta(estado, caja, pistas);
+  }
+
+  // ---------------------------------------- Preguntas en el grupo (30-11-2026)
+
+  /* Conductores que pueden preguntar o contestar (sin ÚNICOS ni Daniela). */
+  function conductoresNormales(estado) {
+    return conductoresDelChat(estado).filter(function (t) { return !t.unico; });
+  }
+  /* Dónde está un conductor por su id: { lic, turno, t } (null si no tiene turno). */
+  function sitioDe(estado, id) {
+    for (const l of estado.licencias) {
+      for (const tn of TURNOS) { const t = l.turnos[tn]; if (t && t.quien === 'conductor' && t.id === id) return { lic: l, turno: tn, t }; }
+    }
+    return null;
+  }
+  function tieneObjeto(estado, id) {
+    if ((estado.objetos || {})[id] > 0) return true;
+    return todosLosConductores(estado).some(function (x) { return (x.t.objetos || []).indexOf(id) !== -1; });
+  }
+  function cumplePregunta(estado, q) {
+    return (q.requiere || []).every(function (r) {
+      if (r.indexOf('sinObjeto:') === 0) return !tieneObjeto(estado, r.slice(10));
+      if (r === 'turnos') {
+        const dia = conductoresNormales(estado).filter(function (t) { const s = sitioDe(estado, t.id); return s && s.turno === 'dia'; });
+        const noche = conductoresNormales(estado).filter(function (t) { const s = sitioDe(estado, t.id); return s && s.turno === 'noche'; });
+        return dia.length > 0 && noche.length > 0;
+      }
+      return cumpleRequisitos(estado, { requiere: [r] });
+    });
+  }
+
+  /*
+   * Al cerrar la caja: caduca la pregunta que siga sin responder y, con
+   * probabilidad config.chat.preguntas.prob, abre otra (Iván, 30-11-2026).
+   */
+  function abrirPregunta(estado, caja, pistas) {
+    const chat = estado.chat;
+    const cp = cfg().chat.preguntas;
+    if (!cp) return;
+    chat.mensajes.forEach(function (m) {
+      if (!m.pregunta || m.pregunta.hecho) return;
+      m.pregunta.hecho = true;
+      m.pregunta.caducada = true;
+      const q = cp.lista.find(function (x) { return x.id === m.pregunta.id; });
+      chat.mensajes.push({ dia: caja.dia, de: m.de, nombre: m.nombre, cara: m.cara, texto: (q && q.sinRespuesta) || cp.sinRespuesta });
+      chat.noLeidos++;
+    });
+    if (azar(estado) >= cp.prob) return;
+    const posibles = cp.lista.filter(function (q) {
+      if (chat.recientes.indexOf(q.id) !== -1 || !cumplePregunta(estado, q)) return false;
+      return !q.cuando || (pistas || []).some(function (p) { return p.tipo === q.cuando && p.quien; });
+    });
+    if (!posibles.length) return;
+    const q = posibles[Math.floor(azar(estado) * posibles.length)];
+    const normales = conductoresNormales(estado);
+    const papeles = {};
+    const hace = function (x) { return q.lineas.concat.apply(q.lineas, q.opciones.map(function (o) { return [].concat.apply([], o.resultados.map(function (r) { return r.respuesta || []; })); }))
+      .some(function (l) { return l[0] === x || l[1].indexOf('{' + x + '}') !== -1; }); };
+    if (q.cuando) {
+      const p = pistas.find(function (x) { return x.tipo === q.cuando && x.quien && normales.some(function (t) { return t.id === x.quien; }); });
+      if (!p) return;
+      papeles.c1 = normales.find(function (t) { return t.id === p.quien; });
+      papeles.objeto = p.objeto || null;
+    } else if ((q.requiere || []).indexOf('turnos') !== -1) {
+      const dia = normales.filter(function (t) { return sitioDe(estado, t.id) && sitioDe(estado, t.id).turno === 'dia'; });
+      const noche = normales.filter(function (t) { return sitioDe(estado, t.id) && sitioDe(estado, t.id).turno === 'noche'; });
+      papeles.c1 = dia[Math.floor(azar(estado) * dia.length)];
+      papeles.c2 = noche[Math.floor(azar(estado) * noche.length)];
+    } else {
+      if (hace('c1')) {
+        if (!normales.length) return;
+        papeles.c1 = normales[Math.floor(azar(estado) * normales.length)];
+      }
+      if (hace('c2')) {
+        const otros = normales.filter(function (t) { return t !== papeles.c1; });
+        if (!otros.length) return;
+        papeles.c2 = otros[Math.floor(azar(estado) * otros.length)];
+      }
+    }
+    const autores = q.lineas.map(function (l) { return autorChat(estado, l[0], papeles); });
+    if (autores.some(function (a) { return !a; })) return;
+    const objeto = papeles.objeto && buscarObjeto(papeles.objeto);
+    q.lineas.forEach(function (l, i) {
+      const a = autores[i];
+      const m = { dia: caja.dia, de: a.de, nombre: a.nombre, cara: a.cara,
+        texto: textoChat(estado, l[1], papeles).replace(/\{objeto\}/g, objeto ? objeto.nombre : '') };
+      if (i === q.lineas.length - 1) {
+        m.pregunta = { id: q.id, clave: caja.dia + ':' + q.id, hecho: false, c1: papeles.c1 ? papeles.c1.id : null,
+          c2: papeles.c2 ? papeles.c2.id : null, objeto: papeles.objeto || null };
+      }
+      chat.mensajes.push(m);
+      chat.noLeidos++;
+    });
+    chat.recientes.push(q.id);
+    if (chat.recientes.length > cfg().chat.sinRepetir) chat.recientes.shift();
+    const sobran = chat.mensajes.length - cfg().chat.maxMensajes;
+    if (sobran > 0) chat.mensajes.splice(0, sobran);
+  }
+
+  /*
+   * Respondes a la pregunta abierta con la opción `indice`: tu mensaje, su
+   * respuesta y lo que conlleva; bajo su respuesta, en `nota`, el dinero y
+   * la experiencia (Iván, 30-11-2026).
+   */
+  function responderPregunta(estado, clave, indice) {
+    const chat = estado.chat;
+    const m = chat && chat.mensajes.find(function (x) { return x.pregunta && x.pregunta.clave === clave; });
+    if (!m || m.pregunta.hecho) return fallo('Esa pregunta ya no está abierta.');
+    const q = cfg().chat.preguntas.lista.find(function (x) { return x.id === m.pregunta.id; });
+    const op = q && q.opciones[Number(indice)];
+    if (!op) return fallo('Esa respuesta no existe.');
+    const todos = todosLosConductores(estado);
+    const c1 = m.pregunta.c1 !== null ? (todos.find(function (x) { return x.t.id === m.pregunta.c1; }) || {}).t : null;
+    const c2 = m.pregunta.c2 !== null ? (todos.find(function (x) { return x.t.id === m.pregunta.c2; }) || {}).t : null;
+    if ((m.pregunta.c1 !== null && !c1) || (m.pregunta.c2 !== null && !c2)) {
+      m.pregunta.hecho = true;
+      return fallo('Ya no trabaja para ti.');
+    }
+    let tirada = azar(estado), r = op.resultados[op.resultados.length - 1];
+    for (const x of op.resultados) {
+      tirada -= x.prob === undefined ? 1 : x.prob;
+      if (tirada < 0) { r = x; break; }
+    }
+    if (r.dinero < 0 && estado.dinero < -r.dinero) return fallo('No te llega el dinero.');
+    const resumen = resumenVacio();
+    const nota = [];
+    const dia = jornadaDe(estado.reloj.minutos);
+    if (r.dinero) {
+      incidencia(estado, resumen, 'grupo', 'Grupo de la flota: ' + op.texto, r.dinero, r.dinero > 0 ? 'extras' : 'otros', c1);
+      nota.push((r.dinero > 0 ? '+' : '−') + Libre.ui_euros(Math.abs(r.dinero)));
+    }
+    if (r.xp && c1) {
+      ganarExperiencia(estado, resumen, c1, r.xp);
+      nota.push(c1.nombre + ' +' + r.xp + ' de experiencia');
+    }
+    if (r.xpTodos) {
+      todos.forEach(function (x) { if (x.licenciaId !== 'reserva') ganarExperiencia(estado, resumen, x.t, r.xpTodos); });
+      nota.push('Tus conductores, +' + r.xpTodos + ' de experiencia');
+    }
+    if (r.baja && c1 && sitioDe(estado, c1.id)) c1.baja = { hasta: dia + r.baja };
+    if (r.parado && c1) { c1.paradoHasta = estado.reloj.minutos + r.parado; c1.motivoParada = 'lavadero'; c1.carrera = null; }
+    if (r.objeto) guardarObjeto(estado, buscarObjeto(r.objeto), c1 ? c1.nombre : '');
+    if (r.equipar && c1 && m.pregunta.objeto) {
+      const s = sitioDe(estado, c1.id);
+      if (s) equiparObjeto(estado, s.lic.id, s.turno, m.pregunta.objeto);
+    }
+    if (r.paga) {
+      todos.forEach(function (x) {
+        const u = unicoDe(x.t);
+        if (u && u.paga) { x.t.pagaExtra = (x.t.pagaExtra || 0) + r.paga; nota.push('Paga de ' + x.t.nombre + ': +' + Libre.ui_euros(r.paga) + ' por jornada'); }
+      });
+    }
+    if (r.cambiarTurnos && c1 && c2) {
+      const a = sitioDe(estado, c1.id), b = sitioDe(estado, c2.id);
+      if (a && b) {
+        a.lic.turnos[a.turno] = c2; b.lic.turnos[b.turno] = c1;
+        c1.carrera = null; c2.carrera = null;
+      }
+    }
+    // Tu respuesta y la suya.
+    chat.mensajes.push({ dia, de: 'tu', nombre: nombrePersonaje(estado), cara: null, texto: op.texto });
+    const papeles = { c1, c2 };
+    (r.respuesta || []).forEach(function (l, i, arr) {
+      const a = autorChat(estado, l[0], papeles);
+      if (!a) return;
+      const msj = { dia, de: a.de, nombre: a.nombre, cara: a.cara, texto: textoChat(estado, l[1], papeles) };
+      if (i === arr.length - 1 && nota.length) msj.nota = nota.join(' · ');
+      chat.mensajes.push(msj);
+    });
+    m.pregunta.hecho = true;
+    m.pregunta.elegida = Number(indice);
+    const sobran = chat.mensajes.length - cfg().chat.maxMensajes;
+    if (sobran > 0) chat.mensajes.splice(0, sobran);
+    const res = exito('');
+    res.eventos = resumen.eventos;
+    return res;
   }
 
   /*
@@ -1976,7 +2153,7 @@
         // Después del ajuste, para que el ajuste no cuente el plus.
         if (u.plusKm) plusKmUnico(estado, resumen, l, t, u);
         // Paga y chuches (Daniela): cada jornada en que tiene turno.
-        if (u.paga) incidencia(estado, resumen, 'paga', u.nombre + ' cobra su paga y sus chuches.', -u.paga, 'otros', t);
+        if (u.paga) incidencia(estado, resumen, 'paga', u.nombre + ' cobra su paga y sus chuches.', -(u.paga + (t.pagaExtra || 0)), 'otros', t);
       });
     });
   }
@@ -2524,6 +2701,7 @@
     const lleno = guardarObjeto(estado, objeto, t.nombre);
     estado.totales.hallazgos = (estado.totales.hallazgos || 0) + 1;
     if (objeto.categoria === cfg().categorias[cfg().categorias.length - 1].id) pistaChat(estado, 'legendario', t);
+    pistaChat(estado, 'hallazgo', t, { objeto: objeto.id });
     resumen.eventos.push({
       tipo: 'hallazgo', conductor: t.nombre, retrato: caraDe(t), objeto: objeto.id, categoria: objeto.categoria,
       // La interfaz añade la etiqueta de su categoría.
@@ -4470,6 +4648,8 @@
     aplicarArranque,
     buscarUnico,
     unicoDe,
+    responderPregunta,
+    abrirPregunta,
     despedirPorBarbaridad,
     chatAlInstante,
     precioOtrasPlacas,

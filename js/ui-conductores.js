@@ -359,7 +359,7 @@
     hab.push('<strong>Sin topes</strong> en sus estadísticas.');
     const deb = [];
     if (u.noConduce) deb.push('No conduce: ocupa un turno y ese turno el coche se queda parado.');
-    if (u.paga) deb.push('Paga y chuches: ' + ui.euros(u.paga) + ' al cerrar cada jornada.');
+    if (u.paga) deb.push('Paga y chuches: ' + ui.euros(u.paga + ((t && t.pagaExtra) || 0)) + ' al cerrar cada jornada.');
     if (u.soloTurno) deb.push('Solo trabaja en el turno de ' + NOMBRE_TURNO(u.soloTurno) + '.');
     if (u.combustible > 1) deb.push('Gasta un ' + pct(u.combustible - 1) + ' más de combustible: le gusta ir rápido.');
     if (u.kmExtra) deb.push('Hace un ' + pct(u.kmExtra) + ' más de km: vuelve en vacío de los viajes largos y usa el coche para lo suyo.');

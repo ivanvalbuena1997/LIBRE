@@ -133,6 +133,8 @@
       plusKm: { nombre: 'Plus de kilómetros' },
       // Lo que cobra un ÚNICO que no conduce al cerrar la caja (Daniela).
       paga: { nombre: 'Paga y chuches' },
+      // Lo que sale de tus respuestas en el grupo de la flota (adelantos, regalos…).
+      grupo: { nombre: 'Grupo de la flota' },
       // Lo que dejan (o cuestan) los eventos de clientes (config.historia.eventos).
       cliente: { nombre: 'Eventos de clientes' },
       rotura: {
@@ -1615,6 +1617,94 @@
         vomito: 'imagenes/chat-vomito.webp', tormenta: 'imagenes/chat-tormenta.webp', flores: 'imagenes/chat-flores.webp',
         llaves: 'imagenes/chat-llaves.webp', billete: 'imagenes/chat-billete.webp', barajas: 'imagenes/chat-barajas.webp',
         reserva: 'imagenes/chat-reserva.webp'
+      },
+      /*
+       * Preguntas (Iván, 30-11-2026): un conductor te pregunta algo y
+       * respondes con uno de dos botones; él te contesta y, a veces, pasa
+       * algo. Como mucho una abierta; al cerrar la caja sale una con
+       * probabilidad `prob`. Si no respondes antes del siguiente cierre,
+       * caduca (`sinRespuesta`, o la queja por defecto de quien preguntó).
+       *   lineas, cuando, requiere: como en las conversaciones. Además en
+       *   requiere: 'sinObjeto:<id>' (no lo tienes) y 'turnos' (c1 de día y
+       *   c2 de noche, para cambiarlos).
+       *   opciones: [{ texto (el botón y tu mensaje), resultados: [{ prob,
+       *     respuesta: [[quién, texto]], dinero (+/−), xp (a c1), xpTodos,
+       *     baja (jornadas de c1), parado (minutos de c1), objeto (al
+       *     almacén), equipar (el que encontró, a c1), paga (€ más a la de
+       *     Daniela), cambiarTurnos }] }]
+       * Bajo la respuesta sale en pequeño lo que conlleva (dinero y experiencia).
+       */
+      preguntas: {
+        prob: 0.4,
+        sinRespuesta: 'Bueno, ya veo que el jefe no contesta. 😒',
+        lista: [
+          { id: 'adelanto', lineas: [['c1', 'Jefe, ¿me podría adelantar 200 € este mes? Se me ha roto la lavadora.']],
+            opciones: [
+              { texto: 'Claro, ahora te los paso.', resultados: [{ respuesta: [['c1', '¡Gracias, jefe! Esta semana voy a tope. 💪']], dinero: -200, xp: 30 }] },
+              { texto: 'Este mes no puede ser.', resultados: [{ respuesta: [['c1', 'Vale, jefe… lo entiendo. 😕']] }] }
+            ] },
+          { id: 'comunion', lineas: [['c1', 'Jefe, hoy es la comunión de mi hija. ¿Puedo librar?']],
+            opciones: [
+              { texto: 'Ve, la familia es lo primero.', resultados: [{ respuesta: [['c1', '¡Mil gracias! Te guardo un trozo de tarta. 🎂']], baja: 1, xp: 30 }] },
+              { texto: 'Lo siento, te necesito.', resultados: [
+                { prob: 0.7, respuesta: [['c1', 'Vale…']] },
+                { prob: 0.3, respuesta: [['c1', 'Vale…'], ['c1', 'Jefe, me he levantado fatal. Hoy no puedo. 🤒']], baja: 1 }] }
+            ] },
+          { id: 'plantaPaconi', requiere: ['paconi', 'sinObjeto:paconi'], lineas: [['paconi', 'Jefe, ¿me deja traer la planta al taxi? Me da paz, hermano.']],
+            opciones: [
+              { texto: 'Tráela, Paconi.', resultados: [{ respuesta: [['paconi', '¡Usted sí es un buen jefe, pana! Se la dejo en el almacén, por si la quiere otro. 🌱']], objeto: 'paconi' }] },
+              { texto: 'En mi taxi, plantas no.', resultados: [{ respuesta: [['paconi', 'Engañoso…']] }] }
+            ] },
+          { id: 'gimnasio', lineas: [['c1', 'Jefe, ¿pagamos entre todos un gimnasio para la flota? Así aguantamos mejor los turnos.']],
+            opciones: [
+              { texto: 'Venga, yo invito.', resultados: [{ respuesta: [['c1', '¡Eres un crack, jefe! 💪']], dinero: -150, xpTodos: 15 }] },
+              { texto: 'Que cada uno se lo pague.', resultados: [{ respuesta: [['c1', 'Pues nada, a hacer flexiones en la parada.']] }] }
+            ] },
+          { id: 'asado', requiere: ['pelado'], lineas: [['pelado', 'Che, jefe, ¿pasás la factura del asado del domingo como gasto de empresa?']],
+            opciones: [
+              { texto: 'Pásamela, que sois mi equipo.', resultados: [{ respuesta: [['pelado', '¡Sos un capo! Te guardé un choripán.']], dinero: -80, xp: 30 }] },
+              { texto: 'Eso lo pagas tú, Pelado.', resultados: [{ respuesta: [['pelado', '¡Qué amarrete, jefe! Bueno, el próximo asado lo hacés vos.']] }] }
+            ] },
+          { id: 'futbolista', lineas: [['c1', 'Jefe, he llevado a un futbolista y quiere que le lleve siempre. ¿Le doy mi número personal?']],
+            opciones: [
+              { texto: 'Claro, cliente fijo.', resultados: [{ respuesta: [['c1', '¡Me ha dejado 50 € de propina! ⚽']], dinero: 50 }] },
+              { texto: 'No, que pida por la central.', resultados: [{ respuesta: [['c1', 'Vale, jefe. Profesional ante todo.']], xp: 30 }] }
+            ] },
+          { id: 'migas', lineas: [['c1', 'Jefe, ¿quién se ha dejado el coche lleno de migas? Me niego a trabajar así.']],
+            opciones: [
+              { texto: 'Llévalo al lavadero, lo pago yo.', resultados: [{ respuesta: [['c1', '¡Como nuevo! ✨']], dinero: -20, parado: 60 }] },
+              { texto: 'Límpialo tú y no te quejes.', resultados: [
+                { prob: 0.7, respuesta: [['c1', 'Vale… 😤']] },
+                { prob: 0.3, respuesta: [['c1', 'Vale… 😤'], ['c1', 'Pues hoy no vengo. Ahí os quedáis.']], baja: 1 }] }
+            ] },
+          { id: 'hallazgoQuedar', cuando: 'hallazgo', lineas: [['c1', 'Jefe, me he encontrado esto en el coche: {objeto}. ¿Me lo puedo quedar?']],
+            opciones: [
+              { texto: 'Quédatelo, te lo has ganado.', resultados: [{ respuesta: [['c1', '¡Gracias! Me lo pongo ya.']], equipar: true }] },
+              { texto: 'Al almacén, que es de la empresa.', resultados: [{ respuesta: [['c1', 'Vale, jefe, lo dejo en las taquillas.']], xp: 20 }] }
+            ] },
+          { id: 'nocheLoca', lineas: [['c1', 'Jefe, esta noche es la final y van a salir todos. ¿Me quedo una hora más?']],
+            opciones: [
+              { texto: 'Quédate, se paga doble.', resultados: [
+                { prob: 0.6, respuesta: [['c1', '¡Vamos! 🔥']], dinero: 80 },
+                { prob: 0.4, respuesta: [['c1', '¡Vamos! 🔥'], ['c1', 'Jefe… estoy reventado. Hoy no puedo con mi alma.']], dinero: 80, baja: 1 }] },
+              { texto: 'Vete a dormir, que mañana trabajas.', resultados: [{ respuesta: [['c1', 'Gracias, jefe, lo necesitaba. 😴']], xp: 30 }] }
+            ] },
+          { id: 'ingles', lineas: [['c1', 'Jefe, con tanto turista en Barajas… ¿me pagas un curso de inglés?']],
+            opciones: [
+              { texto: 'Hecho, mañana te apuntas.', resultados: [{ respuesta: [['c1', 'Thank you, boss! 🇬🇧']], dinero: -120, xp: 60 }] },
+              { texto: 'Con señas te apañas.', resultados: [{ respuesta: [['c1', 'Vale… «Where you go, mister?»']] }] }
+            ] },
+          { id: 'pagaDaniela', requiere: ['daniela'], lineas: [['daniela', 'Jefe, quiero subida de paga. 5 € más. Son las chuches.']],
+            opciones: [
+              { texto: 'Hecho, jefa.', resultados: [{ respuesta: [['daniela', 'Así se hace. 😌']], paga: 5 }] },
+              { texto: 'Negociemos: 2 €.', resultados: [{ respuesta: [['daniela', 'Mmm… 3 € y no se hable más.']], paga: 3 }] }
+            ] },
+          { id: 'cambioTurno', requiere: ['turnos'], lineas: [['c1', 'Jefe, ¿me cambias de turno con {c2}? A mí me va mejor la noche.']],
+            opciones: [
+              { texto: 'Hecho, cambiadlo.', resultados: [{ respuesta: [['c1', '¡Gracias!'], ['c2', 'Por mí bien. 👍']], cambiarTurnos: true }] },
+              { texto: 'Cada uno en su turno.', resultados: [{ respuesta: [['c1', 'Vale, jefe.']] }] }
+            ] }
+        ]
       },
       conversaciones: [
         // Lo que ha pasado en la jornada.

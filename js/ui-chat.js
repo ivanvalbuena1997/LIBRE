@@ -35,6 +35,17 @@
   }
 
   /* «Despedir gratis» bajo el mensaje de quien te ha faltado al respeto. */
+  /* Las dos respuestas bajo una pregunta abierta (Iván, 30-11-2026). */
+  function htmlResponder(m) {
+    if (!m.pregunta || m.pregunta.hecho) return '';
+    const q = (Libre.config.chat.preguntas.lista || []).find(function (x) { return x.id === m.pregunta.id; });
+    if (!q) return '';
+    return '<span class="chat-respuestas">' + q.opciones.map(function (o, i) {
+      return '<button type="button" class="ui-boton ui-boton--secundario" data-chat-responder="' + ui.esc(m.pregunta.clave) + '|' + i + '">' +
+        ui.esc(o.texto) + '</button>';
+    }).join('') + '</span>';
+  }
+
   function htmlDespedir(estado, m) {
     if (!m.despedir || m.despedir.hecho) return '';
     const x = Libre.sim.todosLosConductores(estado).find(function (y) { return y.t.id === m.despedir.id; });
@@ -57,7 +68,9 @@
     return '<li class="chat-mensaje' + (tuyo ? ' chat-mensaje--tuyo' : '') + (seguido ? ' chat-mensaje--seguido' : '') + '">' + cara +
       '<span class="chat-burbuja">' + (!tuyo && !seguido ? '<span class="chat-nombre">' + ui.esc(m.nombre) + '</span>' : '') +
       (m.foto ? htmlFoto(m.foto) : '') + (m.pdf ? htmlPdf(m.pdf) : '') + '<span class="chat-texto">' + ui.esc(m.texto) + '</span>' +
-      htmlDespedir(estado, m) + '</span></li>';
+      htmlDespedir(estado, m) + htmlResponder(m) + '</span></li>' +
+      // Lo que conlleva tu respuesta, en pequeño debajo (Iván, 30-11-2026).
+      (m.nota ? '<li class="chat-nota">' + ui.esc(m.nota) + '</li>' : '');
   }
 
   function htmlMensajes(estado) {

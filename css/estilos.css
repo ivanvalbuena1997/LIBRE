@@ -2752,6 +2752,9 @@ button.estad-fila:focus-visible { outline: 3px solid var(--marca); outline-offse
 .chat-pdf > span { display: flex; flex-direction: column; min-width: 0; }
 .chat-pdf strong { font-size: var(--t-pequeno); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chat-pdf small { font-size: var(--t-micro); color: var(--tinta-suave); font-weight: 800; }
+.chat-respuestas { display: flex; flex-direction: column; gap: var(--esp-2); margin-top: var(--esp-2); }
+.chat-respuestas .ui-boton { min-height: 44px; text-align: left; justify-content: flex-start; }
+.chat-nota { margin: 2px 0 0 42px; font-size: var(--t-micro); font-weight: 700; color: var(--tinta-suave); }
 .chat-despedir { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2); margin-top: var(--esp-2); }
 .chat-despedir .ui-boton { min-height: 44px; }
 .chat-despedir-pregunta { flex-basis: 100%; font-size: var(--t-pequeno); font-weight: 700; }
