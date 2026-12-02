@@ -250,3 +250,4 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 196. Bajan de precio Bodas y eventos (35.000 €), la Tarjeta de cliente VIP (75.000 €), la Radio-taxi 24 horas (65.000 €) y la mejora final, El viejo taxista vuelve (500.000 €).
 197. Arreglado: la carrera que un conductor deja a medias al cerrar la caja (el turno de noche a las 7:00) se cobra al día siguiente, pero en sus medias cuenta ya en la jornada en que la empezó. Antes, si al día siguiente libraba su licencia, ese dinero no contaba en ninguna media.
 198. Las zonas van ahora pegadas al taxímetro, más compactas: un icono por zona (un avión para el Aeropuerto, un tren para Estaciones…), los viajes por hora y cuántos taxis tuyos hay en cada una. La pantalla de Calle gana espacio.
+199. En la hoja de cada mejora ves ahora cómo quedarían los valores si la compras, contando las que ya tienes: «Demanda: +20,8 % → +26,8 %», «Lo que se queda el conductor: 50 % → 45 %»…

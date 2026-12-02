@@ -113,6 +113,60 @@
       : '';
   }
 
+  /*
+   * «Antes → después» (Iván, 02-12-2026): cómo quedaría cada valor que toca
+   * la mejora si compras el nivel que toca, contando todas las que ya
+   * tienes («Demanda: +12 % → +27 %»). Los porcentajes, sobre el valor sin
+   * mejoras. Lo que es de sí o no (abrir zonas, dejar el volante…) y los
+   * candidatos de RRHH (ya salen en su texto) no van aquí.
+   */
+  function pct(f) {
+    const v = Math.round((f - 1) * 1000) / 10;
+    if (v === 0) return '0 %';
+    return (v > 0 ? '+' : '−') + ui.factor(Math.abs(v)) + ' %';
+  }
+  const VALORES_MEJORA = [
+    { clave: 'demanda', nombre: 'Demanda', texto: pct },
+    { clave: 'busqueda', nombre: 'Tiempo buscando cliente', texto: pct },
+    { clave: 'cola', nombre: 'Espera en la cola', texto: pct },
+    { clave: 'propinaProb', nombre: 'Probabilidad de propina', texto: function (v) { return v ? '+' + ui.factor(Math.round(v * 1000) / 10) + ' puntos' : '0 puntos'; } },
+    { clave: 'propinaImporte', nombre: 'Importe de las propinas', texto: pct },
+    { clave: 'publicidad', nombre: 'Publicidad por carrera', texto: function (v) { return ui.euros(v); } },
+    { clave: 'consumo', nombre: 'Combustible', texto: pct },
+    { clave: 'consumoCombustion', nombre: 'Gasolina y gasóleo', texto: pct },
+    { clave: 'baja', nombre: 'Bajas', texto: pct },
+    { clave: 'cansancio', nombre: 'Cansancio', texto: pct },
+    { clave: 'descanso', nombre: 'Duración de los descansos', texto: pct },
+    { clave: 'pinchazo', nombre: 'Pinchazos', texto: pct },
+    { clave: 'pinchazoCoste', nombre: 'Coste de los pinchazos', texto: pct },
+    { clave: 'pinchazoHoras', nombre: 'Parado por un pinchazo', texto: function (v) { return v ? ui.factor(v) + ' h' : 'lo normal'; } },
+    { clave: 'averiaCoste', nombre: 'Coste de las averías', texto: pct },
+    { clave: 'averiaDias', nombre: 'Duración de las averías', texto: pct },
+    { clave: 'seguro', nombre: 'Seguro', texto: pct },
+    { clave: 'precioCoche', nombre: 'Precio de los coches', texto: pct },
+    { clave: 'tasaSociedad', nombre: 'Gastos de la SL', texto: pct },
+    { clave: 'finiquito', nombre: 'Finiquitos', texto: function (v) { return v === 0 ? 'gratis' : pct(v); } },
+    { clave: 'experiencia', nombre: 'Experiencia de los conductores', texto: pct },
+    { clave: 'segundosDia', nombre: 'Jornada', texto: function (v) { return '+' + ui.numero(v) + ' s'; } },
+    { clave: 'almacen', nombre: 'Almacén', texto: function (v) { return ui.numero(Libre.config.objetos.almacen + v) + ' objetos'; } },
+    { clave: 'monedasMax', nombre: 'Esterillas, al acabar el turno', texto: function (v, m) { return v ? ui.euros(m.monedasMin) + '–' + ui.euros(v) : 'nada'; } },
+    { clave: 'porcentajeConductor', nombre: 'Lo que se queda el conductor', texto: function (v) { return ui.factor(Math.round(Libre.config.conductores.porcentaje * v * 1000) / 10) + ' %'; } }
+  ];
+  function htmlAntesDespues(estado, m) {
+    const r = Libre.sim.modificadoresTrasComprar(estado, m.id);
+    if (!r) return '';
+    const filas = VALORES_MEJORA.filter(function (v) { return r.efecto[v.clave] !== undefined || (v.clave === 'monedasMax' && r.efecto.monedasMin !== undefined); })
+      .map(function (v) {
+        const antes = v.texto(r.antes[v.clave], r.antes);
+        const despues = v.texto(r.despues[v.clave], r.despues);
+        return '<li><span>' + v.nombre + '</span><span class="mejora-cambio"><span>' + ui.esc(antes) + '</span>' +
+          '<span class="mejora-flecha" aria-label="pasa a">→</span><strong>' + ui.esc(despues) + '</strong></span></li>';
+      });
+    if (!filas.length) return '';
+    const zona = r.zona ? ' (solo en ' + Libre.config.zonas[r.zona].nombre + ')' : '';
+    return '<div class="mejora-valores"><p>Si la compras, con lo que ya tienes' + zona + ':</p><ul>' + filas.join('') + '</ul></div>';
+  }
+
   /* Qué hace, el nivel que toca y el botón de comprar (o lo que falta). */
   function htmlFicha(estado, m) {
     const siguiente = Libre.sim.siguienteNivel(estado, m.id);
@@ -135,7 +189,7 @@
       pie = ui.boton('<span>' + (m.niveles ? 'Comprar nivel ' + siguiente.nivel : 'Comprar') + '</span><span>' + ui.euros(siguiente.precio) + '</span>',
         'comprarMejora', [m.id], 'ui-boton ui-boton--principal ui-boton--ancho nodo-comprar', siguiente.precio);
     }
-    return '<p class="mejora-texto">' + texto + '</p>' + htmlGanadoMejora(estado, m) + pie;
+    return '<p class="mejora-texto">' + texto + '</p>' + htmlAntesDespues(estado, m) + htmlGanadoMejora(estado, m) + pie;
   }
 
   /*

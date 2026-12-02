@@ -827,6 +827,13 @@ nombra sin decir en qué archivo están: búscalas con grep.
   `finiquito` (lo usa `costeDespido(t, estado)`; sin `estado`, sin mejoras)
   y `experiencia` (multiplica `niveles.porCarrera` en
   `terminarCarreraConductor()`). Iconos en `ICONOS_MEJORA`.
+- «Antes → después» en la hoja de cada mejora (Iván, 02-12-2026):
+  `modificadoresTrasComprar(estado, id)` da `{ antes, despues, zona, efecto }`
+  con los modificadores de ahora y los que habría con el siguiente nivel
+  (sobre una copia de `estado.mejoras`; la partida no cambia; con
+  `soloZona`, los de esa zona). `htmlAntesDespues()` (ui-mejoras.js) enseña
+  las claves de `VALORES_MEJORA` que toca ese nivel; las de sí o no y los
+  pesos de RRHH no salen.
 - `modificadores()` se guarda por partida y zona (`cacheModificadores`, un
   WeakMap) hasta que cambia `estado.mejoras` (comparado con
   `JSON.stringify`); el resultado va congelado. Medir las mejoras con el

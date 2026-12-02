@@ -2358,6 +2358,14 @@ button.ficha-objeto:focus-visible { outline: 3px solid var(--marca); outline-off
 .mejora-ganado strong { color: var(--dinero); font-size: var(--t-seccion); font-variant-numeric: tabular-nums; }
 .mejora-ganado small { grid-column: 1 / -1; color: var(--tinta-suave); font-size: var(--t-mini); }
 .hoja-mejora .nodo-comprar { justify-content: space-between; padding: 0 var(--esp-6); }
+/* «Antes → después» de una mejora (Iván, 02-12-2026). */
+.mejora-valores { margin-top: var(--esp-4); padding: var(--esp-3) var(--esp-4); border-radius: var(--r-tarjeta); background: var(--tinte-azul); }
+.mejora-valores p { margin: 0 0 var(--esp-2); font-size: var(--t-pequeno); color: var(--tinta-suave); }
+.mejora-valores ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--esp-2); }
+.mejora-valores li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--esp-3); font-size: var(--t-normal); }
+.mejora-cambio { display: inline-flex; align-items: baseline; gap: var(--esp-2); white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--tinta-suave); }
+.mejora-cambio strong { color: var(--marca); font-weight: 800; }
+.mejora-flecha { color: var(--tinta-suave); }
 /* «Buscar otros candidatos» del Cazatalentos (idea 11). */
 .candidatos-rebuscar { margin-bottom: var(--esp-3); }
 .nodo-requisito { margin: 0; color: var(--peligro); font-weight: 800; }

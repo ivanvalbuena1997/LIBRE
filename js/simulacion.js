@@ -359,6 +359,25 @@
     return m;
   }
 
+  /*
+   * Lo que cambiaría comprar el siguiente nivel de una mejora (Iván,
+   * 02-12-2026: la hoja de la mejora enseña «antes → después»):
+   * { antes, despues, zona } con los modificadores de ahora y los que
+   * habría con ese nivel, contando todas las que ya tienes. Si el efecto
+   * solo vale en una zona, los de esa zona. null si ya está entera.
+   * No toca la partida.
+   */
+  function modificadoresTrasComprar(estado, id) {
+    const sig = siguienteNivel(estado, id);
+    if (!sig) return null;
+    const mejora = buscarMejora(id);
+    const efecto = mejora.niveles ? mejora.niveles[sig.nivel - 1].efecto : mejora.efecto;
+    const zona = efecto.soloZona || undefined;
+    const copia = { mejoras: Object.assign({}, estado.mejoras) };
+    copia.mejoras[id] = sig.nivel;
+    return { antes: modificadores(estado, zona), despues: calcularModificadores(copia, zona), zona: zona || null, efecto };
+  }
+
   /* Parte de cada carrera que se queda el conductor (la Oficina la rebaja). */
   function porcentajeConductor(estado) {
     const menos = quienesDirigen(estado).reduce(function (s, x) { return s + (x.u.dirige.porcentaje || 0); }, 0);
@@ -4644,6 +4663,7 @@
     segundosPorDia,
     factorJornada,
     modificadores,
+    modificadoresTrasComprar,
     comprarMejora,
     nivelMejora,
     siguienteNivel,

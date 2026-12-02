@@ -144,6 +144,8 @@ Con 5 taxis, Calle cabe sin desplazar en 390 × 844 y en 375 × 800. El **ticket
 
 Todo el árbol en una pantalla (Iván, 18-11-2026): arriba el logo, del que salen las cinco ramas en columnas (Clientes, Ciudad, Coche, Taller y Equipo). Cada mejora es un círculo con su icono, unido al de antes por una línea (verde si lo de antes está comprado), con las rayitas de sus niveles y el precio de lo siguiente debajo. Estados: **comprada** (verde con ✓), **disponible** (azul relleno), **sin dinero** (azul claro, precio en gris) y **bloqueada** (gris con candado). Al tocar una sube su ficha desde abajo: icono, nombre, rama, nivel, qué hace y «Comprar nivel 3 · 1.000,00 €»; se cierra con ×, el fondo o Escape.
 
+**Antes → después** (Iván, 02-12-2026): en la hoja de una mejora que aún no tienes entera, un recuadro azul con cada valor que toca y cómo quedaría si compras el nivel que toca, contando todas las que ya tienes: «Demanda: +20,8 % → +26,8 %», «Lo que se queda el conductor: 50 % → 45 %», «Almacén: 10 → 20 objetos», «Finiquitos: 0 % → gratis». Los porcentajes son sobre el valor sin mejoras. Si la mejora solo vale en una zona, lo dice («solo en Ocio nocturno») y enseña los valores de esa zona. Lo que es de sí o no (abrir una zona, dejar el volante, el Curso de zonas…) no sale, y los candidatos de RRHH ya van en su texto.
+
 **Lo que te ha hecho ganar cada mejora** (idea 16, Iván, 22-11-2026): en la hoja de una mejora comprada, una cifra en verde, «Te ha hecho ganar» o «Te ha ahorrado», desde que la compraste. Solo en las que se puede contar directamente:
 
 - **Ganado:** Publicidad en el taxi (lo que cobra al cerrar la caja) y Sacudir esterillas (las monedas).

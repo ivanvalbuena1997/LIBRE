@@ -899,6 +899,10 @@
         {
           "n": 198,
           "texto": "Las zonas van ahora pegadas al taxímetro, más compactas: un icono por zona (un avión para el Aeropuerto, un tren para Estaciones…), los viajes por hora y cuántos taxis tuyos hay en cada una. La pantalla de Calle gana espacio."
+        },
+        {
+          "n": 199,
+          "texto": "En la hoja de cada mejora ves ahora cómo quedarían los valores si la compras, contando las que ya tienes: «Demanda: +20,8 % → +26,8 %», «Lo que se queda el conductor: 50 % → 45 %»…"
         }
       ]
     }

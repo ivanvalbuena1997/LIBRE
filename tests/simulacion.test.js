@@ -1493,6 +1493,25 @@ prueba('cada rama de mejoras es una cadena: solo la primera no pide nada', funct
   });
 });
 
+prueba('Antes → después: lo que cambiaría comprar una mejora, sin tocar la partida', function () {
+  const e = flotaDe(1);
+  e.mejoras.limpieza = 1;
+  const antes = JSON.stringify(e.mejoras);
+  const r = sim.modificadoresTrasComprar(e, 'resenas');
+  cerca(r.antes.demanda, 1.05, 1e-9);
+  cerca(r.despues.demanda, 1.05 * 1.05, 1e-9);
+  assert.strictEqual(r.zona, null);
+  assert.strictEqual(JSON.stringify(e.mejoras), antes, 'la partida no cambia');
+  // La de una sola zona, con los valores de esa zona.
+  const o = sim.modificadoresTrasComprar(e, 'paradaOcio');
+  assert.strictEqual(o.zona, 'ocio');
+  assert.ok(o.despues.busqueda < o.antes.busqueda);
+  // Con niveles, el siguiente; entera, null.
+  const t = config.mejoras.find(function (m) { return m.id === 'taquillas'; });
+  e.mejoras.taquillas = t.niveles.length;
+  assert.strictEqual(sim.modificadoresTrasComprar(e, 'taquillas'), null);
+});
+
 prueba('Asesoría laboral: despedir sale gratis (Iván, 02-12-2026)', function () {
   const e = flotaDe(1);
   e.dinero = 1e6;
