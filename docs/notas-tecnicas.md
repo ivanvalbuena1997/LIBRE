@@ -451,7 +451,12 @@ nombra sin decir en qué archivo están: búscalas con grep.
   `config.estadisticas.dias`, 30) lo que entró, el neto, las carreras, lo
   tuyo (`tu`, null sin turno) y lo de cada conductor con turno
   (`conductores: { id: euros }`, de `caja.hoy.porConductor` y `caja.hoy.tuyo`,
-  que apunta `apuntarFacturado()`). Cada conductor lleva un `id` fijo
+  que apunta `apuntarFacturado()`). La carrera que empezó antes del
+  cierre y se cobra después (el turno de noche a medias a las 7:00) se
+  apunta en el registro de la jornada en que empezó, ya en el historial
+  (`apuntarFacturado(…, carrera.inicio)`; Iván, 02-12-2026): antes caía en
+  la siguiente y, si su licencia libraba, no contaba en ninguna media. El
+  dinero sigue entrando en la caja del día en que se cobra. Cada conductor lleva un `id` fijo
   (`estado.ultimoIdConductor`). Fuera de su pestaña no se dibuja. Medallas
   con `--medalla-oro`, `--medalla-plata` y `--medalla-bronce`.
 - Hojas al redibujar (Iván, 19-11-2026): si la sección de una hoja abierta

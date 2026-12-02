@@ -891,6 +891,10 @@
         {
           "n": 196,
           "texto": "Bajan de precio Bodas y eventos (35.000 €), la Tarjeta de cliente VIP (75.000 €), la Radio-taxi 24 horas (65.000 €) y la mejora final, El viejo taxista vuelve (500.000 €)."
+        },
+        {
+          "n": 197,
+          "texto": "Arreglado: la carrera que un conductor deja a medias al cerrar la caja (el turno de noche a las 7:00) se cobra al día siguiente, pero en sus medias cuenta ya en la jornada en que la empezó. Antes, si al día siguiente libraba su licencia, ese dinero no contaba en ninguna media."
         }
       ]
     }

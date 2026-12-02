@@ -1205,9 +1205,25 @@
     }
   }
 
-  /* Apunta en la caja de hoy lo que acaba de facturar un turno (tuyo o de un conductor). */
-  function apuntarFacturado(estado, turno, importe) {
+  /*
+   * Apunta en la caja de hoy lo que acaba de facturar un turno (tuyo o de un
+   * conductor), para las medias de Estadísticas. `inicio`: minuto en que
+   * empezó la carrera. Si empezó antes del último cierre (el turno de noche
+   * que acaba a medias a las 7:00), cuenta en la jornada en que empezó, que
+   * ya está en el historial (Iván, 02-12-2026): si no, al día siguiente, si
+   * su licencia libraba, ese dinero no contaba en ninguna media.
+   */
+  function apuntarFacturado(estado, turno, importe, inicio) {
     if (!(importe > 0)) return;
+    if (inicio !== undefined && jornadaDe(inicio) < jornadaDe(estado.reloj.minutos)) {
+      const dia = jornadaDe(inicio);
+      const r = (estado.historial || []).find(function (x) { return x.dia === dia; });
+      if (r && turno.quien === 'jugador' && r.tu !== null && r.tu !== undefined) { r.tu += importe; return; }
+      if (r && turno.quien !== 'jugador' && turno.id && r.conductores && r.conductores[turno.id] !== undefined) {
+        r.conductores[turno.id] += importe;
+        return;
+      }
+    }
     const caja = estado.caja.hoy;
     if (turno.quien === 'jugador') { caja.tuyo = (caja.tuyo || 0) + importe; return; }
     if (!turno.id) return;
@@ -3599,7 +3615,7 @@
     eventosDeCarrera(estado, resumen, carrera, { quien: 'jugador', nombre: 'Tú' });
     const u = ubicacionJugador(estado);
     if (u) sumarFacturado(estado, buscarLicencia(estado, u.licenciaId), estado.totales.ingresos - antes);
-    apuntarFacturado(estado, { quien: 'jugador' }, estado.totales.ingresos - antes);
+    apuntarFacturado(estado, { quien: 'jugador' }, estado.totales.ingresos - antes, carrera.inicio);
     ganarExperienciaPersonaje(estado, resumen, cfg().personaje.experiencia.tuCarrera);
   }
 
@@ -3801,7 +3817,7 @@
     sumarFacturado(estado, estado.licencias.find(function (l) { return l.turnos.dia === turno || l.turnos.noche === turno; }), cobrado);
     turno.carreras = (turno.carreras || 0) + 1;
     turno.facturado = (turno.facturado || 0) + cobrado;
-    apuntarFacturado(estado, turno, cobrado);
+    apuntarFacturado(estado, turno, cobrado, carrera.inicio);
     // Academia de taxistas (29-11-2026): más experiencia por carrera.
     // Y un ÚNICO que enseña (Don Ramón, con `dirige.experiencia`), a los demás.
     const maestros = quienesDirigen(estado).reduce(function (f, x) { return x.t === turno ? f : f * (x.u.dirige.experiencia || 1); }, 1);

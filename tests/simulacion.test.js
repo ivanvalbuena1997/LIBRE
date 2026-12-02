@@ -1866,6 +1866,22 @@ prueba('estadísticas: los días de libranza no cuentan para la media', function
   }
 });
 
+prueba('estadísticas: la carrera que cruza el cierre cuenta en la jornada en que empezó, aunque al día siguiente libre', function () {
+  // Iván, 02-12-2026: se cobraba ya en la jornada siguiente y, si libraba,
+  // ese dinero no entraba en ninguna media.
+  const e = flotaDe(1);
+  config.licencias.libranza = true;
+  try {
+    const t = e.licencias[0].turnos.noche;
+    sim.avanzar(e, segundosDe(e, 24 * 60 * 14));
+    const enMedias = e.historial.reduce(function (s, r) { return s + (r.conductores[t.id] || 0); }, 0) +
+      ((e.caja.hoy.porConductor || {})[t.id] || 0);
+    cerca(enMedias, t.facturado, 1e-6);
+  } finally {
+    config.licencias.libranza = false;
+  }
+});
+
 prueba('Anfibio cobra más en las carreras que empiezan lloviendo', function () {
   function primeraCarrera(cualidad, llueve) {
     const e = flotaDe(1);
