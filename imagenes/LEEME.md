@@ -15,7 +15,9 @@ la tapa el texto.
   `unico-daniela.webp`: Daniela;
   `unico-maestro.webp`: Don Ramón, recortado de `intro-2.webp`.
   Desde el 02-12-2026 ese recorte queda solo para la mejora final
-  (`imagenMejora`); su ficha tendrá un retrato como el de los demás ÚNICOS.
+  (`imagenMejora`); en su ficha y en el resto, `unico-maestro-retrato.webp`,
+  un retrato de frente como el de los demás ÚNICOS (256 × 256). Prompt de
+  partida (luego se rehízo de frente con el retrato de Paconi como modelo):
   Prompt (con `unico-maestro.webp` o `intro-2.webp` adjunta):
 
   > Using the attached image only as a reference for the character's

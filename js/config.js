@@ -950,9 +950,9 @@
         // bot (docs/analisis-unicos.md): +90–115 € por jornada frente a un B,
         // entre Paconi con su planta y El Pelado a doble turno.
         maestro: {
-          nombre: 'Don Ramón', categoriaBase: 'L', imagen: 'imagenes/unico-maestro.webp',
-          // La de la mejora final: el recorte de la introducción (Iván, 02-12-2026).
-          // `imagen` pasará a su retrato de conductor cuando esté hecho.
+          nombre: 'Don Ramón', categoriaBase: 'L', imagen: 'imagenes/unico-maestro-retrato.webp',
+          // La de la mejora final: el recorte de la introducción; la de su
+          // ficha, un retrato de frente como el de los demás (Iván, 02-12-2026).
           imagenMejora: 'imagenes/unico-maestro.webp',
           descripcion: 'El taxista que te vendió su licencia y su viejo Corolla la noche que te despidieron. Cuarenta años en la plaza. Se ha enterado de lo que has montado y vuelve, porque esto no se lo pierde.',
           frases: [
