@@ -3324,7 +3324,7 @@ prueba('La mejora final: con todo al máximo trae a Don Ramón, gratis, que ense
   const e = flotaDe(2);
   e.dinero = 1e9;
   const final = config.mejoras.find(function (m) { return m.requiereTodas; });
-  assert.ok(final && final.precio === 1000000);
+  assert.ok(final && final.precio === 500000);
   assert.ok(sim.faltaParaMejora(e, final).todas > 0, 'sin todo, no');
   assert.ok(!sim.comprarMejora(e, final.id).ok);
   config.mejoras.forEach(function (m) {

@@ -14,6 +14,22 @@ la tapa el texto.
   círculos de 36 a 88 px). `unico-paconi.webp`: Paconi; `unico-pelado.webp`: El Pelado;
   `unico-daniela.webp`: Daniela;
   `unico-maestro.webp`: Don Ramón, recortado de `intro-2.webp`.
+  Desde el 02-12-2026 ese recorte queda solo para la mejora final
+  (`imagenMejora`); su ficha tendrá un retrato como el de los demás ÚNICOS.
+  Prompt (con `unico-maestro.webp` o `intro-2.webp` adjunta):
+
+  > Using the attached image only as a reference for the character's
+  > identity, create a new square portrait avatar in flat editorial vector
+  > style, clean shapes, flat shadows, subtle grain, matching a set of
+  > character avatars. Limited palette: deep teal, toasted orange, cream
+  > and dark brown. Head and shoulders, **facing the viewer**, of the same
+  > man: a kind Madrid taxi driver in his late sixties, warm wrinkled face,
+  > grey hair at the sides, thick grey moustache, a gentle knowing smile,
+  > wearing the same dark flat cap and a brown cable-knit sweater over a
+  > white shirt collar. Plain soft toasted-orange background, no car, no
+  > rain, no city lights. Centered, the face filling most of the frame so it
+  > reads well inside a small circle. **No text, no letters, no numbers, no
+  > frame.**
 - `caras/`: retratos ilustrados de los conductores normales (256 × 256),
   recortados de hojas de 3 × 3 que genera Iván: `h01`… hombres, `m01`…
   mujeres (`config.conductores.caras`). Para añadir más: recortarlas y

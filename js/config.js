@@ -951,6 +951,9 @@
         // entre Paconi con su planta y El Pelado a doble turno.
         maestro: {
           nombre: 'Don Ramón', categoriaBase: 'L', imagen: 'imagenes/unico-maestro.webp',
+          // La de la mejora final: el recorte de la introducción (Iván, 02-12-2026).
+          // `imagen` pasará a su retrato de conductor cuando esté hecho.
+          imagenMejora: 'imagenes/unico-maestro.webp',
           descripcion: 'El taxista que te vendió su licencia y su viejo Corolla la noche que te despidieron. Cuarenta años en la plaza. Se ha enterado de lo que has montado y vuelve, porque esto no se lo pierde.',
           frases: [
             'Cuarenta años en la plaza, chaval. Cuarenta.',
@@ -1934,12 +1937,12 @@
         efecto: { demanda: 1.12, busqueda: 0.85 }
       },
       {
-        id: 'bodas', nombre: 'Bodas y eventos', rama: 'clientes', requiere: 'empresas', precio: 50000,
+        id: 'bodas', nombre: 'Bodas y eventos', rama: 'clientes', requiere: 'empresas', precio: 35000,
         descripcion: 'Coches para bodas, comuniones y cenas de empresa: las propinas son un 60 % más grandes.',
         efecto: { propinaImporte: 1.6 }
       },
       {
-        id: 'vip', nombre: 'Tarjeta de cliente VIP', rama: 'clientes', requiere: 'bodas', precio: 100000,
+        id: 'vip', nombre: 'Tarjeta de cliente VIP', rama: 'clientes', requiere: 'bodas', precio: 75000,
         descripcion: 'Los mejores clientes, siempre contigo: 10 puntos más de probabilidad de propina y un 10 % más de demanda.',
         efecto: { propinaProb: 0.1, demanda: 1.1 }
       },
@@ -1994,7 +1997,7 @@
         efecto: { demanda: 1.15 }
       },
       {
-        id: 'radio24', nombre: 'Radio-taxi 24 horas', rama: 'ciudad', requiere: 'ifema', precio: 90000,
+        id: 'radio24', nombre: 'Radio-taxi 24 horas', rama: 'ciudad', requiere: 'ifema', precio: 65000,
         descripcion: 'Centralita abierta día y noche: un 35 % menos de búsqueda.',
         efecto: { busqueda: 0.65 }
       },
@@ -2236,7 +2239,7 @@
       // La mejora final (Iván, 29-11-2026): debajo del árbol, solo con todas
       // las demás al máximo. Trae a Don Ramón, gratis, a tus candidatos.
       {
-        id: 'leyenda', nombre: 'El viejo taxista vuelve', rama: 'final', requiereTodas: true, precio: 1000000,
+        id: 'leyenda', nombre: 'El viejo taxista vuelve', rama: 'final', requiereTodas: true, precio: 500000,
         descripcion: 'El taxista que te vendió su licencia se entera de lo que has montado y vuelve a la plaza: Don Ramón, un conductor ÚNICO, gratis. Enseña el oficio a toda la flota: los demás esperan un 12 % menos y ganan un 25 % más de experiencia.',
         efecto: { unico: 'maestro' }
       }

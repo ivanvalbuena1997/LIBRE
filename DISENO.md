@@ -494,11 +494,11 @@ Cinco ramas, y cada una es una cadena (Iván, 18-11-2026): solo la primera no pi
 | --- | --- | --- | --- |
 | Clientes | Reseñas de cinco estrellas | 10.000 € | +5 % de demanda |
 | Clientes | Contrato con empresas | 25.000 € | +12 % de demanda, −15 % de búsqueda |
-| Clientes | Bodas y eventos | 50.000 € | Propinas un 60 % más grandes |
-| Clientes | Tarjeta de cliente VIP | 100.000 € | +10 puntos de probabilidad de propina, +10 % de demanda |
+| Clientes | Bodas y eventos | 35.000 € | Propinas un 60 % más grandes |
+| Clientes | Tarjeta de cliente VIP | 75.000 € | +10 puntos de probabilidad de propina, +10 % de demanda |
 | Ciudad y radio | Acuerdo con hospitales | 12.000 € | −25 % de búsqueda |
 | Ciudad y radio | Parada en IFEMA | 35.000 € | +15 % de demanda |
-| Ciudad y radio | Radio-taxi 24 horas | 90.000 € | −35 % de búsqueda |
+| Ciudad y radio | Radio-taxi 24 horas | 65.000 € | −35 % de búsqueda |
 | Vehículo | Diagnóstico por ordenador | 20.000 € | −15 % de combustible, averías un 20 % más baratas |
 | Vehículo | Asientos ergonómicos en toda la flota | 60.000 € | −30 % de cansancio y de bajas |
 | Taller y seguros | Seguro a todo riesgo | 7.500 € | Seguro a mitad de precio |
@@ -509,7 +509,7 @@ Cinco ramas, y cada una es una cadena (Iván, 18-11-2026): solo la primera no pi
 
 **Reequilibrio** (Iván, 02-12-2026, tras medirlas con `tests/mejoras.js`, docs/analisis-mejoras.md): las de la tabla tardaban demasiado en pagarse o apenas se notaban, así que se subieron sus efectos y bajaron algunos precios (los de arriba son los nuevos). Antes: Empresas +6 % y −10 %; Bodas +30 %; VIP +5 puntos y +4 %; Hospitales −15 %; IFEMA +8 %; Radio-taxi −20 %; Diagnóstico −20 % averías y −15 % pinchazos; Asientos −15 %; Seguro 10.000 € y −30 %; Chapa 25.000 € y −30 %; Concesionario 50.000 € y −15 %; Asesoría 80.000 € y finiquitos a mitad; Academia 150.000 € y +25 %.
 
-**La mejora final: «El viejo taxista vuelve»** (Iván, 29-11-2026). Debajo de las cinco ramas, unida a todas, con borde dorado y la cara de Don Ramón (en gris mientras está bloqueada). **1.000.000 €** y solo se puede comprar con **todas las demás mejoras al máximo**. Trae a **Don Ramón**, el taxista de la introducción que te vendió su licencia y su Corolla, como conductor ÚNICO **gratis** (sale el primero entre los candidatos y queda en tu agenda). Rinde como un LEGENDARIO, sin topes, con **cuarenta años de oficio** (−30 % de espera, +50 % de propinas, la mitad de bajas y nadie se le va sin pagar), y **enseña el oficio**: mientras tiene turno, los demás conductores esperan un 12 % menos y ganan un 25 % más de experiencia. Se pone malo en el 3 % de sus turnos (una jornada). Medido con el bot (docs/analisis-unicos.md): +90–115 € por jornada frente a un B, entre Paconi con su planta y El Pelado a doble turno (antes, con solo el −5 % a los demás, +18–47: menos que un LEGENDARIO). Su llegada se celebra en el grupo de la flota y tiene sus conversaciones (el atajo por Embajadores, la noche que te subió con la caja de cartón, y una con Paconi). Retrato recortado de la segunda escena de la introducción.
+**La mejora final: «El viejo taxista vuelve»** (Iván, 29-11-2026). Debajo de las cinco ramas, unida a todas, con borde dorado y la cara de Don Ramón (en gris mientras está bloqueada). **500.000 €** (Iván, 02-12-2026; antes 1.000.000 €) y solo se puede comprar con **todas las demás mejoras al máximo**. Trae a **Don Ramón**, el taxista de la introducción que te vendió su licencia y su Corolla, como conductor ÚNICO **gratis** (sale el primero entre los candidatos y queda en tu agenda). Rinde como un LEGENDARIO, sin topes, con **cuarenta años de oficio** (−30 % de espera, +50 % de propinas, la mitad de bajas y nadie se le va sin pagar), y **enseña el oficio**: mientras tiene turno, los demás conductores esperan un 12 % menos y ganan un 25 % más de experiencia. Se pone malo en el 3 % de sus turnos (una jornada). Medido con el bot (docs/analisis-unicos.md): +90–115 € por jornada frente a un B, entre Paconi con su planta y El Pelado a doble turno (antes, con solo el −5 % a los demás, +18–47: menos que un LEGENDARIO). Su llegada se celebra en el grupo de la flota y tiene sus conversaciones (el atajo por Embajadores, la noche que te subió con la caja de cartón, y una con Paconi). En la mejora, su cara recortada de la segunda escena de la introducción (`imagenMejora`); en su ficha, un retrato como el de los demás ÚNICOS (`imagen`, pendiente).
 
 ---
 

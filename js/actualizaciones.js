@@ -887,6 +887,10 @@
         {
           "n": 195,
           "texto": "Treinta conversaciones nuevas en el grupo de la flota: diez avisos tuyos a tus conductores (los rollos del datáfono, el depósito lleno, el relevo a la hora, una multa en el carril bus…) con sus respuestas, y veinte de charla entre ellos (la tarjeta del Carrefour, la novia que espera al novio en patinete, el cliente que iba a la T4 y volaba desde la T1…)."
+        },
+        {
+          "n": 196,
+          "texto": "Bajan de precio Bodas y eventos (35.000 €), la Tarjeta de cliente VIP (75.000 €), la Radio-taxi 24 horas (65.000 €) y la mejora final, El viejo taxista vuelve (500.000 €)."
         }
       ]
     }

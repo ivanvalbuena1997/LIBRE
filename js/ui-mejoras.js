@@ -78,7 +78,7 @@
     // La final lleva la cara de Don Ramón, el ÚNICO que trae.
     const m = Libre.config.mejoras.find(function (x) { return x.id === id; });
     const u = m && m.efecto && m.efecto.unico && Libre.config.conductores.unicos[m.efecto.unico];
-    if (u) return '<img class="mejora-cara" src="' + ui.esc(u.imagen) + '" alt="">';
+    if (u) return '<img class="mejora-cara" src="' + ui.esc(u.imagenMejora || u.imagen) + '" alt="">';
     return '<svg class="icono" viewBox="0 0 24 24" aria-hidden="true">' + (ICONOS_MEJORA[id] || ICONOS_MEJORA.limpieza) + '</svg>';
   }
 
