@@ -1787,7 +1787,7 @@
         { id: 'tuPuntual', lineas: [['tu', '{c2}, el relevo es a la hora, no a la hora «y algo».'], ['c2', 'Es que había un atasco en la M-30.'], ['c1', 'A las cuatro de la mañana. Sí, sí.']] },
         { id: 'tuCargador', lineas: [['tu', 'He dejado un cargador de móvil nuevo en el coche de {c1}. Que no se vaya con el primer cliente que lo pida.'], ['c1', 'Lo vigilo como si fuera mío. 🔌']] },
         { id: 'tuAgua', lineas: [['tu', 'Hace calor: os he puesto una caja de botellas de agua en el maletero. Para vosotros y para los clientes.'], ['c2', 'Eres un sol, jefe. ☀️'], ['c1', 'Y si alguien pide una con gas, ¿qué?'], ['tu', 'Que se la pida al camarero.']] },
-        { id: 'tuResenas', lineas: [['tu', 'Una clienta ha puesto en internet que {c1} es «el taxista más majo de Madrid». ⭐⭐⭐⭐⭐'], ['c2', 'Seguro que era su madre.'], ['c1', 'Envidia cochina.']] },
+        { id: 'tuResenas', lineas: [['tu', 'Una clienta ha puesto en internet: «{c1} es lo mejor que me ha pasado en un taxi en Madrid». ⭐⭐⭐⭐⭐'], ['c2', 'Seguro que era su madre.'], ['c1', 'Envidia cochina.']] },
         { id: 'tuMultas', lineas: [['tu', 'Me ha llegado una multa por saltarse el carril bus en Gran Vía. No digo nombres, {c2}.'], ['c2', 'Había un camión de reparto, jefe, te lo juro.']] },
         // Charla general (Iván, 02-12-2026: veinte más).
         { id: 'tarjeta', lineas: [['c1', 'Me ha intentado pagar uno con una tarjeta del Carrefour.'], ['c2', '¿Y?'], ['c1', 'Le he dado puntos, no cambio.']] },
