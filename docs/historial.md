@@ -262,3 +262,4 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 208. Las averías son más frecuentes: un 1 % al empezar cada turno (antes un 0,3 %), y suben con los km del coche: 1,5 % desde 50.000 km, 2 % desde 100.000, 3 % desde 150.000 y 4 % desde 200.000.
 209. Los conductores se cansan antes (1 de energía por minuto con pasajero, 0,6 buscando y 0,15 en la cola) y descansan 40 minutos en vez de 30. Los objetos y mejoras de cansancio pesan más.
 210. A las 7:00, al cerrar la caja, las carreras con el cliente a bordo se cobran enteras: ya no aparecen en el ticket del día siguiente.
+211. Veinte conversaciones nuevas en el grupo de la flota sobre normativa, tarifas y el gremio: las nuevas tarifas, el uniforme, la zona de bajas emisiones, una inspección en Atocha, el curso de inglés para taxistas, la noche de Fin de Año…

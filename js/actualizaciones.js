@@ -947,6 +947,10 @@
         {
           "n": 210,
           "texto": "A las 7:00, al cerrar la caja, las carreras con el cliente a bordo se cobran enteras: ya no aparecen en el ticket del día siguiente."
+        },
+        {
+          "n": 211,
+          "texto": "Veinte conversaciones nuevas en el grupo de la flota sobre normativa, tarifas y el gremio: las nuevas tarifas, el uniforme, la zona de bajas emisiones, una inspección en Atocha, el curso de inglés para taxistas, la noche de Fin de Año…"
         }
       ]
     }
