@@ -173,3 +173,86 @@ _3 semillas × 20 jornadas, en 2226 s._
   Concesionario, Asesoría y Academia no los puede medir el bot.
 - **El Curso de zonas** sigue siendo de lejos la mejor (se paga en 4–11
   minutos) también a 3.500 €.
+
+
+## Método nuevo (2 de diciembre de 2026, noche)
+
+`node tests/mejoras.js` (16 semillas × 30 jornadas, 2.304 partidas en 4
+procesos, 21 min). Cada mejora se **suma** a una flota con todas las demás;
+si es de demanda, búsqueda o cola, esa flota tampoco tiene las otras que
+tocan eso mismo (así no se tapan contra el techo de carreras por hora). El
+«±» es el margen (dos errores típicos entre semillas): si la cifra no pasa
+de él, «no se nota». Las de coste fijo (Póliza, Seguridad vial, Gestoría,
+Todo riesgo) salen con ±0,0 porque no cambian nada más de la partida.
+
+| Rama | Mejora | Precio (todos los niveles) | € por minuto (media) | Se paga en (media) | € por minuto (grande) | Se paga en (grande) |
+| --- | --- | --- | --- | --- | --- | --- |
+| clientes | Callejero al día | 400 € | 20,1 ± 25,1 | no se nota | 21,6 ± 24,4 | no se nota |
+| clientes | Taxi impecable | 600 € | 20,9 ± 20,4 | 29 min | 58,5 ± 19,4 | 10 min |
+| clientes | Publicidad en el taxi | 18.400 € | 281,5 ± 4,4 | 65 min | 664,1 ± 2,7 | 28 min |
+| clientes | Propinas | 14.130 € | 251,8 ± 31,7 | 56 min | 578,6 ± 40,8 | 24 min |
+| clientes | Pago con tarjeta | 1500 € | 20,4 ± 22,6 | no se nota | 106,0 ± 26,1 | 14 min |
+| clientes | Clientes de siempre | 2000 € | 10,6 ± 19,5 | no se nota | 76,4 ± 26,9 | 26 min |
+| clientes | Reseñas de cinco estrellas | 10.000 € | 20,9 ± 20,4 | 478 min | 58,5 ± 19,4 | 171 min |
+| clientes | Contrato con empresas | 25.000 € | 18,6 ± 18,3 | 1343 min | 72,5 ± 23,8 | 345 min |
+| clientes | Bodas y eventos | 35.000 € | 138,9 ± 2,1 | 252 min | 326,9 ± 2,2 | 107 min |
+| clientes | Tarjeta de cliente VIP | 75.000 € | 101,6 ± 21,4 | 738 min | 250,3 ± 29,1 | 300 min |
+| ciudad | Enchufe en los hoteles | 1200 € | 12,8 ± 30,2 | no se nota | 12,6 ± 50,6 | no se nota |
+| ciudad | Emisora de radio-taxi | 1800 € | 49,4 ± 32,2 | 36 min | 88,3 ± 30,2 | 20 min |
+| ciudad | Parada en Atocha y Chamartín | 2200 € | -5,5 ± 37,1 | no se nota | 44,5 ± 28,0 | 49 min |
+| ciudad | Acreditación de Barajas | 2600 € | 14,9 ± 32,2 | no se nota | 112,0 ± 23,9 | 23 min |
+| ciudad | Parada junto a las salas de fiesta | 2700 € | 19,0 ± 23,6 | no se nota | 78,9 ± 33,1 | 34 min |
+| ciudad | Turnos coordinados en Barajas | 3500 € | 0,8 ± 33,5 | no se nota | 39,5 ± 25,6 | 89 min |
+| ciudad | App de pedidos | 4050 € | 53,9 ± 32,2 | 75 min | 99,5 ± 30,2 | 41 min |
+| ciudad | Acuerdo con hospitales | 12.000 € | 39,0 ± 24,5 | 307 min | 92,6 ± 38,2 | 130 min |
+| ciudad | Parada en IFEMA | 35.000 € | 20,4 ± 22,6 | no se nota | 106,0 ± 26,1 | 330 min |
+| ciudad | Radio-taxi 24 horas | 65.000 € | 37,1 ± 26,1 | 1752 min | 105,3 ± 31,5 | 617 min |
+| vehiculo | Deflectores de viento | 350 € | 26,2 ± 22,1 | 13 min | 28,2 ± 32,2 | no se nota |
+| vehiculo | Curso de conducción eficiente | 800 € | -3,5 ± 39,8 | no se nota | 15,7 ± 31,4 | no se nota |
+| vehiculo | Neumáticos de bajo consumo | 900 € | -4,2 ± 39,8 | no se nota | 14,0 ± 31,4 | no se nota |
+| vehiculo | Neumáticos de alta gama | 1300 € | -20,0 ± 30,7 | no se nota | 4,2 ± 25,1 | no se nota |
+| vehiculo | Mampara y asientos de cuero | 1620 € | 2,6 ± 16,7 | no se nota | 34,1 ± 27,3 | 48 min |
+| vehiculo | Flota híbrida | 4000 € | -0,8 ± 39,5 | no se nota | 22,9 ± 33,7 | no se nota |
+| vehiculo | Depósito de GLP | 4800 € | -2,0 ± 37,4 | no se nota | 8,7 ± 16,2 | no se nota |
+| vehiculo | Climatizador bizona | 5500 € | 43,8 ± 25,1 | 125 min | 78,8 ± 46,6 | 70 min |
+| vehiculo | Diagnóstico por ordenador | 20.000 € | -1,1 ± 40,8 | no se nota | 13,1 ± 25,2 | no se nota |
+| vehiculo | Asientos ergonómicos en toda la flota | 60.000 € | 59,3 ± 40,8 | 1012 min | 182,0 ± 47,8 | 330 min |
+| taller | Mecánico propio | 3575 € | 10,3 ± 14,3 | no se nota | 30,7 ± 36,0 | no se nota |
+| taller | Curso de seguridad vial | 675 € | 1,5 ± 0,0 | 450 min | 3,8 ± 0,0 | 180 min |
+| taller | Póliza de flota | 900 € | 1,1 ± 0,0 | 800 min | 2,8 ± 0,0 | 320 min |
+| taller | Grúa propia | 1200 € | 21,3 ± 33,2 | no se nota | 53,6 ± 39,8 | 22 min |
+| taller | Leasing de coches | 2500 € | el bot no lo ve | | el bot no lo ve | |
+| taller | Gestoría propia | 14.500 € | 27,0 ± 0,0 | 537 min | 67,5 ± 0,0 | 215 min |
+| taller | Seguro a todo riesgo | 7500 € | 4,5 ± 0,0 | 1667 min | 11,2 ± 0,0 | 667 min |
+| taller | Taller de chapa y pintura | 15.000 € | 3,3 ± 12,2 | no se nota | 12,4 ± 31,1 | no se nota |
+| taller | Concesionario de confianza | 35.000 € | el bot no lo ve | | el bot no lo ve | |
+| taller | Asesoría laboral | 50.000 € | el bot no lo ve | | el bot no lo ve | |
+| jornada | Sacudir esterillas | 5310 € | 1,7 ± 34,7 | no se nota | 32,8 ± 42,2 | no se nota |
+| jornada | Jornada larga | 5500 € | -23,0 ± 27,6 | no se nota | -63,1 ± 27,7 | no se nota |
+| jornada | Taquillas | 161.900 € | el bot no lo ve | | el bot no lo ve | |
+| jornada | Máquina de café en la cochera | 5500 € | 68,5 ± 35,6 | 80 min | 126,1 ± 40,5 | 44 min |
+| jornada | Departamento de RRHH | 37.000 € | el bot no lo ve | | el bot no lo ve | |
+| jornada | Curso gestión de zonas | 3500 € | 320,7 ± 34,8 | 11 min | 851,5 ± 35,0 | 4 min |
+| jornada | Oficina de gestión | 4000 € | 100,4 ± 39,0 | 40 min | 259,4 ± 30,2 | 15 min |
+| jornada | Modo incógnito | 15.000 € | el bot no lo ve | | el bot no lo ve | |
+| jornada | Cazatalentos | 25.000 € | el bot no lo ve | | el bot no lo ve | |
+| jornada | Academia de taxistas | 80.000 € | el bot no lo ve | | el bot no lo ve | |
+
+_16 semillas × 30 jornadas, 2304 partidas en 4 procesos, en 1287 s._
+
+**Lo que sale:**
+- **Ahora sí se ven las de demanda y búsqueda**, con márgenes de ±20–40 €
+  por minuto (antes, ±80 y tapadas). Con la flota grande: Reseñas +59 (se
+  paga en ~3 h), Contrato con empresas +73 (~6 h), Hospitales +93 (~2 h),
+  Parada en IFEMA +106 (~5,5 h) y Radio-taxi 24 horas +105 (~10 h).
+- **Las caras que más rinden:** Bodas y eventos (+327, ~1 h 45 min) y la
+  Tarjeta VIP (+250, ~5 h). Los Asientos ergonómicos, +182 (~5,5 h).
+- **Las que siguen flojas:** Seguro a todo riesgo (~11 h con la grande), y
+  el Taller de chapa y el Diagnóstico por ordenador no se notan: las
+  averías y el combustible pesan poco en la caja.
+- **Las baratas del principio** se pagan en 4–90 minutos, como se quería; el
+  Curso gestión de zonas sigue siendo la mejor (4–11 min).
+- Filas iguales (Taxi impecable y Reseñas; Pago con tarjeta e IFEMA): tienen
+  el mismo efecto sobre la misma base, así que son la misma partida.
+- Jornada larga sale negativa por minuto: alarga la jornada (más carreras
+  por jornada, no por minuto), como ya se sabía.
