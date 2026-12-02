@@ -2358,6 +2358,35 @@ button.ficha-objeto:focus-visible { outline: 3px solid var(--marca); outline-off
 .mejora-ganado strong { color: var(--dinero); font-size: var(--t-seccion); font-variant-numeric: tabular-nums; }
 .mejora-ganado small { grid-column: 1 / -1; color: var(--tinta-suave); font-size: var(--t-mini); }
 .hoja-mejora .nodo-comprar { justify-content: space-between; padding: 0 var(--esp-6); }
+/* «Tu flota con las mejoras» (Iván, 02-12-2026): tarjeta plegable encima del
+   árbol; tres columnas (qué, sin mejoras, ahora). Lo que tus mejoras cambian,
+   en azul y en negrita. */
+.flota-valores { margin-bottom: var(--esp-5); overflow: hidden; }
+.flota-cabecera {
+  display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 48px;
+  padding: var(--esp-3) var(--esp-6); border: 0; background: transparent; color: var(--tinta);
+  font-family: var(--letra-titulo); font-weight: 800; font-size: var(--t-cuerpo); text-align: left; cursor: pointer;
+}
+.flota-cabecera:focus-visible { outline: 3px solid var(--marca); outline-offset: -3px; }
+.flota-plegar { font-size: var(--t-mini); color: var(--tinta-suave); }
+#valores-flota { padding: 0 var(--esp-6) var(--esp-5); }
+.flota-nota { margin: 0 0 var(--esp-3); font-size: var(--t-mini); color: var(--tinta-suave); }
+.flota-columnas, .flota-fila { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--esp-3); align-items: baseline; }
+.flota-columnas { font-size: var(--t-micro); font-weight: 800; color: var(--tinta-suave); text-transform: uppercase; letter-spacing: 0.5px; }
+.flota-columnas span:not(:first-child), .flota-sin, .flota-ahora { text-align: right; }
+.flota-grupo { margin: var(--esp-5) 0 var(--esp-1); font-size: var(--t-pequeno); color: var(--marca); }
+.flota-valores ul { margin: 0; padding: 0; list-style: none; }
+.flota-fila { padding: var(--esp-2) var(--esp-1); border-top: 1px solid var(--linea); font-size: var(--t-pequeno); border-radius: var(--r-insignia); }
+.flota-nombre { color: var(--tinta); }
+.flota-sin { color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.flota-ahora { color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.flota-fila--mejorada .flota-ahora { color: var(--marca); font-weight: 800; }
+.flota-fila--zona { border-top: 0; padding-top: 0; }
+.flota-fila--larga { grid-template-columns: 1fr; gap: 2px; }
+.flota-fila--larga .flota-sin, .flota-fila--larga .flota-ahora { text-align: left; }
+.flota-fila--larga small { font-weight: 600; color: var(--tinta-suave); }
+.flota-fila--zona .flota-nombre { padding-left: var(--esp-4); color: var(--tinta-suave); font-size: var(--t-mini); }
+
 /* «Antes → después» de una mejora (Iván, 02-12-2026). */
 .mejora-valores { margin-top: var(--esp-4); padding: var(--esp-3) var(--esp-4); border-radius: var(--r-tarjeta); background: var(--tinte-azul); }
 .mejora-valores p { margin: 0 0 var(--esp-2); font-size: var(--t-pequeno); color: var(--tinta-suave); }

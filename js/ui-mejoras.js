@@ -251,10 +251,96 @@
       '<span class="arbol-final-nombre">' + ui.esc(m.nombre) + '</span></div>';
   }
 
+  /*
+   * «Tu flota con las mejoras» (Iván, 02-12-2026): una tarjeta plegable
+   * encima del árbol con todos los valores que tocan las mejoras, sin
+   * ninguna y ahora (Libre.sim.valoresFlota). Al comprar, las filas que
+   * cambian destellan. Abierta o plegada se recuerda en el navegador.
+   */
+  ui.valoresFlotaAbierto = (function () {
+    try { return !!raiz.localStorage.getItem('libre-valores-flota'); } catch (e) { return false; }
+  })();
+  ui.valoresFlotaAntes = null;   // los valores del último dibujo, para el destello
+  const GRUPOS_FLOTA = { clientes: 'Clientes', coches: 'Coches', conductores: 'Conductores', jornada: 'Jornada y empresa' };
+  const NOMBRES_FLOTA = {
+    demanda: 'Demanda', busqueda: 'Tiempo buscando cliente', cola: 'Espera en la cola de Barajas',
+    propinaProb: 'Carreras con propina', propinaImporte: 'Propina, sobre el importe', publicidad: 'Publicidad por carrera',
+    pinchazo: 'Pinchazos, por turno', pinchazoCoste: 'Coste de un pinchazo', pinchazoHoras: 'Parado por un pinchazo',
+    averiaCoste: 'Coste de una avería', averiaDias: 'Duración de una avería', seguro: 'Seguro, por coche y día',
+    precioCoche: 'Precio de los coches', porcentajeConductor: 'Lo que se queda el conductor', cansancio: 'Cansancio',
+    descanso: 'Descansos', baja: 'Bajas, por turno', experiencia: 'Experiencia de los conductores', finiquito: 'Finiquito',
+    candidatos: 'Candidatos', gestionZonas: 'Eligen la zona que más deja', incognito: 'Los de nivel 10, también en libranza',
+    rebuscar: 'Buscar otros candidatos', jornada: 'Duración de la jornada', almacen: 'Almacén',
+    esterillas: 'Esterillas, al acabar el turno', dejarVolante: 'Puedes dejar el volante',
+    tasaSociedad: 'Gastos de la SL, por conductor y día', zonas: 'Zonas abiertas'
+  };
+  function nombreFila(f) {
+    if (f.modelo) return 'Combustible, ' + Libre.config.vehiculos.modelos[f.modelo].nombre + ' (100 km)';
+    return NOMBRES_FLOTA[f.clave] || f.clave;
+  }
+  function eurosSueltos(n) { return n.toLocaleString('es-ES', { maximumFractionDigits: 2 }) + ' €'; }
+  function porCiento(v) { return ui.factor(Math.round(v * 1000) / 10) + ' %'; }
+  function textoValor(f, v) {
+    if (v === null || v === undefined) return f.unidad === 'horas' ? 'el resto del turno' : 'nada';
+    switch (f.unidad) {
+      case 'factor': return pct(v);
+      case 'prob': return porCiento(v);
+      case 'euros': return ui.euros(v);
+      case 'horas': return ui.factor(v) + ' h';
+      case 'minutos': return ui.factor(Math.round(v * 10) / 10) + ' min';
+      case 'segundos': return ui.numero(v) + ' s';
+      case 'objetos': return ui.numero(v) + ' objetos';
+      case 'si': return v ? 'Sí' : 'No';
+      case 'rango':
+        if (f.de === 'finiquito') return v.min === 0 && v.max === 0 ? 'gratis' : eurosSueltos(v.min) + ' + ' + eurosSueltos(v.max) + ' por nivel';
+        if (f.de === 'prob') return ui.factor(Math.round(v.min * 1000) / 10) + '–' + porCiento(v.max);
+        if (f.de === 'jornadas') return ui.factor(Math.round(v.min * 10) / 10) + '–' + ui.factor(Math.round(v.max * 10) / 10) + ' jornadas';
+        return v.min.toLocaleString('es-ES', { maximumFractionDigits: 2 }) + '–' + eurosSueltos(v.max);
+      default: return String(v);
+    }
+  }
+  function htmlFilaFlota(f, nombre, sin, ahora, sub, cambia) {
+    const distinto = JSON.stringify(sin) !== JSON.stringify(ahora);
+    // Un texto largo (los candidatos): a todo el ancho, uno debajo del otro.
+    if (f.unidad === 'texto' && String(ahora).length > 12) {
+      return '<li class="flota-fila flota-fila--larga' + (distinto ? ' flota-fila--mejorada' : '') + (cambia ? ' destello' : '') + '">' +
+        '<span class="flota-nombre">' + ui.esc(nombre) + '</span>' +
+        '<span class="flota-sin"><small>Sin mejoras:</small> ' + ui.esc(textoValor(f, sin)) + '</span>' +
+        '<span class="flota-ahora"><small>Ahora:</small> ' + ui.esc(textoValor(f, ahora)) + '</span></li>';
+    }
+    return '<li class="flota-fila' + (sub ? ' flota-fila--zona' : '') + (distinto ? ' flota-fila--mejorada' : '') + (cambia ? ' destello' : '') + '">' +
+      '<span class="flota-nombre">' + ui.esc(nombre) + '</span><span class="flota-sin">' + ui.esc(textoValor(f, sin)) + '</span>' +
+      '<span class="flota-ahora">' + ui.esc(textoValor(f, ahora)) + '</span></li>';
+  }
+  function htmlValoresFlota(estado) {
+    const abierta = ui.valoresFlotaAbierto;
+    const filas = Libre.sim.valoresFlota(estado);
+    const antes = ui.valoresFlotaAntes;
+    const ahora = {};
+    filas.forEach(function (f) { ahora[f.clave] = JSON.stringify([f.ahora, f.zonas]); });
+    ui.valoresFlotaAntes = ahora;
+    const cabecera = '<button type="button" class="flota-cabecera" data-valores-flota aria-expanded="' + abierta + '" aria-controls="valores-flota">' +
+      '<span>Tu flota con las mejoras</span><span class="flota-plegar" aria-hidden="true">' + (abierta ? '▲' : '▼') + '</span></button>';
+    if (!abierta) return '<div class="ui-tarjeta flota-valores">' + cabecera + '</div>';
+    const cuerpo = Object.keys(GRUPOS_FLOTA).map(function (g) {
+      const lista = filas.filter(function (f) { return f.grupo === g; }).map(function (f) {
+        const cambia = antes && antes[f.clave] !== undefined && antes[f.clave] !== ahora[f.clave];
+        return htmlFilaFlota(f, nombreFila(f), f.sin, f.ahora, false, cambia) + f.zonas.map(function (z) {
+          return htmlFilaFlota(f, 'en ' + Libre.config.zonas[z.zona].nombre, z.sin, z.ahora, true, cambia);
+        }).join('');
+      }).join('');
+      return '<h4 class="flota-grupo">' + GRUPOS_FLOTA[g] + '</h4><ul>' + lista + '</ul>';
+    }).join('');
+    return '<div class="ui-tarjeta flota-valores">' + cabecera + '<div id="valores-flota">' +
+      '<p class="flota-nota">Lo que cambian las mejoras que tienes, para toda la flota (sin los rasgos, objetos ni nivel de cada conductor, que van en su ficha).</p>' +
+      '<div class="flota-columnas" aria-hidden="true"><span></span><span>Sin mejoras</span><span>Ahora</span></div>' + cuerpo + '</div></div>';
+  }
+
   const seccionMejoras = {
     id: 'sec-mejoras',
     firma: function (estado) {
-      return JSON.stringify([ui.nodoAbierto, estado.mejoras]);
+      // Con la tabla de la flota abierta, también lo que la cambia sin mejoras (zonas, SL).
+      return JSON.stringify([ui.nodoAbierto, estado.mejoras, ui.valoresFlotaAbierto, !!estado.empresa]);
     },
     html: function (estado) {
       const c = Libre.config;
@@ -267,6 +353,7 @@
       }).join('');
       return '<div class="pantalla-titulo"><h2 class="ui-titulo ui-titulo--pantalla">Mejoras</h2>' +
         '<span>' + Object.keys(estado.mejoras).filter(function (k) { return estado.mejoras[k]; }).length + ' de ' + c.mejoras.length + '</span></div>' +
+        htmlValoresFlota(estado) +
         '<div class="arbol"><div class="arbol-raiz"><img src="docs/logo/libre-icono.webp" alt="Libre"></div>' +
         '<div class="arbol-ramas">' + columnas + '</div>' + htmlFinal(estado) + '</div>' + htmlHojaMejora(estado);
     },

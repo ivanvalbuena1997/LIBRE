@@ -378,6 +378,90 @@
     return { antes: modificadores(estado, zona), despues: calcularModificadores(copia, zona), zona: zona || null, efecto };
   }
 
+  /*
+   * Los valores de la flota que cambian las mejoras (Iván, 02-12-2026: una
+   * tabla en Mejoras que se pone al día al comprar). Cada fila:
+   * { grupo, clave, unidad, sin, ahora, zonas: [{ zona, sin, ahora }] }:
+   * `sin`, sin ninguna mejora; `ahora`, con las tuyas. Solo los valores de
+   * las mejoras: no cuentan los rasgos, objetos ni nivel de cada conductor
+   * (eso, en su ficha). `zonas`: las zonas donde alguna mejora tuya lo deja
+   * distinto (las de soloZona). `unidad` dice cómo leerlo:
+   *   factor   1 = sin cambio (la interfaz lo enseña en %)
+   *   prob     probabilidad (0,15 = 15 %)
+   *   euros, minutos, horas, segundos, objetos, jornadas
+   *   rango    { min, max } (en `de`: 'euros', 'prob' o 'jornadas')
+   *   si       true / false
+   *   texto    ya escrito (candidatos)
+   */
+  function valoresFlota(estado) {
+    const c = cfg();
+    const ev = c.eventos;
+    const sin = calcularModificadores({ mejoras: {} });
+    const conMejoras = modificadores(estado);
+    const filas = [];
+    function fila(grupo, clave, unidad, valor, extra) {
+      const f = Object.assign({ grupo, clave, unidad, sin: valor(sin, null), ahora: valor(conMejoras, null), zonas: [] }, extra || {});
+      // Lo que solo existe en una zona (la cola de Barajas): sus valores, sin subfilas.
+      if (f.soloEn) {
+        f.sin = valor(calcularModificadores({ mejoras: {} }, f.soloEn), f.soloEn);
+        f.ahora = valor(modificadores(estado, f.soloEn), f.soloEn);
+        filas.push(f);
+        return;
+      }
+      Object.keys(c.zonas).forEach(function (z) {
+        if (!zonaDesbloqueada(estado, z)) return;
+        const enZona = valor(modificadores(estado, z), z);
+        if (JSON.stringify(enZona) !== JSON.stringify(f.ahora)) f.zonas.push({ zona: z, sin: valor(calcularModificadores({ mejoras: {} }, z), z), ahora: enZona });
+      });
+      filas.push(f);
+    }
+    const rango = function (min, max, k) { return { min: min * k, max: max * k }; };
+    // Clientes
+    fila('clientes', 'demanda', 'factor', function (m) { return m.demanda; });
+    fila('clientes', 'busqueda', 'factor', function (m) { return m.busqueda; });
+    fila('clientes', 'cola', 'factor', function (m) { return m.cola; }, { soloEn: 'aeropuerto' });
+    fila('clientes', 'propinaProb', 'prob', function (m) { return ev.propina.probCarrera + m.propinaProb; });
+    fila('clientes', 'propinaImporte', 'rango', function (m) { return rango(ev.propina.porcentajeMin, ev.propina.porcentajeMax, m.propinaImporte); }, { de: 'prob' });
+    fila('clientes', 'publicidad', 'euros', function (m) { return m.publicidad; });
+    // Coches: el combustible, por gama (sin la escala de coches, que no es de mejoras).
+    Object.keys(c.vehiculos.modelos).forEach(function (id) {
+      const modelo = c.vehiculos.modelos[id];
+      fila('coches', 'combustible:' + id, 'euros', function (m) {
+        return 100 * (modelo.electrico ? modelo.kwh100Km / 100 * c.combustible.precioKwh * m.consumo
+          : modelo.consumoLitros100Km / 100 * c.combustible.precioLitro * m.consumo * m.consumoCombustion);
+      }, { modelo: id });
+    });
+    fila('coches', 'pinchazo', 'prob', function (m) { return ev.pinchazo.probTurno * m.pinchazo; });
+    fila('coches', 'pinchazoCoste', 'euros', function (m) { return ev.pinchazo.coste * m.pinchazoCoste; });
+    fila('coches', 'pinchazoHoras', 'horas', function (m) { return m.pinchazoHoras || null; });
+    fila('coches', 'averiaCoste', 'rango', function (m) { return rango(ev.averia.costeMin, ev.averia.costeMax, m.averiaCoste); }, { de: 'euros' });
+    fila('coches', 'averiaDias', 'rango', function (m) { return rango(ev.averia.jornadasMin, ev.averia.jornadasMax, m.averiaDias); }, { de: 'jornadas' });
+    fila('coches', 'seguro', 'euros', function (m) { return c.costesFijos.seguroDiarioPorVehiculo * m.seguro; });
+    fila('coches', 'precioCoche', 'factor', function (m) { return m.precioCoche; });
+    // Conductores
+    fila('conductores', 'porcentajeConductor', 'prob', function (m) { return c.conductores.porcentaje * m.porcentajeConductor; });
+    fila('conductores', 'cansancio', 'factor', function (m) { return m.cansancio; });
+    fila('conductores', 'descanso', 'minutos', function (m) { return c.cansancio.descansoMinutos * m.descanso; });
+    fila('conductores', 'baja', 'prob', function (m) { return ev.baja.probTurno * m.baja; });
+    fila('conductores', 'experiencia', 'factor', function (m) { return m.experiencia; });
+    fila('conductores', 'finiquito', 'rango', function (m) { return rango(c.conductores.finiquito.base, c.conductores.finiquito.porNivel, m.finiquito); }, { de: 'finiquito' });
+    fila('conductores', 'candidatos', 'texto', function (m) { return textoRepartoCandidatos(estado, m.pesosCandidatos || {}); });
+    fila('conductores', 'gestionZonas', 'si', function (m) { return m.gestionZonas; });
+    fila('conductores', 'incognito', 'si', function (m) { return m.incognito; });
+    fila('conductores', 'rebuscar', 'si', function (m) { return m.rebuscar; });
+    // Jornada y empresa
+    fila('jornada', 'jornada', 'segundos', function (m) { return c.reloj.segundosPorDia + m.segundosDia; });
+    fila('jornada', 'almacen', 'objetos', function (m) { return c.objetos.almacen + m.almacen; });
+    fila('jornada', 'esterillas', 'rango', function (m) { return m.monedasMax ? { min: m.monedasMin, max: m.monedasMax } : null; }, { de: 'euros' });
+    fila('jornada', 'dejarVolante', 'si', function (m) { return m.dejarVolante; });
+    fila('jornada', 'tasaSociedad', 'euros', function (m) { return c.sociedad.porConductorDiario * m.tasaSociedad; });
+    fila('jornada', 'zonas', 'texto', function () { return zonasDisponibles(estado).length + ' de ' + Object.keys(c.zonas).length; });
+    // Las zonas abiertas no dependen de `m`: sin mejoras, las que no piden ninguna.
+    const z = filas[filas.length - 1];
+    z.sin = Object.keys(c.zonas).filter(function (id) { return !c.zonas[id].requiere; }).length + ' de ' + Object.keys(c.zonas).length;
+    return filas;
+  }
+
   /* Parte de cada carrera que se queda el conductor (la Oficina la rebaja). */
   function porcentajeConductor(estado) {
     const menos = quienesDirigen(estado).reduce(function (s, x) { return s + (x.u.dirige.porcentaje || 0); }, 0);
@@ -4664,6 +4748,7 @@
     factorJornada,
     modificadores,
     modificadoresTrasComprar,
+    valoresFlota,
     comprarMejora,
     nivelMejora,
     siguienteNivel,

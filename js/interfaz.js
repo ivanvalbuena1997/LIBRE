@@ -723,6 +723,13 @@
         opciones.redibujar();
         return;
       }
+      // La tabla de valores de la flota (Mejoras): abrir o plegar.
+      if (ev.target.closest('[data-valores-flota]')) {
+        ui.valoresFlotaAbierto = !ui.valoresFlotaAbierto;
+        try { raiz.localStorage.setItem('libre-valores-flota', ui.valoresFlotaAbierto ? '1' : ''); } catch (e) { /* da igual */ }
+        opciones.redibujar();
+        return;
+      }
       if (ev.target.closest('[data-cerrar-mejora]')) {
         ui.nodoAbierto = null;
         opciones.redibujar();

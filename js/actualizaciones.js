@@ -903,6 +903,10 @@
         {
           "n": 199,
           "texto": "En la hoja de cada mejora ves ahora cómo quedarían los valores si la compras, contando las que ya tienes: «Demanda: +20,8 % → +26,8 %», «Lo que se queda el conductor: 50 % → 45 %»…"
+        },
+        {
+          "n": 200,
+          "texto": "En Mejoras, encima del árbol, «Tu flota con las mejoras»: una tabla plegable con todos los valores de tu flota que cambian las mejoras (demanda, búsqueda, propinas, combustible, averías, descansos, finiquitos…), sin mejoras y ahora. Al comprar una, las filas que cambian destellan."
         }
       ]
     }

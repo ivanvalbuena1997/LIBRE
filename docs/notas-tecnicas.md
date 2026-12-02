@@ -827,6 +827,16 @@ nombra sin decir en qué archivo están: búscalas con grep.
   `finiquito` (lo usa `costeDespido(t, estado)`; sin `estado`, sin mejoras)
   y `experiencia` (multiplica `niveles.porCarrera` en
   `terminarCarreraConductor()`). Iconos en `ICONOS_MEJORA`.
+- «Tu flota con las mejoras» (Iván, 02-12-2026): `valoresFlota(estado)` da
+  las filas `{ grupo, clave, unidad, sin, ahora, zonas }` con los valores de
+  la config sin ninguna mejora (`calcularModificadores({ mejoras: {} })`) y
+  con las tuyas; `zonas`, las zonas abiertas donde una mejora `soloZona` lo
+  deja distinto; `soloEn` (la cola, solo en el aeropuerto) da los valores de
+  esa zona sin subfilas. La interfaz (`htmlValoresFlota()`, ui-mejoras.js)
+  pone nombres y formato por `unidad`; abierta o plegada en
+  `ui.valoresFlotaAbierto` (localStorage `libre-valores-flota`, clic con
+  `data-valores-flota`); el destello sale de comparar con
+  `ui.valoresFlotaAntes`.
 - «Antes → después» en la hoja de cada mejora (Iván, 02-12-2026):
   `modificadoresTrasComprar(estado, id)` da `{ antes, despues, zona, efecto }`
   con los modificadores de ahora y los que habría con el siguiente nivel

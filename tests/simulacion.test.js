@@ -1512,6 +1512,28 @@ prueba('Antes → después: lo que cambiaría comprar una mejora, sin tocar la p
   assert.strictEqual(sim.modificadoresTrasComprar(e, 'taquillas'), null);
 });
 
+prueba('Tu flota con las mejoras: sin mejoras y ahora, también por zona', function () {
+  const e = flotaDe(1);
+  const fila = function (clave) { return sim.valoresFlota(e).find(function (f) { return f.clave === clave; }); };
+  assert.strictEqual(fila('demanda').sin, 1);
+  assert.strictEqual(fila('demanda').ahora, 1);
+  e.mejoras.limpieza = 1;
+  e.mejoras.asesoria = 1;
+  e.mejoras.propinas = 1;
+  cerca(fila('demanda').ahora, 1.05, 1e-9);
+  assert.deepStrictEqual(fila('finiquito').ahora, { min: 0, max: 0 });
+  assert.ok(fila('propinaProb').ahora > fila('propinaProb').sin);
+  // La de una sola zona sale en su subfila, no en el total.
+  e.mejoras.paradaOcio = 1;
+  const busqueda = fila('busqueda');
+  assert.strictEqual(busqueda.ahora, 1);
+  const ocio = busqueda.zonas.find(function (z) { return z.zona === 'ocio'; });
+  assert.ok(ocio && ocio.ahora < 1);
+  // La cola, solo la de Barajas.
+  e.mejoras.colaBarajas = 1;
+  assert.ok(fila('cola').ahora < 1);
+});
+
 prueba('Asesoría laboral: despedir sale gratis (Iván, 02-12-2026)', function () {
   const e = flotaDe(1);
   e.dinero = 1e6;
