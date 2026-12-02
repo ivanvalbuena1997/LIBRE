@@ -681,10 +681,11 @@
           descripcion: 'Ve antes que nadie a los clientes: un 80 % menos de clientes sin pagar y un 10 % menos de espera.' },
         { id: 'honrado', nombre: 'Honrado', opuesto: 'aprovechado', efecto: { objeto: 2, propina: 1.35 },
           descripcion: 'Devuelve todo y los clientes lo saben: el doble de objetos devueltos y un 35 % más de propinas.' },
-        { id: 'buho', nombre: 'Búho', opuesto: 'trasnochador', efecto: { esperaNoche: 0.88 },
-          descripcion: 'Rinde de noche: un 12 % menos de espera en el turno de noche.' },
-        { id: 'madrugador', nombre: 'Madrugador', opuesto: 'dormilon', efecto: { esperaDia: 0.88 },
-          descripcion: 'Rinde de día: un 12 % menos de espera en el turno de día.' },
+        // Iván, 02-12-2026: del −12 al −15 % (sus opuestos quitaban más de lo que daban).
+        { id: 'buho', nombre: 'Búho', opuesto: 'trasnochador', efecto: { esperaNoche: 0.85 },
+          descripcion: 'Rinde de noche: un 15 % menos de espera en el turno de noche.' },
+        { id: 'madrugador', nombre: 'Madrugador', opuesto: 'dormilon', efecto: { esperaDia: 0.85 },
+          descripcion: 'Rinde de día: un 15 % menos de espera en el turno de día.' },
         { id: 'pulcro', nombre: 'Pulcro', opuesto: 'guarro', efecto: { limpieza: 0.5, propina: 1.45 },
           descripcion: 'Taxi siempre impecable: limpiar un vómito le cuesta la mitad y un 45 % más de propinas.' },
         // Iván, 18-11-2026. Equilibrio: cerca de +5 % con la venta de objetos rebajada.

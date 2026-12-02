@@ -951,6 +951,10 @@
         {
           "n": 211,
           "texto": "Veinte conversaciones nuevas en el grupo de la flota sobre normativa, tarifas y el gremio: las nuevas tarifas, el uniforme, la zona de bajas emisiones, una inspección en Atocha, el curso de inglés para taxistas, la noche de Fin de Año…"
+        },
+        {
+          "n": 212,
+          "texto": "Las cualidades Búho y Madrugador rinden algo más: un 15 % menos de espera en su turno (antes un 12 %)."
         }
       ]
     }

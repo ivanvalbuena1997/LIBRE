@@ -263,3 +263,4 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 209. Los conductores se cansan antes (1 de energía por minuto con pasajero, 0,6 buscando y 0,15 en la cola) y descansan 40 minutos en vez de 30. Los objetos y mejoras de cansancio pesan más.
 210. A las 7:00, al cerrar la caja, las carreras con el cliente a bordo se cobran enteras: ya no aparecen en el ticket del día siguiente.
 211. Veinte conversaciones nuevas en el grupo de la flota sobre normativa, tarifas y el gremio: las nuevas tarifas, el uniforme, la zona de bajas emisiones, una inspección en Atocha, el curso de inglés para taxistas, la noche de Fin de Año…
+212. Las cualidades Búho y Madrugador rinden algo más: un 15 % menos de espera en su turno (antes un 12 %).

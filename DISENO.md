@@ -298,8 +298,8 @@ Equilibrio (Iván, 17-11-2026): cada cualidad vale cerca de **+5 %** de lo que d
 | De hierro | −80 % de bajas y −9 % de espera | Enfermizo | el doble de bajas y +8,5 % de espera |
 | Ojo avizor | −80 % de clientes sin pagar y −10 % de espera | Despistado | el doble de clientes sin pagar y +11 % de espera |
 | Honrado | el doble de objetos devueltos y +35 % de propinas | Aprovechado | −70 % de objetos devueltos y −60 % de propinas |
-| Búho | −12 % de espera de noche | Trasnochador flojo | +18 % de espera de noche |
-| Madrugador | −12 % de espera de día | Dormilón | +16 % de espera de día |
+| Búho | −15 % de espera de noche (02-12-2026; antes −12 %) | Trasnochador flojo | +18 % de espera de noche |
+| Madrugador | −15 % de espera de día (02-12-2026; antes −12 %) | Dormilón | +16 % de espera de día |
 | Pulcro | la mitad de limpieza y +45 % de propinas | Guarro | +70 % de limpieza y −45 % de propinas |
 | Urraca (18-11-2026) | +20 % de objetos encontrados y un 15 % de que suban de categoría | Desastre | −40 % de objetos encontrados |
 | Anfibio (18-11-2026) | cobra ×3,1 en las carreras que empiezan lloviendo | Azucarillo | no trabaja mientras llueve: se queda en el coche hasta que escampa |

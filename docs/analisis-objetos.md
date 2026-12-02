@@ -486,3 +486,10 @@ _16 semillas × 80 jornadas, en 480 s_
   pesan igual al final (Guarro −55,6, Antipático −35,5, Aprovechado −35,8).
 - **Despistado** pesa más con los impagos al 5 % (−9,4 / −10,6 / −30,3);
   Ojo avizor, su opuesto, +7,9 / +8 / +13,2.
+
+**Búho y Madrugador al −15 % de espera** (Iván, 02-12-2026; antes −12 %),
+`SOLO=buho,madrugador,trasnochador,dormilon node tests/objetos.js 16 80`:
+Búho +3,0 / +3,6 / −3,4 (antes +2,2 / +3,1 / +0,1) y Madrugador +4,9 /
++2,7 / −5,6 (antes +1,1 / +2,9 / −0,8). Suben un poco al principio; al
+final quedan dentro del ruido (±3–4 €). Sus opuestos siguen en −4 a −5 €:
+esperar menos choca con los clientes que hay, esperar más quita carreras.
