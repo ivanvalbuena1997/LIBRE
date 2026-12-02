@@ -147,3 +147,97 @@ Las seis propuestas están aplicadas:
 - A los 150 minutos hay 9 licencias y unos 2.050 € de neto por jornada.
 
 **Conductores:** siguen siendo casi todos B (15 de 16 a los 150 minutos). La mayoría se contrata antes de tener RRHH, y el bot no despide a nadie para cambiarlo por uno mejor.
+
+
+## 3.ª medición (2 de diciembre de 2026)
+
+`node tests/objetos.js 16 80` (8 min), con las reglas de hoy: cansancio,
+propinas y recompensas repartidas con el conductor, mejoras reequilibradas.
+Misma flota que antes (3 licencias, 5 conductores B de nivel 5). Las bases
+han bajado (neto «tarde» 72,5 € por conductor y jornada; el 18-11 eran
+115 €) por el cansancio, los sucesos y lo que ahora se queda el conductor.
+Ruido: ±1 € por cifra.
+
+Base pronto: neto 58,6 € y encuentra 9,1 € por conductor y jornada
+Base tarde: neto 72,5 € y encuentra 10,7 € por conductor y jornada
+| Qué | Cat. | Pronto: neto (±) | Pronto: encontrado | Tarde: neto (±) | Tarde: encontrado | Tarde: total |
+| --- | --- | --- | --- | --- | --- | --- |
+| Mapa del Metro de 1998 | B | 0,0 (0,0) | 0,0 | 0,0 (0,0) | 0,0 | 0,0 |
+| Perrito del salpicadero | B | 0,8 (0,9) | -0,0 | 2,3 (1,0) | -0,3 | 1,9 |
+| Rosario del retrovisor | B | 0,4 (1,1) | 1,0 | 0,1 (0,9) | -0,1 | 0,0 |
+| Ambientador | B | -0,5 (0,5) | 0,8 | 0,0 (1,2) | -0,1 | -0,0 |
+| Cojín lumbar | B | -0,1 (0,6) | 1,2 | 1,3 (0,6) | 0,2 | 1,6 |
+| Termo de café | B | -0,6 (1,2) | 1,4 | 1,4 (1,0) | -0,5 | 0,9 |
+| Gafas de sol | B | -0,3 (1,1) | 0,1 | -0,2 (0,9) | -0,6 | -0,8 |
+| Funda de asientos | B | 1,4 (0,8) | 1,1 | 1,2 (0,7) | -0,3 | 0,9 |
+| Pegatina «Aceptamos Bizum» | B | 0,9 (0,8) | 1,6 | -0,1 (0,9) | 0,0 | -0,1 |
+| Luces LED de colores en el techo | B | -0,6 (1,0) | 1,0 | 0,0 (0,9) | -0,6 | -0,6 |
+| Paquete de pañuelos | B | -0,0 (0,8) | 0,9 | 1,3 (0,7) | -0,4 | 0,8 |
+| Callejero de papel | B | 0,5 (1,1) | 0,7 | 0,8 (1,0) | 0,6 | 1,4 |
+| GPS | A | 1,8 (0,8) | 1,1 | 2,6 (1,0) | -0,2 | 2,4 |
+| Manómetro de ruedas | A | 0,8 (0,8) | 0,1 | 1,1 (0,7) | -0,3 | 0,8 |
+| Caramelos para clientes | A | 0,6 (1,0) | 0,6 | -0,5 (0,9) | 1,4 | 0,9 |
+| Espejo panorámico | A | 0,9 (0,8) | 1,6 | -0,1 (0,9) | 0,0 | -0,1 |
+| Vitaminas | A | -0,7 (0,6) | 1,3 | 1,4 (0,6) | -0,0 | 1,3 |
+| Alfombrillas de goma | A | 1,7 (1,1) | 1,5 | 1,6 (0,9) | -0,0 | 1,5 |
+| Paquete de chicles de menta | A | 1,3 (0,9) | 0,7 | 1,9 (1,6) | -0,1 | 1,7 |
+| Linterna de bolsillo | A | -1,1 (0,8) | 4,7 | -1,2 (1,0) | 2,7 | 1,5 |
+| Cámara de seguridad | A | 2,5 (0,8) | 2,1 | 1,5 (0,8) | 0,1 | 1,6 |
+| Antifaz de avión | A | 0,2 (1,4) | 2,0 | 0,7 (1,0) | -0,7 | -0,0 |
+| Rueda de repuesto | S | 4,5 (1,0) | 1,4 | 4,6 (0,7) | -0,4 | 4,2 |
+| Radio-escáner | S | 2,1 (0,7) | 0,8 | 3,9 (1,0) | 0,2 | 4,1 |
+| Kit de herramientas | S | 1,1 (0,8) | 1,0 | 1,3 (0,8) | 0,4 | 1,7 |
+| Cargador para clientes | S | -1,6 (0,9) | 0,6 | 1,9 (0,8) | -0,4 | 1,6 |
+| Botiquín | S | 0,4 (0,7) | 2,0 | 1,2 (0,7) | 0,1 | 1,3 |
+| Saco de 10 kg de colines | S | 0,0 (0,0) | 0,0 | 0,0 (0,0) | 0,0 | 0,0 |
+| Spotify Premium | S | -4,6 (0,7) | 0,8 | -1,6 (0,8) | 0,3 | -1,3 |
+| Datáfono portátil | S | 0,6 (1,1) | 0,2 | -1,1 (1,0) | -0,7 | -1,8 |
+| Calcetines de la suerte (sin lavar) | S | 6,5 (1,2) | 0,5 | 3,7 (1,1) | 0,4 | 4,1 |
+| Bufanda mitad y mitad | S | 0,1 (0,9) | 1,5 | 0,8 (0,9) | -0,6 | 0,2 |
+| Ventilador de pinza | S | -2,4 (0,9) | 1,1 | -3,2 (1,1) | 0,2 | -2,9 |
+| Bolsa para vómitos | S+ | 3,4 (1,0) | 0,4 | 4,5 (0,9) | 0,2 | 4,7 |
+| Navegador con tráfico en directo | S+ | 4,3 (1,2) | 0,6 | 5,3 (0,9) | -0,0 | 5,3 |
+| Silla ergonómica | S+ | -0,9 (0,9) | 1,3 | -0,2 (0,8) | 0,1 | -0,2 |
+| Nevera con agua fría | S+ | 2,3 (1,2) | 1,4 | 4,2 (0,9) | 0,8 | 5,0 |
+| Detector de baches | S+ | 2,6 (0,8) | -0,0 | 2,9 (0,7) | -0,4 | 2,5 |
+| Asiento con masaje | S+ | 2,5 (1,2) | 1,7 | 1,2 (1,3) | -0,0 | 1,2 |
+| Gato de la suerte | S+ | -0,4 (0,7) | 4,3 | 0,2 (0,7) | 5,9 | 6,1 |
+| Detector de metales | S+ | -0,8 (0,6) | 6,6 | -0,8 (1,1) | 6,8 | 6,1 |
+| Planta de Paconi | L | 5,3 (0,8) | 2,1 | 8,0 (0,7) | 2,6 | 10,6 |
+| Puré de J.A. | L | 11,6 (1,3) | 0,5 | 13,2 (0,9) | 1,6 | 14,7 |
+| Bocata de calamares infinito | L | 9,5 (1,0) | 1,9 | 7,5 (0,9) | 0,9 | 8,5 |
+| Porción de pizza | L | 7,2 (1,1) | 1,0 | 8,6 (0,9) | 0,2 | 8,8 |
+| Bidón energético | L | 7,1 (1,0) | 2,3 | 8,0 (1,1) | 0,6 | 8,6 |
+| Café con porras de las 6 de la mañana | L | 5,3 (0,8) | 1,9 | 4,9 (1,0) | 0,1 | 5,1 |
+| Cualidad Urraca | rasgo | -1,1 (0,9) | 5,9 | -0,9 (0,8) | 3,3 | 2,4 |
+| Cualidad Conoce la ciudad | rasgo | 4,7 (1,7) | 0,3 | 4,7 (0,7) | 0,3 | 5,0 |
+| Cualidad Simpático | rasgo | 1,0 (1,0) | 0,8 | 2,3 (1,0) | 0,2 | 2,6 |
+| Defecto Desastre | rasgo | -1,3 (0,8) | -2,9 | -1,5 (1,1) | -4,3 | -5,8 |
+| Defecto Lento | rasgo | -9,2 (1,3) | 0,5 | -6,8 (0,9) | -1,1 | -7,9 |
+_456 s_
+
+**Lo que sale:**
+- **Los de impagos no dan casi nada** (Bizum −0,1, Espejo −0,1, Rosario 0,
+  Datáfono −1,8, Cámara +1,6): solo un 2 % de las carreras se van sin pagar
+  y de esas solo pierdes tu parte. Además estaban desordenados: la Cámara
+  (A) anula todos los impagos y da propinas; el Datáfono (S) solo quita la
+  mitad; el Espejo (A) hace lo mismo que la Pegatina Bizum (B).
+- **Los de propinas tampoco** (Ambientador 0, LED −0,6, Caramelos +0,9,
+  Bufanda +0,2, Cargador +1,6): la propina media es ~2 % de lo facturado
+  (15 % de las carreras, del 5 al 25 % del importe) y ahora la mitad es
+  del conductor. Hasta Simpático (el doble de propinas) da +2,6 €.
+- **Los de cansancio salen en cero o en negativo** (Ventilador −2,9,
+  Spotify −1,3, Silla −0,2, Antifaz 0, Masaje +1,2). Comprobado aparte
+  (8 semillas × 20 jornadas): con el Ventilador la flota hace las mismas
+  carreras (104 por jornada) pero anda 72 km más en vacío. En esta flota
+  hay más coches que clientes, así que descansar no quita carreras y
+  ahorra combustible. Las Porras (descansos un 67 % más cortos) sí dan
+  carreras (+7 %), pero se quedan en +5,1 €.
+- **Fuera de su tier:** en S, Datáfono, Ventilador, Spotify, Bufanda,
+  Botiquín, Cargador y Kit de herramientas dan menos de 2 € (lo de una
+  A); en S+, Silla y Masaje; en L, las Porras (+5,1) dan menos que las
+  mejores S+ (+6).
+- **Bien colocados:** los LEGENDARIOS (Puré +14,7, Paconi +10,6, Pizza,
+  Bidón y Bocata ~+8,5), las mejores S+ (Gato y Detector +6,1, Navegador
+  +5,3, Nevera +5, Bolsa +4,7) y las mejores S (Rueda +4,2, Escáner y
+  Calcetines +4,1).
