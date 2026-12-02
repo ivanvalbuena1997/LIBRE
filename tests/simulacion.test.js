@@ -1537,6 +1537,25 @@ prueba('Tu flota con las mejoras: sin mejoras y ahora, también por zona', funct
   assert.ok(fila('cola').ahora < 1);
 });
 
+prueba('Propinas y recompensas: el conductor se queda su parte y cuentan en su facturado', function () {
+  const e = flotaDe(1);
+  e.reloj.minutos = 22 * 60;                     // noche: trabaja el conductor
+  const t = e.licencias[0].turnos.noche;
+  Object.assign(t, { categoria: 'B', cualidad: null, cualidad2: null, defecto: null, defecto2: null, objetos: [] });
+  e.eventosForzados = [{ tipo: 'propina' }, { tipo: 'objeto', arg: '1' }];
+  const conductoresAntes = e.caja.hoy.conductores;
+  // Hasta que acabe su primera carrera.
+  let vueltas = 0;
+  while (!(t.carreras > 0) && vueltas++ < 2000) sim.avanzar(e, 0.05);
+  assert.ok(t.carreras > 0, 'ha terminado una carrera');
+  const extras = e.caja.hoy.extras;
+  assert.ok(extras > 0, 'propina y recompensa');
+  const pagado = e.caja.hoy.conductores - conductoresAntes;
+  cerca(pagado, (e.caja.hoy.ingresos + extras) * sim.porcentajeConductor(e), 1e-6);
+  cerca(t.facturado, e.caja.hoy.ingresos + extras, 1e-6);
+  cerca(e.caja.hoy.porConductor[t.id], t.facturado, 1e-6);
+});
+
 prueba('Asesoría laboral: despedir sale gratis (Iván, 02-12-2026)', function () {
   const e = flotaDe(1);
   e.dinero = 1e6;
@@ -1839,9 +1858,12 @@ prueba('estadísticas: cada jornada cerrada va al historial con lo de cada uno',
   cerca(r.ingresos, e.caja.ayer.ingresos);
   cerca(r.neto, sim.netoCaja(e.caja.ayer));
   assert.strictEqual(r.tu, 0, 'tienes turno pero no has conducido');
-  // Lo de los conductores y lo tuyo suman lo que entró en la caja.
+  // Lo de los conductores y lo tuyo suman lo que entró en la caja: las
+  // carreras y, desde el 02-12-2026, sus propinas y recompensas (extras;
+  // sin mejoras, no hay otros extras).
   const suma = Object.keys(r.conductores).reduce(function (a, k) { return a + r.conductores[k]; }, r.tu);
-  cerca(suma, r.ingresos, 0.01);
+  cerca(suma, r.ingresos + e.caja.ayer.extras, 0.01);
+  assert.ok(e.caja.ayer.extras > 0, 'en una jornada hay alguna propina');
   assert.ok(e.mejorDia && e.mejorDia.ingresos === r.ingresos);
   const m = sim.mediasDiarias(e);
   assert.strictEqual(m.conductores.length, 3);

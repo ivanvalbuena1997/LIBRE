@@ -3728,11 +3728,14 @@
     estado.caja.hoy.km += carrera.km + (carrera.kmVacio || 0);
     const enLicencia = ubicacionJugador(estado);
     sumarKm(estado, enLicencia && buscarLicencia(estado, enLicencia.licenciaId), carrera.km + (carrera.kmVacio || 0));
-    const antes = estado.totales.ingresos;
+    // Lo facturado: la carrera, su propina y la recompensa de un objeto
+    // devuelto (Iván, 02-12-2026: antes, solo la carrera).
+    const antes = estado.totales.ingresos + estado.caja.hoy.extras;
     eventosDeCarrera(estado, resumen, carrera, { quien: 'jugador', nombre: 'Tú' });
+    const facturado = estado.totales.ingresos + estado.caja.hoy.extras - antes;
     const u = ubicacionJugador(estado);
-    if (u) sumarFacturado(estado, buscarLicencia(estado, u.licenciaId), estado.totales.ingresos - antes);
-    apuntarFacturado(estado, { quien: 'jugador' }, estado.totales.ingresos - antes, carrera.inicio);
+    if (u) sumarFacturado(estado, buscarLicencia(estado, u.licenciaId), facturado);
+    apuntarFacturado(estado, { quien: 'jugador' }, facturado, carrera.inicio);
     ganarExperienciaPersonaje(estado, resumen, cfg().personaje.experiencia.tuCarrera);
   }
 
@@ -3928,9 +3931,11 @@
     apuntarKmConductor(estado, turno, carrera.km + carrera.kmVacio);
     sumarKm(estado, licenciaDelTurno(estado, turno), carrera.km + carrera.kmVacio);
     if (carrera.vacio) return;
-    const antes = estado.totales.ingresos;
+    // Lo facturado: la carrera, su propina y la recompensa de un objeto
+    // devuelto (Iván, 02-12-2026: antes, solo la carrera).
+    const antes = estado.totales.ingresos + estado.caja.hoy.extras;
     eventosDeCarrera(estado, resumen, carrera, turno);
-    const cobrado = estado.totales.ingresos - antes;
+    const cobrado = estado.totales.ingresos + estado.caja.hoy.extras - antes;
     sumarFacturado(estado, estado.licencias.find(function (l) { return l.turnos.dia === turno || l.turnos.noche === turno; }), cobrado);
     turno.carreras = (turno.carreras || 0) + 1;
     turno.facturado = (turno.facturado || 0) + cobrado;
@@ -4025,6 +4030,8 @@
       consumirForzado(estado, 'propina');
       const propina = carrera.importe * entre(estado, ev.propina.porcentajeMin, ev.propina.porcentajeMax) * m.propinaImporte * (coche.propinaImporte || 1);
       incidencia(estado, resumen, 'propina', 'Propina de ' + Libre.ui_euros(propina) + '.', propina, 'extras', quien);
+      // El conductor se queda su parte, como de la carrera (Iván, 02-12-2026).
+      if (esConductor) gastar(estado, resumen, 'conductores', propina * porcentajeConductor(estado));
     }
 
     if (toca(estado, 'objeto', ev.objeto.probCarrera * topeConductor('objeto', f.objeto, quien))) {
@@ -4034,6 +4041,7 @@
         (esConductor ? sujeto + ' devuelve ' : 'Devuelves ') + objeto.nombre +
         ' olvidado en el taxi: el cliente ' + (esConductor ? 'le' : 'te') + ' da ' +
         Libre.ui_euros(objeto.recompensa) + ' de recompensa.', objeto.recompensa, 'extras', quien);
+      if (esConductor) gastar(estado, resumen, 'conductores', objeto.recompensa * porcentajeConductor(estado));
     }
 
     if (toca(estado, 'vomito', probVomito(estado, carrera))) {

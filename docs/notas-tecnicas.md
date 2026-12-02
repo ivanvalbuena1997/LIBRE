@@ -126,6 +126,11 @@ nombra sin decir en qué archivo están: búscalas con grep.
   `config.conductores.niveles.porCarrera`; `nivelConductor()` sale de la
   tabla `niveles.experiencia` (10 niveles) y cada nivel acorta la espera.
   También se guardan `carreras` y `facturado` desde que lo contrataste.
+  Facturado (Iván, 02-12-2026): la carrera, su propina y la recompensa de
+  un objeto devuelto (lo que sube `totales.ingresos` más `caja.hoy.extras`
+  en `eventosDeCarrera()`), en `terminarCarreraConductor()` y en tu
+  `terminarCarrera()`; de la propina y la recompensa, el conductor se queda
+  `porcentajeConductor()` (gasto 'conductores'), como de la carrera.
   Subir de nivel avisa con su retrato (evento 'nivel', no va al ticket).
   Para probar:
   `Libre.darExperiencia('Laura', 100)` en la consola (y dinero:

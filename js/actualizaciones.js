@@ -907,6 +907,10 @@
         {
           "n": 200,
           "texto": "En Mejoras, encima del árbol, «Tu flota con las mejoras»: una tabla plegable con todos los valores de tu flota que cambian las mejoras (demanda, búsqueda, propinas, combustible, averías, descansos, finiquitos…), sin mejoras y ahora. Al comprar una, las filas que cambian destellan."
+        },
+        {
+          "n": 201,
+          "texto": "Las propinas y las recompensas por devolver objetos olvidados se reparten ahora como las carreras: tu conductor se queda su parte (el 50 %, o el 45 % con la Oficina de gestión). Y cuentan en su facturación: su ficha, «Tus taxis hoy», sus medias y el top 10."
         }
       ]
     }
