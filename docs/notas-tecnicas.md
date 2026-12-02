@@ -812,7 +812,11 @@ nombra sin decir en qué archivo están: búscalas con grep.
   cerrar la caja, `chatAlCierre()` (tras `registrarDia()`, con 'record' y
   'negativo') escribe de `porCierre.min` a `max` conversaciones
   (`escribirConversacion()`: c1 es quien lo vivió; los ÚNICOS solo si
-  tienen turno, `cumpleRequisitos()`; sin repetir las `recientes`).
+  tienen turno, `cumpleRequisitos()`; sin repetir las `recientes`). Desde el 02-12-2026 (Iván), `recientes`
+  son todas las que ya han salido en el ciclo, sin límite: `sinSalir(chat,
+  grupo)` da las de un grupo (la charla, las de un suceso, las preguntas)
+  que aún no han salido y, si ya salieron todas, las borra de `recientes`
+  y empieza otro ciclo de ese grupo (antes, `sinRepetir`: las últimas 15).
   `enviarPrimerMensaje()` (el texto propuesto, `primerMensajeChat()`) lo
   estrena; antes no se escribe nada. `leerChat()`. Daniela no hace de c1
   ni c2 (`conductoresDelChat()`): habla con sus frases. Pantalla:

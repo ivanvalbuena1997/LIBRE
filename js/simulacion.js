@@ -448,6 +448,8 @@
     fila('coches', 'pinchazo', 'prob', function (m) { return ev.pinchazo.probTurno * m.pinchazo; });
     fila('coches', 'pinchazoCoste', 'euros', function (m) { return ev.pinchazo.coste * m.pinchazoCoste; });
     fila('coches', 'pinchazoHoras', 'horas', function (m) { return m.pinchazoHoras || null; });
+    // Ninguna mejora la cambia (Iván, 02-12-2026: que salga igual); sube con los km del coche.
+    fila('coches', 'averiaProb', 'prob', function () { return ev.averia.probTurno; });
     fila('coches', 'averiaCoste', 'rango', function (m) { return rango(ev.averia.costeMin, ev.averia.costeMax, m.averiaCoste); }, { de: 'euros' });
     fila('coches', 'averiaDias', 'rango', function (m) { return rango(ev.averia.jornadasMin, ev.averia.jornadasMax, m.averiaDias); }, { de: 'jornadas' });
     fila('coches', 'seguro', 'euros', function (m) { return c.costesFijos.seguroDiarioPorVehiculo * m.seguro; });
@@ -986,11 +988,23 @@
     });
     const sobran = chat.mensajes.length - cfg().chat.maxMensajes;
     if (sobran > 0) chat.mensajes.splice(0, sobran);
-    if (conv.id) {
-      chat.recientes.push(conv.id);
-      if (chat.recientes.length > cfg().chat.sinRepetir) chat.recientes.shift();
-    }
+    if (conv.id && chat.recientes.indexOf(conv.id) === -1) chat.recientes.push(conv.id);
     return true;
+  }
+
+  /*
+   * Sin repetir hasta que hayan salido todas (Iván, 02-12-2026: antes, solo
+   * las últimas 15). `chat.recientes` guarda las que ya han salido; de un
+   * grupo (la charla, las de un suceso, las preguntas…) solo valen las que
+   * no; cuando ya han salido todas las del grupo, se borran de la lista y
+   * vuelve a empezar el ciclo de ese grupo.
+   */
+  function sinSalir(chat, grupo) {
+    const libres = grupo.filter(function (x) { return chat.recientes.indexOf(x.id) === -1; });
+    if (libres.length || !grupo.length) return libres;
+    const ids = grupo.map(function (x) { return x.id; });
+    chat.recientes = chat.recientes.filter(function (id) { return ids.indexOf(id) === -1; });
+    return grupo.slice();
   }
 
   /* ¿Se cumple lo que pide una conversación (ÚNICOS con turno, un tocayo de Paconi)? */
@@ -1013,9 +1027,10 @@
     const cuantas = enteroEntre(estado, c.porCierre.min, c.porCierre.max);
     const usadas = [];
     const grupos = [];   // como mucho una de cada grupo por cierre
-    const valida = function (conv) {
-      return chat.recientes.indexOf(conv.id) === -1 && usadas.indexOf(conv.id) === -1 &&
-        !(conv.grupo && grupos.indexOf(conv.grupo) !== -1) && cumpleRequisitos(estado, conv);
+    // Las que pueden salir de un grupo: sin salir aún en el ciclo, ni hoy, ni otra de su coro.
+    const validas = function (filtro) {
+      return sinSalir(chat, c.conversaciones.filter(function (x) { return filtro(x) && cumpleRequisitos(estado, x); }))
+        .filter(function (x) { return usadas.indexOf(x.id) === -1 && !(x.grupo && grupos.indexOf(x.grupo) !== -1); });
     };
     let escritas = 0;
     // Primero lo que ha pasado (en orden al azar, sin repetir tipo).
@@ -1023,7 +1038,7 @@
     pistas.forEach(function (p) { if (tipos.indexOf(p.tipo) === -1) tipos.push(p.tipo); });
     while (tipos.length && escritas < cuantas) {
       const tipo = tipos.splice(Math.floor(azar(estado) * tipos.length), 1)[0];
-      const posibles = c.conversaciones.filter(function (x) { return x.cuando === tipo && valida(x); });
+      const posibles = validas(function (x) { return x.cuando === tipo; });
       if (!posibles.length) continue;
       const conv = posibles[Math.floor(azar(estado) * posibles.length)];
       const pista = pistas.find(function (p) { return p.tipo === tipo && p.quien; });
@@ -1033,7 +1048,7 @@
     // Y, si faltan, charla (las de los ÚNICOS, solo si están).
     let intentos = 0;
     while (escritas < cuantas && intentos++ < 10) {
-      const posibles = c.conversaciones.filter(function (x) { return !x.cuando && valida(x); });
+      const posibles = validas(function (x) { return !x.cuando; });
       if (!posibles.length) break;
       const conv = posibles[Math.floor(azar(estado) * posibles.length)];
       if (conv.prob !== undefined && azar(estado) >= conv.prob) continue;
@@ -1089,10 +1104,10 @@
       chat.noLeidos++;
     });
     if (azar(estado) >= cp.prob) return;
-    const posibles = cp.lista.filter(function (q) {
-      if (chat.recientes.indexOf(q.id) !== -1 || !cumplePregunta(estado, q)) return false;
+    const posibles = sinSalir(chat, cp.lista.filter(function (q) {
+      if (!cumplePregunta(estado, q)) return false;
       return !q.cuando || (pistas || []).some(function (p) { return p.tipo === q.cuando && p.quien; });
-    });
+    }));
     if (!posibles.length) return;
     const q = posibles[Math.floor(azar(estado) * posibles.length)];
     const normales = conductoresNormales(estado);
@@ -1134,8 +1149,7 @@
       chat.mensajes.push(m);
       chat.noLeidos++;
     });
-    chat.recientes.push(q.id);
-    if (chat.recientes.length > cfg().chat.sinRepetir) chat.recientes.shift();
+    if (chat.recientes.indexOf(q.id) === -1) chat.recientes.push(q.id);
     const sobran = chat.mensajes.length - cfg().chat.maxMensajes;
     if (sobran > 0) chat.mensajes.splice(0, sobran);
   }
@@ -1226,9 +1240,9 @@
   function chatAlInstante(estado, tipo) {
     const chat = estado.chat;
     if (!chat || !chat.iniciado) return false;
-    const posibles = cfg().chat.conversaciones.filter(function (x) {
-      return x.cuando === tipo && chat.recientes.indexOf(x.id) === -1 && cumpleRequisitos(estado, x);
-    });
+    const posibles = sinSalir(chat, cfg().chat.conversaciones.filter(function (x) {
+      return x.cuando === tipo && cumpleRequisitos(estado, x);
+    }));
     if (!posibles.length) return false;
     const conv = posibles[Math.floor(azar(estado) * posibles.length)];
     return escribirConversacion(estado, conv, jornadaDe(estado.reloj.minutos), null);

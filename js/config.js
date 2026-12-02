@@ -1613,13 +1613,14 @@
      *            las de `cuando`, c1 es el que lo vivió), 'tu' o un ÚNICO.
      *            En el texto, {c1}, {c2}, {tu}, {zona}, {empresa} y {km} (los
      *            del coche de quien abre la conversación).
-     * Se guardan los últimos `maxMensajes` mensajes; no se repite una
-     * conversación de las últimas `sinRepetir`. Equilibrio.
+     * Se guardan los últimos `maxMensajes` mensajes. Una conversación no
+     * vuelve a salir hasta que han salido todas las de su grupo (la charla,
+     * las de cada suceso, las preguntas; Iván, 02-12-2026: antes, solo no se
+     * repetían las últimas 15). Equilibrio.
      */
     chat: {
       maxMensajes: 80,
       porCierre: { min: 1, max: 3 },
-      sinRepetir: 15,
       primero: {
         texto: 'Equipo: hoy hemos montado {empresa} S.L. El negocio va bien gracias a vosotros. ¡A por más carreras!',
         lineas: [['c1', '¡Enhorabuena, jefe!'], ['c2', '¿Eso significa subida de sueldo?']]

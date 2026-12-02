@@ -927,6 +927,14 @@
         {
           "n": 205,
           "texto": "Cinco objetos más fuertes: el Ventilador de pinza (−20 % de cansancio), Spotify Premium (+25 % de propinas y −15 % de cansancio), el Kit de herramientas (la mitad de averías y −40 % de pinchazos), el Botiquín (−55 % de bajas) y el Detector de baches, que además baja la espera un 7 %."
+        },
+        {
+          "n": 206,
+          "texto": "El grupo de la flota ya no repite conversaciones: una no vuelve a salir hasta que han salido todas las de su tipo (la charla, las de cada suceso y las preguntas)."
+        },
+        {
+          "n": 207,
+          "texto": "En Mejoras, «Tu flota con las mejoras» enseña también la probabilidad de avería por turno (ninguna mejora la cambia; sube con los km del coche)."
         }
       ]
     }

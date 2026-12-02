@@ -266,7 +266,7 @@
     demanda: 'Demanda', busqueda: 'Tiempo buscando cliente', cola: 'Espera en la cola de Barajas',
     propinaProb: 'Carreras con propina', propinaImporte: 'Propina, sobre el importe', publicidad: 'Publicidad por carrera',
     pinchazo: 'Pinchazos, por turno', pinchazoCoste: 'Coste de un pinchazo', pinchazoHoras: 'Parado por un pinchazo',
-    averiaCoste: 'Coste de una avería', averiaDias: 'Duración de una avería', seguro: 'Seguro, por coche y día',
+    averiaProb: 'Averías, por turno (más con los km)', averiaCoste: 'Coste de una avería', averiaDias: 'Duración de una avería', seguro: 'Seguro, por coche y día',
     precioCoche: 'Precio de los coches', porcentajeConductor: 'Lo que se queda el conductor', cansancio: 'Cansancio',
     descanso: 'Descansos', baja: 'Bajas, por turno', experiencia: 'Experiencia de los conductores', finiquito: 'Finiquito',
     candidatos: 'Candidatos', gestionZonas: 'Eligen la zona que más deja', incognito: 'Los de nivel 10, también en libranza',

@@ -3342,6 +3342,29 @@ prueba('Grupo: un enfado deja despedir gratis desde el mensaje, con la carta de 
   assert.ok(!sim.despedirPorBarbaridad(e, 12345).ok, 'solo desde un enfado');
 });
 
+prueba('Grupo: una conversación no se repite hasta que han salido todas las de su grupo', function () {
+  const e = sim.crearEstadoInicial(0);
+  e.dinero = 1e7;
+  sim.comprarLicencia(e); sim.comprarLicencia(e);
+  e.licencias.forEach(function (l) {
+    if (!l.vehiculo) sim.comprarVehiculo(e, l.id);
+    ['dia', 'noche'].forEach(function (tn) { if (!l.turnos[tn]) sim.contratarConductor(e, l.id, tn, 0); });
+  });
+  assert.ok(sim.montarSociedad(e, 'Prueba').ok);
+  assert.ok(sim.enviarPrimerMensaje(e, 'Hola').ok);
+  const caja = { dia: 3, chat: [], carreras: 0, ingresos: 0, extras: 0, combustible: 0, conductores: 0, fijos: 0, otros: 0, incidencias: {} };
+  const charla = config.chat.conversaciones.filter(function (c) { return !c.cuando && !c.requiere; }).map(function (c) { return c.id; });
+  assert.ok(charla.length >= 40);
+  const salidas = [];
+  for (let i = 0; i < 200 && salidas.length < 40; i++) {
+    const antes = e.chat.recientes.slice();
+    sim.chatAlCierre(e, caja);
+    e.chat.recientes.forEach(function (id) { if (antes.indexOf(id) === -1 && charla.indexOf(id) !== -1) salidas.push(id); });
+  }
+  assert.ok(salidas.length >= 40);
+  assert.strictEqual(new Set(salidas.slice(0, 40)).size, 40, 'las 40 primeras, todas distintas');
+});
+
 prueba('Grupo: con Paconi y 3 Pacos o Franciscos, le corean tres tocayos distintos', function () {
   const e = sim.crearEstadoInicial(0);
   e.dinero = 1e7;
@@ -3367,7 +3390,12 @@ prueba('Grupo: con Paconi y 3 Pacos o Franciscos, le corean tres tocayos distint
     return e.chat.mensajes.slice(n);
   };
   otros[0].nombre = 'Paco'; otros[1].nombre = 'Francisco';
-  assert.strictEqual(probar().length, 0, 'con dos tocayos no sale');
+  // Con dos, el coro no sale (desde el 02-12-2026, con todas las demás ya
+  // salidas, empieza otro ciclo de charla: sale otra).
+  const textosCoro = [];
+  config.chat.conversaciones.filter(function (c) { return coro.indexOf(c.id) !== -1; })
+    .forEach(function (c) { c.lineas.forEach(function (l) { textosCoro.push(l[1]); }); });
+  assert.ok(probar().every(function (m) { return textosCoro.indexOf(m.texto) === -1; }), 'con dos tocayos no sale');
   otros[2].nombre = 'Paco';
   const nuevos = probar();
   assert.strictEqual(nuevos.length, 5, 'una sola de las tres por cierre');
@@ -3492,9 +3520,11 @@ prueba('Grupo: preguntas con dos respuestas, lo que conllevan y su nota; caducan
     sim.abrirPregunta(e, caja, []);
     const f = e.chat.mensajes.find(function (x) { return x.pregunta && x.pregunta.id === 'futbolista'; });
     assert.ok(f);
-    e.chat.recientes = ids.slice();
+    // Sin pregunta nueva (desde el 02-12-2026, con todas salidas empieza otro ciclo).
+    config.chat.preguntas.prob = 0;
     caja.dia = 6;
     sim.abrirPregunta(e, caja, []);
+    config.chat.preguntas.prob = 1;
     assert.ok(f.pregunta.caducada);
     assert.strictEqual(e.chat.mensajes[e.chat.mensajes.length - 1].texto, config.chat.preguntas.sinRespuesta);
     // Cambio de turno: se intercambian de verdad.
