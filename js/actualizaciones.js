@@ -911,6 +911,10 @@
         {
           "n": 201,
           "texto": "Las propinas y las recompensas por devolver objetos olvidados se reparten ahora como las carreras: tu conductor se queda su parte (el 50 %, o el 45 % con la Oficina de gestión). Y cuentan en su facturación: su ficha, «Tus taxis hoy», sus medias y el top 10."
+        },
+        {
+          "n": 202,
+          "texto": "Más clientes se van sin pagar: un 5 % de las carreras (antes un 2 %). Los objetos que lo evitan (la Pegatina de Bizum, el Rosario, el Espejo, la Cámara y el Datáfono) ahora sí se notan."
         }
       ]
     }

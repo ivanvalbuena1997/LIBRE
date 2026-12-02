@@ -64,7 +64,9 @@
         nombre: 'Propinas', probCarrera: 0.15,
         porcentajeMin: 0.05, porcentajeMax: 0.25    // sobre el importe de la carrera
       },
-      sinPagar: { nombre: 'Sin pagar', probCarrera: 0.02 },
+      // Iván, 02-12-2026: del 2 al 5 %, para que los objetos que los evitan
+      // (Bizum, Rosario, Espejo, Cámara, Datáfono) valgan algo. Equilibrio.
+      sinPagar: { nombre: 'Sin pagar', probCarrera: 0.05 },
       // Vómitos (Iván): mucho más de noche y, sobre todo, a la salida del ocio.
       // probCarrera es de día; probNoche, de horaNocheInicio a horaNocheFin;
       // probPorZona manda sobre las dos. Efecto: limpieza y horasParado sin trabajar.

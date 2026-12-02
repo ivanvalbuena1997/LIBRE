@@ -411,7 +411,7 @@ Van a la caja y salen como incidencias en el ticket. Hasta el 17-11-2026, sin me
 | Evento | Cuándo | Probabilidad | Efecto |
 | --- | --- | --- | --- |
 | Propina | Por carrera (también las tuyas) | 15 % | 5 a 25 % del importe |
-| Sin pagar | Por carrera | 2 % | Se pierde el importe (con la Cámara de seguridad, nada) |
+| Sin pagar | Por carrera | 5 % (Iván, 02-12-2026; antes 2 %, y los objetos que los evitan no valían nada) | Se pierde el importe; en un taxi con conductor, solo tu parte, porque él tampoco cobra (con la Cámara de seguridad, nada) |
 | Objeto devuelto | Por carrera | 1 % | Recompensa de 5 € (paraguas) a 300 € (maletín) |
 | Vómito | Por carrera | 0,08 % de día, 1 % de noche, 3 % en Ocio nocturno | Limpieza de 50 a 90 € y una hora parado (con la Bolsa para vómitos, nada) |
 | Pinchazo | Al empezar un turno | 4 % | Neumático de 120 € y parado el resto del turno (con la Rueda de repuesto, nada) |

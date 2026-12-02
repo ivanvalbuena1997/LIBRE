@@ -253,13 +253,23 @@ prueba('un día más largo da más carreras con el mismo coste fijo', function (
     e.ajustes.pararAlCierre = false;
     return sim.avanzar(e, 30 * sim.segundosPorDia(e));
   }
+  // Sin bajas, averías, pinchazos ni impagos: no es lo que se mide, y con
+  // un solo conductor una baja de 5 jornadas tapaba la diferencia (02-12-2026:
+  // al subir los impagos al 5 % salía al revés por puro azar).
+  const ev = config.eventos;
+  const antes = [ev.baja.probTurno, ev.averia.probTurno, ev.pinchazo.probTurno, ev.sinPagar.probCarrera];
+  ev.baja.probTurno = ev.averia.probTurno = ev.pinchazo.probTurno = ev.sinPagar.probCarrera = 0;
   let normal = 0, largo = 0;
-  [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].forEach(function (semilla) {
-    const a = partida(false, semilla), b = partida(true, semilla);
-    normal += a.carreras;
-    largo += b.carreras;
-    cerca(b.fijos / b.cierres.length, a.fijos / a.cierres.length, 1e-6);   // mismo coste fijo por día
-  });
+  try {
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].forEach(function (semilla) {
+      const a = partida(false, semilla), b = partida(true, semilla);
+      normal += a.carreras;
+      largo += b.carreras;
+      cerca(b.fijos / b.cierres.length, a.fijos / a.cierres.length, 1e-6);   // mismo coste fijo por día
+    });
+  } finally {
+    [ev.baja.probTurno, ev.averia.probTurno, ev.pinchazo.probTurno, ev.sinPagar.probCarrera] = antes;
+  }
   assert.ok(largo > normal, largo + ' > ' + normal);
 });
 
