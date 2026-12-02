@@ -324,7 +324,7 @@ El nivel 5 llega hacia la quinta jornada y el 10 hacia la 35 (cerca de una hora 
 | Valor | Lo malo, como mucho | Lo bueno con apertura 0 | Lo bueno con apertura 1 |
 | --- | --- | --- | --- |
 | Espera entre carreras (sin contar las mejoras de búsqueda) | ×1,4 | ×0,6 | ×0,2 |
-| Propinas (con la mejora Propinas) | ×0,5 | ×2,5 | ×7 |
+| Propinas (sin las mejoras, que van aparte desde el 02-12-2026: antes contaban y, con Propinas al máximo y la Tarjeta VIP, llenaban el tope y los objetos de propinas no hacían nada) | ×0,5 | ×2,5 | ×7 |
 | Objetos devueltos | ×0,3 | ×2 | ×4 |
 | Sin pagar, bajas, pinchazos, averías | ×2 | ×0,3 | ×0,05 |
 | Limpieza de un vómito | ×1,5 | ×0,4 | ×0,15 |
@@ -371,7 +371,7 @@ Tres objetos no son un factor y no tienen tope: la **Cámara de seguridad** deja
 | A | Alfombrillas de goma | −45 % de limpieza de un vómito | Manguera y listo. Ya lo has visto todo en esta vida. |
 | A | Paquete de chicles de menta | +10 % de propinas, −5 % de espera de noche | Aliento fresco a las cuatro de la mañana. Los de atrás lo agradecen. |
 | A | Linterna de bolsillo | +40 % de objetos encontrados | Lo que sale de debajo de los asientos, mejor no preguntarlo. |
-| A | Cámara de seguridad | Nadie se va sin pagar de su taxi, +10 % de propinas | Sonría. Y pague. |
+| A | Datáfono portátil (S hasta el 02-12-2026) | −50 % de clientes sin pagar | «¿Aceptas tarjeta?» Siempre. Se acabaron las excusas. |
 | A | Antifaz de avión (23-11-2026) | Descansos un 30 % más cortos | Lo sacó de un vuelo a Canarias en 2009. Funciona. |
 | S | Rueda de repuesto | Un pinchazo no cuesta ni le para | La de verdad, no la de galleta. Ya te lo explicó tu cuñado. |
 | S | Radio-escáner | −10 % de espera | Se entera de todo antes que la radio. Y antes que los vecinos. |
@@ -385,7 +385,7 @@ Tres objetos no son un factor y no tienen tope: la **Cámara de seguridad** deja
 | L | Puré de J.A. | −15 % de espera, −35 % de cansancio: el mejor en las dos (29-11-2026) | La receta es secreta. El que la prueba, repite. |
 | S | Spotify Premium | +20 % de propinas, −12 % de cansancio (Iván, 27-11-2026) | «¿Puedo poner una canción?» Claro. Una. Y luego otra. Y luego el disco entero. |
 | S | Saco de 10 kg de colines | Solo, nada. Con Paconi o El Pelado, −40 % de cansancio (Iván, 26-11-2026; no se combina solo si los tienes) | Diez kilos. Por si acaso. Nadie sabe de qué caso. |
-| S | Datáfono portátil | −50 % de clientes sin pagar | «¿Aceptas tarjeta?» Siempre. Se acabaron las excusas. |
+| S | Cámara de seguridad (A hasta el 02-12-2026) | Nadie se va sin pagar de su taxi, +10 % de propinas | Sonría. Y pague. |
 | S | Calcetines de la suerte (sin lavar) | −13 % de espera, −15 % de propinas | No se lavan desde que empezaron a funcionar. No vamos a arriesgarnos ahora. |
 | S | Bufanda mitad y mitad | +35 % de propinas, −4 % de espera de día | Media de cada equipo: nadie se baja enfadado del taxi. |
 | S | Ventilador de pinza (23-11-2026) | −15 % de cansancio | Aire en la cara: despierta más que la radio. |

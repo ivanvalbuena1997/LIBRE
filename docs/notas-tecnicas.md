@@ -131,6 +131,12 @@ nombra sin decir en qué archivo están: búscalas con grep.
   en `eventosDeCarrera()`), en `terminarCarreraConductor()` y en tu
   `terminarCarrera()`; de la propina y la recompensa, el conductor se queda
   `porcentajeConductor()` (gasto 'conductores'), como de la carrera.
+- Tope de propinas (Iván, 02-12-2026): `topeConductor('propina', …)` solo
+  sobre lo del conductor (`f.propina`: rasgos, objetos); la probabilidad
+  es `(base + m.propinaProb) × tope(f.propina) × coche`, en
+  `eventosDeCarrera()` y en `statsConductor()` (`topadoPropina`). Con
+  muchas mejoras y un conductor muy bueno puede pasar de 1: entonces, todas
+  las carreras con propina.
   Subir de nivel avisa con su retrato (evento 'nivel', no va al ticket).
   Para probar:
   `Libre.darExperiencia('Laura', 100)` en la consola (y dinero:

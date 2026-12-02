@@ -1566,6 +1566,19 @@ prueba('Propinas y recompensas: el conductor se queda su parte y cuentan en su f
   cerca(e.caja.hoy.porConductor[t.id], t.facturado, 1e-6);
 });
 
+prueba('Tope de propinas: solo lo del conductor; con todas las mejoras, un objeto sigue sumando', function () {
+  const e = flotaDe(1);
+  config.mejoras.forEach(function (m) { if (!m.requiereTodas) e.mejoras[m.id] = m.niveles ? m.niveles.length : 1; });
+  const t = e.licencias[0].turnos.noche;
+  Object.assign(t, { categoria: 'B', cualidad: null, cualidad2: null, cualidad3: null, defecto: null, defecto2: null, objetos: [] });
+  const prob = function () { return sim.statsConductor(e, t, 'noche').find(function (x) { return x.clave === 'propina'; }).valor; };
+  const sinNada = prob();
+  const base = config.eventos.propina.probCarrera;
+  cerca(sinNada, base + sim.modificadores(e).propinaProb, 1e-9);
+  t.objetos = ['ambientador'];
+  cerca(prob(), sinNada * config.objetos.lista.find(function (o) { return o.id === 'ambientador'; }).efecto.propina, 1e-9);
+});
+
 prueba('Asesoría laboral: despedir sale gratis (Iván, 02-12-2026)', function () {
   const e = flotaDe(1);
   e.dinero = 1e6;

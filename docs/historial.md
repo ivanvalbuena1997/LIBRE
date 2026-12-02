@@ -254,3 +254,5 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 200. En Mejoras, encima del árbol, «Tu flota con las mejoras»: una tabla plegable con todos los valores de tu flota que cambian las mejoras (demanda, búsqueda, propinas, combustible, averías, descansos, finiquitos…), sin mejoras y ahora. Al comprar una, las filas que cambian destellan.
 201. Las propinas y las recompensas por devolver objetos olvidados se reparten ahora como las carreras: tu conductor se queda su parte (el 50 %, o el 45 % con la Oficina de gestión). Y cuentan en su facturación: su ficha, «Tus taxis hoy», sus medias y el top 10.
 202. Más clientes se van sin pagar: un 5 % de las carreras (antes un 2 %). Los objetos que lo evitan (la Pegatina de Bizum, el Rosario, el Espejo, la Cámara y el Datáfono) ahora sí se notan.
+203. El tope de propinas de cada conductor cuenta ya solo lo suyo (rasgos y objetos), no las mejoras. Con todas las mejoras de propinas, los objetos de propinas y Simpático vuelven a notarse.
+204. La Cámara de seguridad sube a categoría S y el Datáfono portátil baja a A: con más impagos, la Cámara rendía más que casi todos los S.

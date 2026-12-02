@@ -3247,9 +3247,11 @@
       return { tipo: 'mejora', nombre: x.nombre, factor: (ev.propina.probCarrera + x.efecto.propinaProb) / ev.propina.probCarrera };
     });
     const propina = fuentesDe('propina').concat(extrasPropina);
-    const brutoPropina = (ev.propina.probCarrera + m.propinaProb) / ev.propina.probCarrera *
-      producto(fuentesDe('propina'));
-    const factorPropina = topeConductor('propina', brutoPropina, t);
+    // El tope, solo sobre lo del conductor; las mejoras van aparte (Iván,
+    // 02-12-2026: con todas, llenaban el tope y los objetos no hacían nada).
+    const brutoPropina = producto(fuentesDe('propina'));
+    const topadoPropina = topeConductor('propina', brutoPropina, t);
+    const factorPropina = topadoPropina * (ev.propina.probCarrera + m.propinaProb) / ev.propina.probCarrera;
     // El coche que lleva (gamas, idea 23) va aparte, sobre el tope.
     const suCoche = turno ? efectoCoche(estado.licencias.find(function (l) { return l.turnos[turno] === t; })) : {};
     const nombreCoche = function () {
@@ -3264,7 +3266,7 @@
       stat.fuentes.push({ tipo: 'coche', nombre: nombreCoche(), factor: f });
       return stat;
     }
-    stats.push(porCoche({ clave: 'propina', valor: ev.propina.probCarrera * factorPropina, factor: factorPropina, tope: factorPropina !== brutoPropina,
+    stats.push(porCoche({ clave: 'propina', valor: ev.propina.probCarrera * factorPropina, factor: factorPropina, tope: topadoPropina !== brutoPropina,
       limite: limite('propina'), fuentes: propina }, 'propinaProb'));
 
     const sinPagar = porCoche(probabilidad('sinPagar', ev.sinPagar.probCarrera), 'sinPagar');
@@ -4009,7 +4011,8 @@
     // El coche (Mercedes) va aparte, sobre los topes del conductor.
     const coche = efectoCocheDe(estado, quien);
     const baseProp = ev.propina.probCarrera;
-    const probPropina = baseProp * topeConductor('propina', (baseProp + m.propinaProb) / baseProp * f.propina, quien) * (coche.propinaProb || 1);
+    // El tope, solo sobre lo del conductor (rasgos, objetos); las mejoras, aparte (02-12-2026).
+    const probPropina = (baseProp + m.propinaProb) * topeConductor('propina', f.propina, quien) * (coche.propinaProb || 1);
     const frena = conEfecto(quien, 'sinImpagos');
     // El Pelado: el que lo intenta no se va (ni vestido). Solo un aviso.
     if (frena && frena.tipo === 'unico' && toca(estado, 'sinPagar', ev.sinPagar.probCarrera)) {

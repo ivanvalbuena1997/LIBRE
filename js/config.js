@@ -291,7 +291,9 @@
         { id: 'linterna', nombre: 'Linterna de bolsillo', categoria: 'A', efecto: { hallazgo: 1.4 },
           descripcion: 'Mira debajo de los asientos: encuentra un 40 % más de objetos.',
           frase: 'Lo que sale de debajo de los asientos, mejor no preguntarlo.' },
-        { id: 'camara', nombre: 'Cámara de seguridad', categoria: 'A', efecto: { sinImpagos: true, propina: 1.1 },
+        // Iván, 02-12-2026: de A a S, y el Datáfono de S a A (con los impagos al
+        // 5 %, la Cámara daba más que casi todas las S; docs/analisis-objetos.md).
+        { id: 'camara', nombre: 'Cámara de seguridad', categoria: 'S', efecto: { sinImpagos: true, propina: 1.1 },
           descripcion: 'Con la cámara a la vista, nadie se va sin pagar de su taxi y los clientes se portan mejor: un 10 % más de propinas.',
           frase: 'Sonría. Y pague.' },
         // Cansancio (Iván, 23-11-2026). Equilibrio.
@@ -323,7 +325,7 @@
         { id: 'spotify', nombre: 'Spotify Premium', categoria: 'S', efecto: { propina: 1.2, cansancio: 0.88 },
           descripcion: 'Música sin anuncios para los clientes y para el conductor: un 20 % más de propinas y un 12 % menos de cansancio.',
           frase: '«¿Puedo poner una canción?» Claro. Una. Y luego otra. Y luego el disco entero.' },
-        { id: 'datafono', nombre: 'Datáfono portátil', categoria: 'S', efecto: { sinPagar: 0.5 },
+        { id: 'datafono', nombre: 'Datáfono portátil', categoria: 'A', efecto: { sinPagar: 0.5 },
           descripcion: 'Nadie se escapa con la excusa de la tarjeta: la mitad de clientes sin pagar.',
           frase: '«¿Aceptas tarjeta?» Siempre. Se acabaron las excusas.' },
 
@@ -744,7 +746,9 @@
        * respecto al valor sin conductor: [mínimo, máximo]. En la espera, el
        * tope es para lo que suman rasgo, nivel y objetos (las mejoras de
        * búsqueda ya bajan solas hasta ×0,35 en el ocio y se respetan). En las
-       * propinas incluye la mejora «Propinas». La Cámara de seguridad sigue
+       * propinas, igual: solo lo del conductor; las mejoras van aparte (Iván,
+       * 02-12-2026: antes las incluía y, con todas, no dejaban sitio a los
+       * objetos ni a Simpático). La Cámara de seguridad sigue
        * dejando a cero los clientes sin pagar.
        */
       topes: {
