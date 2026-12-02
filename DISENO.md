@@ -481,9 +481,9 @@ Cinco ramas, y cada una es una cadena (Iván, 18-11-2026): solo la primera no pi
 | Sacudir esterillas (5 niveles) | 450 / 720 / 990 / 1.350 / 1.800 € | Cada conductor encuentra de 0,50–2 € a 3–8 € al acabar su turno |
 | Jornada larga (5 niveles) | 500 / 700 / 1.000 / 1.400 / 1.900 € | El día dura 10, 20, 30, 45 y 60 s más |
 | Taquillas (6 niveles) | 600 / 1.800 / 4.500 / 15.000 / 40.000 / 100.000 € | Almacén de 20, 30, 40, 60, 80 y 100 objetos (los tres últimos, desde el 29-11-2026) |
-| Curso gestión de zonas | 2.000 € | Los conductores van cada hora a la zona que más deja |
-| Máquina de café en la cochera (2 niveles) | 2.200 / 3.300 € | Cansancio (23-11-2026): descansos un 22 % y luego un 38 % más cortos (unos 23 y 18,5 min; Iván subió 5 puntos cada nivel el mismo día, antes 25 y 20 min) para toda la flota, tú incluido. Va entre el Curso de zonas y RRHH (al final de la rama costaría más de 25.000 €), así que RRHH la pide antes |
+| Máquina de café en la cochera (2 niveles) | 2.200 / 3.300 € | Cansancio (23-11-2026): descansos un 22 % y luego un 38 % más cortos (unos 23 y 18,5 min; Iván subió 5 puntos cada nivel el mismo día, antes 25 y 20 min) para toda la flota, tú incluido. Va entre las Taquillas y RRHH (al final de la rama costaría más de 25.000 €), así que RRHH la pide antes |
 | Departamento de RRHH (5 niveles) | 2.500 / 3.500 / 6.000 / 10.000 / 15.000 € | Candidatos de mejor categoría: los B bajan del 65 % al 55, 45, 35, 25 y 15 %; los LEGENDARIOS suben del 0,5 % al 1, 2, 3, 5 y 8 %. Al comprar un nivel salen candidatos nuevos |
+| Curso gestión de zonas | 3.500 € | Los conductores van cada hora a la zona que más deja. Desde el 02-12-2026 va justo antes de la Oficina (antes, tras las Taquillas y a 2.000 €) |
 | Oficina de gestión | 4.000 € | Puedes dejar el volante y solo gestionar, y tus conductores se quedan el 45 % en vez del 50 % |
 | Modo incógnito | 15.000 € | Tus conductores de nivel 10 trabajan también los días que libra su licencia (tú no). Riesgo: un «pesetas» (otro taxista) puede pillarlos cargando (ver 5.8). Medido con 5 licencias y 10 conductores de nivel 10: un +27 % de neto; se paga en ~35 jornadas |
 | Cazatalentos | 25.000 € | Idea 11 (Iván, 22-11-2026): la última de la rama, de final de partida. En la hoja de candidatos sale «Buscar otros candidatos · 1.000 €», que trae tres nuevos al momento. Cada búsqueda del mismo día cuesta el doble (1.000 → 2.000 → 4.000 €…) y al cerrar la caja vuelve a 1.000 €, para que no se pueda rebuscar sin límite hasta sacar un LEGENDARIO. Lo que se paga no va al ticket (como contratar). Icono: una lupa con una persona dentro |
@@ -493,19 +493,21 @@ Cinco ramas, y cada una es una cadena (Iván, 18-11-2026): solo la primera no pi
 | Rama | Mejora | Precio | Qué hace |
 | --- | --- | --- | --- |
 | Clientes | Reseñas de cinco estrellas | 10.000 € | +5 % de demanda |
-| Clientes | Contrato con empresas | 25.000 € | +6 % de demanda, −10 % de búsqueda |
-| Clientes | Bodas y eventos | 50.000 € | Propinas un 30 % más grandes |
-| Clientes | Tarjeta de cliente VIP | 100.000 € | +5 puntos de probabilidad de propina, +4 % de demanda |
-| Ciudad y radio | Acuerdo con hospitales | 12.000 € | −15 % de búsqueda |
-| Ciudad y radio | Parada en IFEMA | 35.000 € | +8 % de demanda |
-| Ciudad y radio | Radio-taxi 24 horas | 90.000 € | −20 % de búsqueda |
-| Vehículo | Diagnóstico por ordenador | 20.000 € | Averías un 20 % más baratas, −15 % de pinchazos |
-| Vehículo | Asientos ergonómicos en toda la flota | 60.000 € | −15 % de cansancio y de bajas |
-| Taller y seguros | Seguro a todo riesgo | 10.000 € | Seguro un 30 % más barato |
-| Taller y seguros | Taller de chapa y pintura | 25.000 € | Averías un 30 % más baratas y más cortas |
-| Taller y seguros | Concesionario de confianza | 50.000 € | Coches un 15 % más baratos |
-| Taller y seguros | Asesoría laboral | 80.000 € | Finiquitos a mitad de precio |
-| Conductores y jornada | Academia de taxistas | 150.000 € | Los conductores ganan un 25 % más de experiencia |
+| Clientes | Contrato con empresas | 25.000 € | +12 % de demanda, −15 % de búsqueda |
+| Clientes | Bodas y eventos | 50.000 € | Propinas un 60 % más grandes |
+| Clientes | Tarjeta de cliente VIP | 100.000 € | +10 puntos de probabilidad de propina, +10 % de demanda |
+| Ciudad y radio | Acuerdo con hospitales | 12.000 € | −25 % de búsqueda |
+| Ciudad y radio | Parada en IFEMA | 35.000 € | +15 % de demanda |
+| Ciudad y radio | Radio-taxi 24 horas | 90.000 € | −35 % de búsqueda |
+| Vehículo | Diagnóstico por ordenador | 20.000 € | −15 % de combustible, averías un 20 % más baratas |
+| Vehículo | Asientos ergonómicos en toda la flota | 60.000 € | −30 % de cansancio y de bajas |
+| Taller y seguros | Seguro a todo riesgo | 7.500 € | Seguro a mitad de precio |
+| Taller y seguros | Taller de chapa y pintura | 15.000 € | Averías un 60 % más baratas y un 60 % más cortas |
+| Taller y seguros | Concesionario de confianza | 35.000 € | Coches un 25 % más baratos |
+| Taller y seguros | Asesoría laboral | 50.000 € | Despedir sale gratis |
+| Conductores y jornada | Academia de taxistas | 80.000 € | Los conductores ganan un 50 % más de experiencia |
+
+**Reequilibrio** (Iván, 02-12-2026, tras medirlas con `tests/mejoras.js`, docs/analisis-mejoras.md): las de la tabla tardaban demasiado en pagarse o apenas se notaban, así que se subieron sus efectos y bajaron algunos precios (los de arriba son los nuevos). Antes: Empresas +6 % y −10 %; Bodas +30 %; VIP +5 puntos y +4 %; Hospitales −15 %; IFEMA +8 %; Radio-taxi −20 %; Diagnóstico −20 % averías y −15 % pinchazos; Asientos −15 %; Seguro 10.000 € y −30 %; Chapa 25.000 € y −30 %; Concesionario 50.000 € y −15 %; Asesoría 80.000 € y finiquitos a mitad; Academia 150.000 € y +25 %.
 
 **La mejora final: «El viejo taxista vuelve»** (Iván, 29-11-2026). Debajo de las cinco ramas, unida a todas, con borde dorado y la cara de Don Ramón (en gris mientras está bloqueada). **1.000.000 €** y solo se puede comprar con **todas las demás mejoras al máximo**. Trae a **Don Ramón**, el taxista de la introducción que te vendió su licencia y su Corolla, como conductor ÚNICO **gratis** (sale el primero entre los candidatos y queda en tu agenda). Rinde como un LEGENDARIO, sin topes, con **cuarenta años de oficio** (−30 % de espera, +50 % de propinas, la mitad de bajas y nadie se le va sin pagar), y **enseña el oficio**: mientras tiene turno, los demás conductores esperan un 12 % menos y ganan un 25 % más de experiencia. Se pone malo en el 3 % de sus turnos (una jornada). Medido con el bot (docs/analisis-unicos.md): +90–115 € por jornada frente a un B, entre Paconi con su planta y El Pelado a doble turno (antes, con solo el −5 % a los demás, +18–47: menos que un LEGENDARIO). Su llegada se celebra en el grupo de la flota y tiene sus conversaciones (el atajo por Embajadores, la noche que te subió con la caja de cartón, y una con Paconi). Retrato recortado de la segunda escena de la introducción.
 

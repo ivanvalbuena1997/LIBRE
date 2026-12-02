@@ -611,7 +611,7 @@
         ? '<button type="button" class="ui-boton ui-boton--secundario ui-boton--ancho" data-comparar="' + ui.fichaConductor + '">' +
           'Comparar con otro conductor</button>' : '') +
       '<div class="ficha-acciones">' + htmlMoverConductor(estado, x) +
-      ui.boton('Despedir · ' + ui.euros(coste), 'despedirConductor', [licId, turno], 'ui-boton ui-boton--peligro', coste) + '</div>' +
+      ui.boton(coste > 0 ? 'Despedir · ' + ui.euros(coste) : 'Despedir (gratis)', 'despedirConductor', [licId, turno], 'ui-boton ui-boton--peligro', coste) + '</div>' +
       (pausa ? '' : '<p class="ficha-nota">Cambiar de sitio solo entre días: cuando se cierre la caja.</p>') +
       htmlCocheEnFicha(estado, x.enReserva ? null : lic) +
       htmlStatsConductor(estado, t, x.enReserva ? null : turno) +

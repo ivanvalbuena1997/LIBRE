@@ -1493,6 +1493,19 @@ prueba('cada rama de mejoras es una cadena: solo la primera no pide nada', funct
   });
 });
 
+prueba('Asesoría laboral: despedir sale gratis (Iván, 02-12-2026)', function () {
+  const e = flotaDe(1);
+  e.dinero = 1e6;
+  const l = e.licencias[0];
+  const t = l.turnos.noche || l.turnos.dia;
+  assert.ok(sim.costeDespido(t, e) > 0, 'sin ella, finiquito');
+  e.mejoras.asesoria = 1;
+  assert.strictEqual(sim.costeDespido(t, e), 0);
+  const antes = e.dinero;
+  assert.ok(sim.despedirConductor(e, l.id, l.turnos.noche === t ? 'noche' : 'dia').ok);
+  assert.strictEqual(e.dinero, antes);
+});
+
 prueba('«Siguiente» propone el Curso de zonas y RRHH a partir de 3 licencias', function () {
   const e = flotaDe(2);
   const ids = function () { return sim.comprasParaObjetivo(e).map(function (x) { return x.mejora; }); };
@@ -1506,12 +1519,12 @@ prueba('«Siguiente» propone el Curso de zonas y RRHH a partir de 3 licencias',
   comprarConRequisitos(e, 'jornadaLarga');
   assert.ok(ids().indexOf('taquillas') !== -1, 'con 3, lo que va antes en su rama (Taquillas, cara para «Siguiente»)');
   comprarConRequisitos(e, 'taquillas');
-  assert.ok(ids().indexOf('gestionZonas') !== -1, 'y luego el Curso');
-  sim.comprarMejora(e, 'gestionZonas');
-  // Desde el 23-11-2026, entre el Curso y RRHH va la Máquina de café.
-  assert.ok(ids().indexOf('cafeCochera') !== -1, 'y luego la Máquina de café, que va antes de RRHH');
-  sim.comprarMejora(e, 'cafeCochera');
+  // Desde el 02-12-2026: Taquillas, Máquina de café, RRHH y el Curso, justo antes de la Oficina.
+  assert.ok(ids().indexOf('cafeCochera') !== -1, 'y luego la Máquina de café');
+  assert.ok(sim.comprarMejora(e, 'cafeCochera').ok);
   assert.ok(ids().indexOf('rrhh') !== -1, 'y luego RRHH');
+  assert.ok(sim.comprarMejora(e, 'rrhh').ok);
+  assert.ok(ids().indexOf('gestionZonas') !== -1, 'y luego el Curso');
 });
 
 prueba('Publicidad en el taxi: al cerrar la caja cobra por cada carrera del día', function () {

@@ -526,7 +526,9 @@
     const hallado = ui.estadoActual && ui.conductorDe(ui.estadoActual, args[0] + '|' + args[1]);
     const x = hallado && hallado.t;
     if (!x) return false;
-    return confirm('¿Despedir a ' + x.nombre + '? El finiquito cuesta ' + ui.euros(Libre.sim.costeDespido(x, ui.estadoActual)) +
+    const coste = Libre.sim.costeDespido(x, ui.estadoActual);
+    // Con la Asesoría laboral, gratis (Iván, 02-12-2026).
+    return confirm('¿Despedir a ' + x.nombre + '? ' + (coste > 0 ? 'El finiquito cuesta ' + ui.euros(coste) : 'Con la asesoría laboral no pagas finiquito') +
       ((x.objetos || []).length ? ' y sus objetos vuelven al almacén.' : '.'));
   }
 

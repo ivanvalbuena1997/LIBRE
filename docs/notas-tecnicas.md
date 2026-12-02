@@ -594,8 +594,9 @@ nombra sin decir en qué archivo están: búscalas con grep.
   `VALORES_CONDUCTOR`, con topes; las mejoras, en `modificadores()` (también
   para ti). `factoresCansancio()` y `minutosDescanso()`; en sus stats,
   'cansancio' y 'descanso'. Mejoras (paso 4): «Climatizador bizona» (final
-  de Vehículo) y «Máquina de café en la cochera» (`cafeCochera`, entre el
-  Curso de zonas y RRHH, que ahora la pide). Tu turno usa la misma barra en
+  de Vehículo) y «Máquina de café en la cochera» (`cafeCochera`, entre las
+  Taquillas y RRHH, que la pide; el Curso de zonas va desde el 02-12-2026
+  entre RRHH y la Oficina). Tu turno usa la misma barra en
   `estado.jugador` (`cansarse()` desde `terminarCarrera()`); el taxímetro
   enseña «Energía N % · Toca para buscar» y «Descansando hasta…».
 - Racha (idea 21, Iván 23-11-2026; a prueba, `config.racha`): solo tu turno.
@@ -821,6 +822,15 @@ nombra sin decir en qué archivo están: búscalas con grep.
   `finiquito` (lo usa `costeDespido(t, estado)`; sin `estado`, sin mejoras)
   y `experiencia` (multiplica `niveles.porCarrera` en
   `terminarCarreraConductor()`). Iconos en `ICONOS_MEJORA`.
+- Reequilibrio de esas mejoras (Iván, 02-12-2026, tras `tests/mejoras.js`):
+  efectos más fuertes y algunos precios más bajos (DISENO.md). La Asesoría
+  deja `finiquito: 0` (despedir gratis): `modificadores()` lo comprueba con
+  `!== undefined` para que el 0 cuente; con coste 0 no hay incidencia, el
+  botón dice «Despedir (gratis)» y la confirmación lo explica. El
+  Diagnóstico pasa a `consumo` (y averías), sin `pinchazo`. El Curso de
+  zonas se movió entre RRHH y la Oficina (`requiere: 'rrhh'`; la Oficina lo
+  pide; la Máquina de café, las Taquillas): «Siguiente» lo sigue proponiendo
+  con RRHH porque recorre lo que piden antes.
 - La mejora final (Iván, 29-11-2026): `leyenda`, `rama: 'final'` (fuera de
   `ramasMejoras`), `requiereTodas` (`faltaParaMejora()` exige todas las
   demás al máximo) y `efecto.unico` (al comprarla, `comprarMejora()` pone al

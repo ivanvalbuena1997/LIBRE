@@ -1898,18 +1898,18 @@
       },
       {
         id: 'empresas', nombre: 'Contrato con empresas', rama: 'clientes', requiere: 'resenas', precio: 25000,
-        descripcion: 'Oficinas que solo llaman a tu flota: un 6 % más de demanda y un 10 % menos de búsqueda.',
-        efecto: { demanda: 1.06, busqueda: 0.9 }
+        descripcion: 'Oficinas que solo llaman a tu flota: un 12 % más de demanda y un 15 % menos de búsqueda.',
+        efecto: { demanda: 1.12, busqueda: 0.85 }
       },
       {
         id: 'bodas', nombre: 'Bodas y eventos', rama: 'clientes', requiere: 'empresas', precio: 50000,
-        descripcion: 'Coches para bodas, comuniones y cenas de empresa: las propinas son un 30 % más grandes.',
-        efecto: { propinaImporte: 1.3 }
+        descripcion: 'Coches para bodas, comuniones y cenas de empresa: las propinas son un 60 % más grandes.',
+        efecto: { propinaImporte: 1.6 }
       },
       {
         id: 'vip', nombre: 'Tarjeta de cliente VIP', rama: 'clientes', requiere: 'bodas', precio: 100000,
-        descripcion: 'Los mejores clientes, siempre contigo: 5 puntos más de probabilidad de propina y un 4 % más de demanda.',
-        efecto: { propinaProb: 0.05, demanda: 1.04 }
+        descripcion: 'Los mejores clientes, siempre contigo: 10 puntos más de probabilidad de propina y un 10 % más de demanda.',
+        efecto: { propinaProb: 0.1, demanda: 1.1 }
       },
       // ---- Rama: Ciudad y radio
       {
@@ -1953,18 +1953,18 @@
       },
       {
         id: 'hospitales', nombre: 'Acuerdo con hospitales', rama: 'ciudad', requiere: 'app', precio: 12000,
-        descripcion: 'Las salidas de los hospitales llaman a tu flota: un 15 % menos de búsqueda.',
-        efecto: { busqueda: 0.85 }
+        descripcion: 'Las salidas de los hospitales llaman a tu flota: un 25 % menos de búsqueda.',
+        efecto: { busqueda: 0.75 }
       },
       {
         id: 'ifema', nombre: 'Parada en IFEMA', rama: 'ciudad', requiere: 'hospitales', precio: 35000,
-        descripcion: 'Ferias, congresos y conciertos: un 8 % más de demanda en todas las zonas.',
-        efecto: { demanda: 1.08 }
+        descripcion: 'Ferias, congresos y conciertos: un 15 % más de demanda en todas las zonas.',
+        efecto: { demanda: 1.15 }
       },
       {
         id: 'radio24', nombre: 'Radio-taxi 24 horas', rama: 'ciudad', requiere: 'ifema', precio: 90000,
-        descripcion: 'Centralita abierta día y noche: un 20 % menos de búsqueda.',
-        efecto: { busqueda: 0.8 }
+        descripcion: 'Centralita abierta día y noche: un 35 % menos de búsqueda.',
+        efecto: { busqueda: 0.65 }
       },
       // ---- Rama: Vehículo
       {
@@ -2018,13 +2018,13 @@
       },
       {
         id: 'diagnostico', nombre: 'Diagnóstico por ordenador', rama: 'vehiculo', requiere: 'climatizador', precio: 20000,
-        descripcion: 'Detecta los fallos antes de que rompan: averías un 20 % más baratas y un 15 % menos de pinchazos.',
-        efecto: { averiaCoste: 0.8, pinchazo: 0.85 }
+        descripcion: 'Detecta los fallos antes de que rompan y afina el motor: un 15 % menos de combustible y averías un 20 % más baratas.',
+        efecto: { consumo: 0.85, averiaCoste: 0.8 }
       },
       {
         id: 'asientosFlota', nombre: 'Asientos ergonómicos en toda la flota', rama: 'vehiculo', requiere: 'diagnostico', precio: 60000,
-        descripcion: 'Doce horas sentado se notan menos: un 15 % menos de cansancio y de bajas.',
-        efecto: { cansancio: 0.85, baja: 0.85 }
+        descripcion: 'Doce horas sentado se notan menos: un 30 % menos de cansancio y de bajas.',
+        efecto: { cansancio: 0.7, baja: 0.7 }
       },
       // ---- Rama: Taller y seguros
       {
@@ -2074,24 +2074,24 @@
         ]
       },
       {
-        id: 'todoRiesgo', nombre: 'Seguro a todo riesgo', rama: 'taller', requiere: 'gestoria', precio: 10000,
-        descripcion: 'Una póliza mejor negociada: el seguro, un 30 % más barato.',
-        efecto: { seguro: 0.7 }
+        id: 'todoRiesgo', nombre: 'Seguro a todo riesgo', rama: 'taller', requiere: 'gestoria', precio: 7500,
+        descripcion: 'Una póliza mejor negociada: el seguro, a mitad de precio.',
+        efecto: { seguro: 0.5 }
       },
       {
-        id: 'chapa', nombre: 'Taller de chapa y pintura', rama: 'taller', requiere: 'todoRiesgo', precio: 25000,
-        descripcion: 'Las averías, en casa: un 30 % más baratas y un 30 % más cortas.',
-        efecto: { averiaCoste: 0.7, averiaDias: 0.7 }
+        id: 'chapa', nombre: 'Taller de chapa y pintura', rama: 'taller', requiere: 'todoRiesgo', precio: 15000,
+        descripcion: 'Las averías, en casa: un 60 % más baratas y un 60 % más cortas.',
+        efecto: { averiaCoste: 0.4, averiaDias: 0.4 }
       },
       {
-        id: 'concesionario', nombre: 'Concesionario de confianza', rama: 'taller', requiere: 'chapa', precio: 50000,
-        descripcion: 'Un amigo en el concesionario: los coches, un 15 % más baratos.',
-        efecto: { precioCoche: 0.85 }
+        id: 'concesionario', nombre: 'Concesionario de confianza', rama: 'taller', requiere: 'chapa', precio: 35000,
+        descripcion: 'Un amigo en el concesionario: los coches, un 25 % más baratos.',
+        efecto: { precioCoche: 0.75 }
       },
       {
-        id: 'asesoria', nombre: 'Asesoría laboral', rama: 'taller', requiere: 'concesionario', precio: 80000,
-        descripcion: 'Despedir sale más barato: los finiquitos, a mitad de precio.',
-        efecto: { finiquito: 0.5 }
+        id: 'asesoria', nombre: 'Asesoría laboral', rama: 'taller', requiere: 'concesionario', precio: 50000,
+        descripcion: 'Un buen abogado laboral: despedir te sale gratis.',
+        efecto: { finiquito: 0 }
       },
       // ---- Rama: Conductores y jornada (Incógnito al volante pasó a las
       // mejoras de tu personaje el 24-11-2026: personaje.mejoras).
@@ -2136,15 +2136,10 @@
         ]
       },
       {
-        id: 'gestionZonas', nombre: 'Curso gestión de zonas', rama: 'jornada', requiere: 'taquillas', precio: 2000,
-        descripcion: 'Tus conductores aprenden a moverse: cada hora se van a la zona que más les conviene, en vez de elegir a ojo.',
-        efecto: { gestionZonas: true }
-      },
-      {
         // Cansancio (Iván, 23-11-2026): descansos de 30 a 25 y a 20 minutos,
-        // para toda la flota (tú también). Entre el Curso de zonas y RRHH para
+        // para toda la flota (tú también). Entre las Taquillas y RRHH para
         // no quedar al final de la rama (25.000 €). Equilibrio.
-        id: 'cafeCochera', nombre: 'Máquina de café en la cochera', rama: 'jornada', requiere: 'gestionZonas',
+        id: 'cafeCochera', nombre: 'Máquina de café en la cochera', rama: 'jornada', requiere: 'taquillas',
         descripcion: 'Un buen café antes de volver al taxi: los descansos son más cortos para toda la flota.',
         niveles: [
           // Iván, 23-11-2026: 5 puntos más en cada nivel (antes −17 % y −33 %: 25 y 20 min).
@@ -2173,9 +2168,15 @@
         ]
       },
       {
+        // Iván, 02-12-2026: justo antes de la Oficina y a 3.500 € (antes, tras las Taquillas a 2.000 €).
+        id: 'gestionZonas', nombre: 'Curso gestión de zonas', rama: 'jornada', requiere: 'rrhh', precio: 3500,
+        descripcion: 'Tus conductores aprenden a moverse: cada hora se van a la zona que más les conviene, en vez de elegir a ojo.',
+        efecto: { gestionZonas: true }
+      },
+      {
         // Iván (18-11-2026): 4.000 € y rebaja lo que se quedan los conductores,
         // para que dejar el volante no sea una trampa. El 0,9 es Equilibrio.
-        id: 'oficina', nombre: 'Oficina de gestión', rama: 'jornada', requiere: 'rrhh', precio: 4000,
+        id: 'oficina', nombre: 'Oficina de gestión', rama: 'jornada', requiere: 'gestionZonas', precio: 4000,
         descripcion: 'Puedes dejar el volante y dedicarte solo a gestionar la flota (tu turno queda libre para un conductor). Con la gestoría al día, tus conductores se quedan el 45 % de cada carrera en vez del 50 %.',
         efecto: { dejarVolante: true, porcentajeConductor: 0.9 }
       },
@@ -2196,9 +2197,9 @@
         efecto: { rebuscar: true }
       },
       {
-        id: 'academia', nombre: 'Academia de taxistas', rama: 'jornada', requiere: 'cazatalentos', precio: 150000,
-        descripcion: 'Formación para todos: tus conductores ganan un 25 % más de experiencia.',
-        efecto: { experiencia: 1.25 }
+        id: 'academia', nombre: 'Academia de taxistas', rama: 'jornada', requiere: 'cazatalentos', precio: 80000,
+        descripcion: 'Formación para todos: tus conductores ganan un 50 % más de experiencia.',
+        efecto: { experiencia: 1.5 }
       },
       // La mejora final (Iván, 29-11-2026): debajo del árbol, solo con todas
       // las demás al máximo. Trae a Don Ramón, gratis, a tus candidatos.

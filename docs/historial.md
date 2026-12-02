@@ -244,3 +244,5 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 
 191. Ahorros (mejora de tu taxista) da ahora 3.000, 6.000 y 9.000 € al empezar de cero. Y responder en el grupo de la flota da cinco veces más experiencia a tus conductores.
 192. La Agenda de contactos (mejora de tu taxista) mejora: tus candidatos son siempre de categoría A o mejor, nunca B, y no solo al empezar la partida. Con el Departamento de RRHH, sus porcentajes se reparten sin los B, y su hoja te lo enseña.
+193. Las mejoras caras del árbol rinden más: Contrato con empresas, Bodas y eventos, Tarjeta VIP, Hospitales, IFEMA, Radio-taxi 24 horas, Diagnóstico por ordenador (ahora también ahorra combustible) y Asientos ergonómicos dan más, y bajan de precio el Seguro a todo riesgo (7.500 €, seguro a mitad), el Taller de chapa (15.000 €, averías un 60 % más baratas y cortas), el Concesionario (35.000 €, coches un 25 % más baratos), la Asesoría laboral (50.000 €: despedir sale gratis) y la Academia de taxistas (80.000 €, +50 % de experiencia).
+194. El Curso gestión de zonas pasa a 3.500 € y va justo antes de la Oficina de gestión, después de RRHH.

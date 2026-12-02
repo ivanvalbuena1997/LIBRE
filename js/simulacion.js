@@ -333,7 +333,7 @@
       if (e.tasaSociedad) m.tasaSociedad *= e.tasaSociedad;
       if (e.rebuscar) m.rebuscar = true;
       if (e.cansancio) m.cansancio *= e.cansancio;
-      if (e.finiquito) m.finiquito *= e.finiquito;
+      if (e.finiquito !== undefined) m.finiquito *= e.finiquito;
       if (e.experiencia) m.experiencia *= e.experiencia;
       if (e.descanso) m.descanso *= e.descanso;
       if (e.rachaMaximo) m.rachaMaximo += e.rachaMaximo;
@@ -3290,7 +3290,7 @@
     // Si estaba en una carrera, se pierde: se va con el cliente.
     if (licenciaId === 'reserva') estado.reserva.splice(Number(turno), 1);
     else buscarLicencia(estado, licenciaId).turnos[turno] = null;
-    return exito(t.nombre + ' ya no trabaja para ti: ' + (gratis ? 'despido disciplinario, sin nada que pagar' : 'finiquito de ' + Libre.ui_euros(coste)) +
+    return exito(t.nombre + ' ya no trabaja para ti: ' + (gratis ? 'despido disciplinario, sin nada que pagar' : coste > 0 ? 'finiquito de ' + Libre.ui_euros(coste) : 'sin finiquito, gracias a la asesoría laboral') +
       ((t.objetos || []).length ? '. Sus objetos vuelven al almacén.' : '.'));
   }
 
