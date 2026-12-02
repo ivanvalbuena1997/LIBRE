@@ -410,3 +410,79 @@ Base final: neto 497,8 € y encuentra 26,7 € por conductor y jornada
 | Defecto Desastre | rasgo | -1,5 (0,9) | -4,2 (0,8) | -12,1 (3,2) |
 | Defecto Lento | rasgo | -5,7 (1,1) | -8,1 (1,0) | -5,7 (3,1) |
 _16 semillas × 80 jornadas, en 689 s_
+
+
+## 6.ª medición: rasgos y objetos de averías, cansancio y descanso (2 de diciembre de 2026, noche)
+
+`SOLO=… node tests/objetos.js 16 80` (8 min), con las reglas nuevas de
+averías (1 % por turno, hasta el 4 % con los km), cansancio (1 / 0,6 /
+0,15 por minuto y descansos de 40 min) y cobro a las 7:00. Todas las
+cualidades y todos los defectos, uno a uno, y los 10 objetos de averías,
+cansancio y descanso. Las bases bajan (pronto 42,8 € por conductor y
+jornada; antes 53,4) por esas reglas. Lo de un solo turno (Búho,
+Madrugador, Dormilón, Trasnochador) se reparte entre toda la flota: en un
+conductor de su turno vale el doble.
+
+Base pronto: neto 42,8 € y encuentra 9,8 € por conductor y jornada
+Base tarde: neto 56,3 € y encuentra 10,0 € por conductor y jornada
+Base final: neto 467,5 € y encuentra 26,9 € por conductor y jornada
+| Qué | Cat. | Pronto: total (±) | Tarde: total (±) | Final: total (±) |
+| --- | --- | --- | --- | --- |
+| Termo de café | B | -0,2 (1,4) | 3,3 (1,0) | 6,3 (3,1) |
+| Antifaz de avión | A | 4,8 (1,6) | 3,8 (1,1) | 13,4 (2,3) |
+| Kit de herramientas | S | 6,0 (1,6) | 4,2 (1,1) | 4,6 (2,2) |
+| Spotify Premium | S | 2,5 (2,0) | 3,6 (1,4) | 33,4 (3,0) |
+| Ventilador de pinza | S | 3,3 (1,4) | 4,1 (0,9) | 15,6 (2,9) |
+| Silla ergonómica | S+ | 5,6 (1,7) | 5,3 (1,0) | 22,1 (2,5) |
+| Detector de baches | S+ | 6,1 (1,4) | 7,8 (0,9) | 0,1 (2,9) |
+| Asiento con masaje | S+ | 5,8 (1,5) | 9,6 (1,1) | 20,0 (2,6) |
+| Puré de J.A. | L | 10,4 (1,4) | 12,9 (0,9) | 17,4 (3,6) |
+| Café con porras de las 6 de la mañana | L | 11,3 (1,5) | 14,1 (1,8) | 40,6 (3,7) |
+| Cualidad Simpático | cualidad | 1,1 (1,6) | 5,8 (0,8) | 61,6 (4,1) |
+| Cualidad Cuidadoso | cualidad | 11,2 (1,2) | 8,2 (1,1) | 23,1 (3,0) |
+| Cualidad Conoce la ciudad | cualidad | 7,1 (1,5) | 7,1 (0,8) | 0,8 (2,7) |
+| Cualidad De hierro | cualidad | 5,5 (1,8) | 6,6 (1,1) | 11,5 (3,2) |
+| Cualidad Ojo avizor | cualidad | 7,9 (1,9) | 8,0 (1,0) | 13,2 (3,1) |
+| Cualidad Honrado | cualidad | 0,8 (2,0) | 5,1 (1,1) | 24,3 (4,0) |
+| Cualidad Búho | cualidad | 2,2 (1,4) | 3,1 (1,0) | 0,1 (2,8) |
+| Cualidad Madrugador | cualidad | 1,1 (1,7) | 2,9 (1,2) | -0,8 (2,2) |
+| Cualidad Pulcro | cualidad | 3,9 (1,3) | 6,2 (0,8) | 48,2 (3,4) |
+| Cualidad Urraca | cualidad | 4,9 (1,9) | 3,0 (0,9) | 11,6 (3,2) |
+| Cualidad Anfibio | cualidad | 3,8 (0,3) | 4,6 (0,4) | 18,0 (1,2) |
+| Cualidad Incansable | cualidad | -0,9 (1,9) | 1,6 (1,0) | 19,1 (2,7) |
+| Cualidad Siesta exprés | cualidad | 5,7 (1,5) | 9,4 (0,8) | 21,5 (3,2) |
+| Defecto Antipático | defecto | -4,8 (1,5) | -6,5 (1,0) | -35,5 (3,1) |
+| Defecto Manazas | defecto | -11,8 (1,9) | -8,5 (1,5) | -31,3 (2,5) |
+| Defecto Lento | defecto | -6,2 (1,6) | -6,2 (1,4) | -3,8 (3,6) |
+| Defecto Enfermizo | defecto | -5,8 (1,4) | -5,7 (1,1) | -17,0 (3,3) |
+| Defecto Despistado | defecto | -9,4 (1,8) | -10,6 (1,1) | -30,3 (2,7) |
+| Defecto Dormilón | defecto | -5,1 (1,8) | -4,4 (1,2) | -2,6 (3,3) |
+| Defecto Trasnochador flojo | defecto | -4,2 (1,6) | -5,0 (1,1) | -5,2 (2,9) |
+| Defecto Guarro | defecto | -3,0 (1,8) | -5,2 (0,9) | -55,6 (3,4) |
+| Defecto Aprovechado | defecto | -2,0 (1,8) | -3,9 (0,8) | -35,8 (2,3) |
+| Defecto Desastre | defecto | -2,6 (1,4) | -3,5 (1,1) | -11,3 (3,1) |
+| Defecto Azucarillo | defecto | -1,5 (1,5) | -2,0 (1,0) | -13,1 (3,8) |
+| Defecto Blandengue | defecto | -3,3 (1,4) | -4,5 (1,0) | -7,4 (4,3) |
+| Defecto Remolón | defecto | -7,1 (1,5) | -5,0 (0,8) | -18,9 (2,9) |
+_16 semillas × 80 jornadas, en 480 s_
+
+**Lo que sale:**
+- **Los objetos de cansancio y descanso ya valen:** el Ventilador pasa de
+  ~0 a +3,3 / +4,1 / +15,6; Spotify +2,5 / +3,6 / +33,4; la Silla +5,6 /
+  +5,3 / +22,1; el Masaje +5,8 / +9,6 / +20; las Porras +11,3 / +14,1 /
+  +40,6 (el mejor de todos); el Antifaz +4,8 / +3,8 / +13,4.
+- **Averías:** el Kit (+6 / +4,2 / +4,6) y el Detector de baches (+6,1 /
+  +7,8 / +0,1) rinden al principio y a mitad; al final, con las mejoras
+  del Taller, apenas.
+- **Rasgos de averías:** Cuidadoso es de las mejores cualidades (+11,2 /
+  +8,2 / +23,1) y Manazas, el peor defecto al principio (−11,8 / −8,5 /
+  −31,3).
+- **Descompensados con su opuesto:** Incansable (−0,9 / +1,6 / +19,1)
+  frente a Blandengue (−3,3 / −4,5 / −7,4): al principio el defecto quita
+  más de lo que la cualidad da. Siesta exprés (+5,7 / +9,4 / +21,5) y
+  Remolón (−7,1 / −5 / −18,9) sí van parejos.
+- **Las cualidades de propinas y limpieza son de final:** Simpático (+1,1 →
+  +61,6), Pulcro (+3,9 → +48,2), Honrado (+0,8 → +24,3); y sus opuestos
+  pesan igual al final (Guarro −55,6, Antipático −35,5, Aprovechado −35,8).
+- **Despistado** pesa más con los impagos al 5 % (−9,4 / −10,6 / −30,3);
+  Ojo avizor, su opuesto, +7,9 / +8 / +13,2.
