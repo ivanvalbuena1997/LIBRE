@@ -182,8 +182,9 @@ fijados por Iván, no precios reales. Si aparece un valor sin fuente, se marca
   `hastaNivel`, `minutos`). Informe en `docs/analisis-prestigio.md`.
 - `node tests/objetos.js [semillas] [jornadas]` tampoco es una prueba: mide
   cuánto deja cada objeto por conductor y jornada en tres momentos: sin
-  mejoras, con propinas y otras mejoras, y con todas al máximo. En
-  paralelo, un proceso por núcleo (`NUCLEOS=n`). Informe en
+  mejoras, con propinas y otras mejoras, y con todas al máximo; también
+  cada cualidad y cada defecto. `SOLO=id1,id2` (objetos o rasgos), solo
+  esos. En paralelo, un proceso por núcleo (`NUCLEOS=n`). Informe en
   `docs/analisis-objetos.md`.
 - `node tests/mejoras.js [semillas] [jornadas]` (con `SOLO=id1,id2`) tampoco: mide
   cuánto deja cada mejora (€ por minuto real, sumándola a una flota con las

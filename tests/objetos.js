@@ -14,7 +14,8 @@
  *
  * En paralelo, un proceso por núcleo (NUCLEOS=n).
  *
- *   node tests/objetos.js [semillas] [jornadas] [json]   (16 × 80: unos 6 minutos)
+ *   node tests/objetos.js [semillas] [jornadas] [json]   (16 × 80: unos 15 minutos)
+ *   SOLO=termo,incansable node tests/objetos.js          (solo esos objetos o rasgos)
  */
 'use strict';
 require('../js/config.js');
@@ -50,14 +51,18 @@ const ESCENARIOS = {
 c.mejoras.forEach(function (m) { if (!m.requiereTodas) ESCENARIOS.final[m.id] = m.niveles ? m.niveles.length : 1; });
 const NOMBRES = Object.keys(ESCENARIOS);
 
-// Qué se mide: cada objeto y, para comparar, unos rasgos.
+// Qué se mide: cada objeto y cada rasgo (cualidades y defectos).
 const PRUEBAS = c.objetos.lista.map(function (o) {
   return { id: o.id, nombre: o.nombre, cat: o.categoria, objetos: [o.id] };
-}).concat(['urraca', 'conoceCiudad', 'simpatico'].map(function (id) {
-  return { id, nombre: 'Cualidad ' + sim.buscarRasgo(id).nombre, cat: 'rasgo', cualidad: id };
-})).concat(['desastre', 'lento'].map(function (id) {
-  return { id, nombre: 'Defecto ' + sim.buscarRasgo(id).nombre, cat: 'rasgo', defecto: id };
-}));
+}).concat(c.conductores.cualidades.map(function (r) {
+  // Todos los rasgos (Iván, 02-12-2026; antes, cinco), de uno en uno.
+  return { id: r.id, nombre: 'Cualidad ' + r.nombre, cat: 'cualidad', cualidad: r.id };
+})).concat(c.conductores.defectos.map(function (r) {
+  return { id: r.id, nombre: 'Defecto ' + r.nombre, cat: 'defecto', defecto: r.id };
+})).filter(function (p) {
+  // SOLO=id1,id2 (objetos o rasgos): solo esos.
+  return !process.env.SOLO || process.env.SOLO.split(',').indexOf(p.id) !== -1;
+});
 
 function partida(semilla, escenario, prueba) {
   const rng = generador(semilla * 31 + 7);
