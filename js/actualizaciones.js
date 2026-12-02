@@ -923,6 +923,10 @@
         {
           "n": 204,
           "texto": "La Cámara de seguridad sube a categoría S y el Datáfono portátil baja a A: con más impagos, la Cámara rendía más que casi todos los S."
+        },
+        {
+          "n": 205,
+          "texto": "Cinco objetos más fuertes: el Ventilador de pinza (−20 % de cansancio), Spotify Premium (+25 % de propinas y −15 % de cansancio), el Kit de herramientas (la mitad de averías y −40 % de pinchazos), el Botiquín (−55 % de bajas) y el Detector de baches, que además baja la espera un 7 %."
         }
       ]
     }

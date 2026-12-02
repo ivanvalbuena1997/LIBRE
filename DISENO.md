@@ -375,25 +375,25 @@ Tres objetos no son un factor y no tienen tope: la **Cámara de seguridad** deja
 | A | Antifaz de avión (23-11-2026) | Descansos un 30 % más cortos | Lo sacó de un vuelo a Canarias en 2009. Funciona. |
 | S | Rueda de repuesto | Un pinchazo no cuesta ni le para | La de verdad, no la de galleta. Ya te lo explicó tu cuñado. |
 | S | Radio-escáner | −10 % de espera | Se entera de todo antes que la radio. Y antes que los vecinos. |
-| S | Kit de herramientas | −35 % de averías, −20 % de pinchazos | Llave del 13, cinta americana y fe. |
+| S | Kit de herramientas | −50 % de averías, −40 % de pinchazos (02-12-2026; antes −35 % y −20 %) | Llave del 13, cinta americana y fe. |
 | S | Cargador para clientes | +30 % de propinas, +20 % de objetos devueltos | Tiene todos los cables del mundo. Menos el tuyo. |
-| S | Botiquín | −45 % de bajas | Tiritas, ibuprofeno y una aspirina de 2009. |
+| S | Botiquín | −55 % de bajas (02-12-2026; antes −45 %) | Tiritas, ibuprofeno y una aspirina de 2009. |
 | B | Pegatina «Aceptamos Bizum» | −30 % de clientes que se van sin pagar (Iván, 29-11-2026) | «No llevo efectivo.» No pasa nada, jefe. |
 | B | Luces LED de colores en el techo | +10 % de propinas (29-11-2026) | El cliente de las cuatro de la mañana se cree que está en la discoteca. Y deja propina como en la discoteca. |
 | B | Paquete de pañuelos | −25 % en limpiar un vómito (29-11-2026) | Para los mocos, para las lágrimas… y para lo otro. |
 | S+ | Asiento con masaje | −25 % de cansancio, −30 % de descanso (29-11-2026) | El cliente no se quiere bajar. El conductor, tampoco. |
 | L | Puré de J.A. | −15 % de espera, −35 % de cansancio: el mejor en las dos (29-11-2026) | La receta es secreta. El que la prueba, repite. |
-| S | Spotify Premium | +20 % de propinas, −12 % de cansancio (Iván, 27-11-2026) | «¿Puedo poner una canción?» Claro. Una. Y luego otra. Y luego el disco entero. |
+| S | Spotify Premium | +25 % de propinas, −15 % de cansancio (Iván, 27-11-2026; 02-12-2026: antes +20 % y −12 %) | «¿Puedo poner una canción?» Claro. Una. Y luego otra. Y luego el disco entero. |
 | S | Saco de 10 kg de colines | Solo, nada. Con Paconi o El Pelado, −40 % de cansancio (Iván, 26-11-2026; no se combina solo si los tienes) | Diez kilos. Por si acaso. Nadie sabe de qué caso. |
 | S | Cámara de seguridad (A hasta el 02-12-2026) | Nadie se va sin pagar de su taxi, +10 % de propinas | Sonría. Y pague. |
 | S | Calcetines de la suerte (sin lavar) | −13 % de espera, −15 % de propinas | No se lavan desde que empezaron a funcionar. No vamos a arriesgarnos ahora. |
 | S | Bufanda mitad y mitad | +35 % de propinas, −4 % de espera de día | Media de cada equipo: nadie se baja enfadado del taxi. |
-| S | Ventilador de pinza (23-11-2026) | −15 % de cansancio | Aire en la cara: despierta más que la radio. |
+| S | Ventilador de pinza (23-11-2026) | −20 % de cansancio (02-12-2026; antes −15 %) | Aire en la cara: despierta más que la radio. |
 | S+ | Bolsa para vómitos | Nadie vomita en su taxi | El conductor de noche la saca con reflejos de portero. |
 | S+ | Navegador con tráfico en directo | −14 % de espera | Sabe dónde va a haber atasco antes de que exista. |
 | S+ | Silla ergonómica | −50 % de bajas, −20 % de cansancio (23-11-2026; antes, −7 % de espera de noche) | Más cara que el coche. Bueno, casi. |
 | S+ | Nevera con agua fría | +45 % de propinas, −30 % de limpieza de un vómito | Agua fría en agosto en Madrid: el único lujo de verdad. |
-| S+ | Detector de baches | −50 % de pinchazos, −30 % de averías | Se sabe los baches de la M-30 por su nombre. |
+| S+ | Detector de baches | −50 % de pinchazos, −30 % de averías, −7 % de espera (02-12-2026) | Se sabe los baches de la M-30 por su nombre. |
 | S+ | Gato de la suerte | +30 % de propinas, +20 % de objetos encontrados, 15 % de que lo encontrado sea de una categoría mejor | Mueve la patita todo el día. Algo hace. |
 | S+ | Detector de metales | +30 % de objetos encontrados, 15 % de que lo encontrado sea de una categoría mejor | Pita con cada moneda, cada llave… y a veces con algo que vale la pena. |
 | LEGENDARIO | Planta de Paconi | −10 % de espera, +30 % de propinas, −30 % de bajas | Nadie sabe de dónde salió. Nadie se atreve a regarla. |

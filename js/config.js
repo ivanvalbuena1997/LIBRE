@@ -306,14 +306,14 @@
         { id: 'escaner', nombre: 'Radio-escáner', categoria: 'S', efecto: { espera: 0.9 },
           descripcion: 'Se entera antes que nadie de dónde hay clientes: un 10 % menos de espera.',
           frase: 'Se entera de todo antes que la radio. Y antes que los vecinos.' },
-        { id: 'herramientas', nombre: 'Kit de herramientas', categoria: 'S', efecto: { averia: 0.65, pinchazo: 0.8 },
-          descripcion: 'Arregla lo pequeño antes de que se rompa: un 35 % menos de averías y un 20 % menos de pinchazos.',
+        { id: 'herramientas', nombre: 'Kit de herramientas', categoria: 'S', efecto: { averia: 0.5, pinchazo: 0.6 },
+          descripcion: 'Arregla lo pequeño antes de que se rompa: la mitad de averías y un 40 % menos de pinchazos.',
           frase: 'Llave del 13, cinta americana y fe.' },
         { id: 'cargador', nombre: 'Cargador para clientes', categoria: 'S', efecto: { propina: 1.3, objeto: 1.2 },
           descripcion: 'Todo el mundo lo agradece: un 30 % más de propinas y un 20 % más de objetos devueltos.',
           frase: 'Tiene todos los cables del mundo. Menos el tuyo.' },
-        { id: 'botiquin', nombre: 'Botiquín', categoria: 'S', efecto: { baja: 0.55 },
-          descripcion: 'Lo que pilla, lo cura a tiempo: un 45 % menos de bajas.',
+        { id: 'botiquin', nombre: 'Botiquín', categoria: 'S', efecto: { baja: 0.45 },
+          descripcion: 'Lo que pilla, lo cura a tiempo: un 55 % menos de bajas.',
           frase: 'Tiritas, ibuprofeno y una aspirina de 2009.' },
         // Iván, 26-11-2026: solo no hace nada; con Paconi o El Pelado
         // (sinergias de los ÚNICOS), un 40 % menos de cansancio. Equilibrio.
@@ -322,8 +322,8 @@
           frase: 'Diez kilos. Por si acaso. Nadie sabe de qué caso.' },
         // Iván, 27-11-2026: música para los clientes (propinas) y para el
         // conductor (cansancio). Equilibrio: entre el Ventilador y los S+.
-        { id: 'spotify', nombre: 'Spotify Premium', categoria: 'S', efecto: { propina: 1.2, cansancio: 0.88 },
-          descripcion: 'Música sin anuncios para los clientes y para el conductor: un 20 % más de propinas y un 12 % menos de cansancio.',
+        { id: 'spotify', nombre: 'Spotify Premium', categoria: 'S', efecto: { propina: 1.25, cansancio: 0.85 },
+          descripcion: 'Música sin anuncios para los clientes y para el conductor: un 25 % más de propinas y un 15 % menos de cansancio.',
           frase: '«¿Puedo poner una canción?» Claro. Una. Y luego otra. Y luego el disco entero.' },
         { id: 'datafono', nombre: 'Datáfono portátil', categoria: 'A', efecto: { sinPagar: 0.5 },
           descripcion: 'Nadie se escapa con la excusa de la tarjeta: la mitad de clientes sin pagar.',
@@ -335,8 +335,10 @@
         { id: 'bufanda', nombre: 'Bufanda mitad y mitad', categoria: 'S', efecto: { propina: 1.35, esperaDia: 0.96 },
           descripcion: 'Un 35 % más de propinas y un 4 % menos de espera de día.',
           frase: 'Media de cada equipo: nadie se baja enfadado del taxi.' },
-        { id: 'ventilador', nombre: 'Ventilador de pinza', categoria: 'S', efecto: { cansancio: 0.85 },
-          descripcion: 'Aire en la cara toda la jornada: un 15 % menos de cansancio.',
+        // Iván, 02-12-2026 (docs/analisis-objetos.md): Ventilador, Spotify, Kit,
+        // Botiquín y Detector de baches, más fuertes.
+        { id: 'ventilador', nombre: 'Ventilador de pinza', categoria: 'S', efecto: { cansancio: 0.8 },
+          descripcion: 'Aire en la cara toda la jornada: un 20 % menos de cansancio.',
           frase: 'Aire en la cara: despierta más que la radio.' },
         { id: 'bolsaVomito', nombre: 'Bolsa para vómitos', categoria: 'S+', efecto: { bolsa: true },
           descripcion: 'Siempre a mano: si un cliente se marea, no vomita en el coche. Ni limpieza ni rato parado.',
@@ -351,8 +353,8 @@
         { id: 'nevera', nombre: 'Nevera con agua fría', categoria: 'S+', efecto: { propina: 1.45, limpieza: 0.7 },
           descripcion: 'Un lujo en agosto: un 45 % más de propinas y vómitos más llevaderos.',
           frase: 'Agua fría en agosto en Madrid: el único lujo de verdad.' },
-        { id: 'baches', nombre: 'Detector de baches', categoria: 'S+', efecto: { pinchazo: 0.5, averia: 0.7 },
-          descripcion: 'Ni un bache sin esquivar: la mitad de pinchazos y un 30 % menos de averías.',
+        { id: 'baches', nombre: 'Detector de baches', categoria: 'S+', efecto: { pinchazo: 0.5, averia: 0.7, espera: 0.93 },
+          descripcion: 'Ni un bache sin esquivar: la mitad de pinchazos, un 30 % menos de averías y un 7 % menos de espera.',
           frase: 'Se sabe los baches de la M-30 por su nombre.' },
 
         { id: 'masaje', nombre: 'Asiento con masaje', categoria: 'S+', efecto: { cansancio: 0.75, descanso: 0.7 },

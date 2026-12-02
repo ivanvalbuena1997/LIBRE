@@ -329,3 +329,84 @@ _16 semillas × 80 jornadas, en 691 s_
   principio, cuando sobran coches para los clientes que hay.
 - **Flojas para su tier en los tres momentos:** Ventilador (S), Spotify
   (S), Kit de herramientas (S); y para S+, el Detector de baches.
+
+
+## 5.ª medición: el tope de propinas y cinco objetos (2 de diciembre de 2026)
+
+Con el tope de propinas solo del conductor, la Cámara en S y el Datáfono
+en A, y la propuesta de Iván para cinco objetos (aplicada):
+
+| Objeto | Antes | Ahora | Pronto / Tarde / Final, antes | Ahora |
+| --- | --- | --- | --- | --- |
+| Ventilador de pinza (S) | −15 % de cansancio | −20 % | −0,5 / −2,0 / +0,3 | +0,3 / −0,2 / −0,5 |
+| Spotify Premium (S) | +20 % de propinas, −12 % de cansancio | +25 %, −15 % | +0,3 / +0,1 / −3,3 | +1,2 / 0,0 / +14,4 |
+| Kit de herramientas (S) | −35 % de averías, −20 % de pinchazos | −50 %, −40 % | +2,0 / +2,6 / −1,2 | +5,2 / +3,1 / +0,6 |
+| Botiquín (S) | −45 % de bajas | −55 % | +1,6 / +0,3 / +6,3 | +2,0 / +0,8 / +7,2 |
+| Detector de baches (S+) | −50 % de pinchazos, −30 % de averías | y −7 % de espera | +6,4 / +3,4 / −3,7 | +7,0 / +8,0 / +0,8 |
+
+- El Ventilador sigue sin hacer nada: bajar el cansancio no da carreras
+  (los descansos duran lo mismo, y cuando sobran coches descansar no
+  cuesta). Lo que rinde es acortar los descansos (Antifaz, Porras).
+- Con el tope nuevo, al final de la partida los objetos de propinas
+  cuentan: Nevera +45,3, Cámara +34,3, Pizza +31, Gato +27,1, Paconi +26,7,
+  Cargador +18, Bufanda +17,2, Caramelos +16,2. Simpático, +64,7 (un +13 %
+  sobre los ~500 € por jornada de un conductor al final).
+
+Base pronto: neto 53,4 € y encuentra 9,7 € por conductor y jornada
+Base tarde: neto 67,8 € y encuentra 10,1 € por conductor y jornada
+Base final: neto 497,8 € y encuentra 26,7 € por conductor y jornada
+| Qué | Cat. | Pronto: total (±) | Tarde: total (±) | Final: total (±) |
+| --- | --- | --- | --- | --- |
+| Mapa del Metro de 1998 | B | 0,0 (0,0) | 0,0 (0,0) | 0,0 (0,0) |
+| Perrito del salpicadero | B | 0,5 (1,2) | 4,5 (1,0) | 2,7 (3,1) |
+| Rosario del retrovisor | B | 4,8 (0,9) | 3,8 (0,9) | 11,2 (3,7) |
+| Ambientador | B | -1,0 (1,1) | 0,3 (0,7) | 9,3 (2,7) |
+| Cojín lumbar | B | 0,9 (0,8) | -0,3 (0,6) | 3,9 (2,6) |
+| Termo de café | B | 4,3 (0,9) | 1,6 (1,0) | 0,6 (2,5) |
+| Gafas de sol | B | 2,1 (1,3) | 2,6 (0,8) | -6,3 (3,6) |
+| Funda de asientos | B | 1,4 (1,0) | 2,1 (1,0) | 21,5 (2,7) |
+| Pegatina «Aceptamos Bizum» | B | 2,6 (1,2) | 1,2 (0,7) | 2,6 (2,4) |
+| Luces LED de colores en el techo | B | 0,4 (1,3) | 1,2 (0,9) | 2,6 (3,2) |
+| Paquete de pañuelos | B | 1,6 (0,9) | 2,6 (1,0) | 11,1 (2,8) |
+| Callejero de papel | B | 3,6 (1,0) | 4,4 (1,1) | -0,3 (2,5) |
+| GPS | A | 2,4 (0,9) | 5,7 (1,0) | 3,9 (2,7) |
+| Manómetro de ruedas | A | 4,1 (1,2) | 1,8 (0,6) | 1,5 (2,5) |
+| Caramelos para clientes | A | 0,8 (1,2) | 1,5 (0,8) | 16,2 (3,1) |
+| Espejo panorámico | A | 2,6 (1,2) | 1,2 (0,7) | 2,6 (2,4) |
+| Vitaminas | A | 0,8 (0,9) | -0,1 (0,5) | 4,8 (2,6) |
+| Alfombrillas de goma | A | 1,0 (1,1) | 3,2 (0,7) | 26,2 (3,6) |
+| Paquete de chicles de menta | A | 1,0 (1,2) | 2,9 (0,7) | 7,1 (4,4) |
+| Linterna de bolsillo | A | 6,4 (0,8) | 7,2 (1,1) | 11,6 (1,9) |
+| Cámara de seguridad | S | 9,2 (0,7) | 6,9 (0,8) | 34,3 (4,4) |
+| Antifaz de avión | A | 3,1 (1,2) | 3,0 (1,0) | 5,6 (2,8) |
+| Rueda de repuesto | S | 8,6 (0,9) | 5,0 (1,0) | 0,6 (2,5) |
+| Radio-escáner | S | 4,3 (0,8) | 6,4 (0,7) | 5,7 (2,9) |
+| Kit de herramientas | S | 5,2 (1,1) | 3,1 (0,6) | 0,6 (2,9) |
+| Cargador para clientes | S | 0,8 (1,2) | 4,0 (0,7) | 18,0 (3,7) |
+| Botiquín | S | 2,0 (0,9) | 0,8 (0,6) | 7,2 (2,5) |
+| Saco de 10 kg de colines | S | 0,0 (0,0) | 0,0 (0,0) | 0,0 (0,0) |
+| Spotify Premium | S | 1,2 (0,8) | -0,0 (1,1) | 14,4 (2,7) |
+| Datáfono portátil | A | 4,7 (0,8) | 1,5 (1,0) | 9,0 (3,5) |
+| Calcetines de la suerte (sin lavar) | S | 7,5 (1,2) | 6,0 (0,8) | -4,7 (3,7) |
+| Bufanda mitad y mitad | S | 2,1 (1,5) | 4,4 (0,8) | 17,2 (3,4) |
+| Ventilador de pinza | S | 0,3 (1,2) | -0,2 (0,7) | -0,5 (2,6) |
+| Bolsa para vómitos | S+ | 4,6 (1,3) | 9,2 (1,0) | 56,8 (3,4) |
+| Navegador con tráfico en directo | S+ | 8,6 (1,4) | 8,0 (1,1) | 5,0 (3,3) |
+| Silla ergonómica | S+ | 2,2 (0,9) | 1,8 (0,8) | 12,6 (2,5) |
+| Nevera con agua fría | S+ | 7,5 (1,1) | 4,9 (0,9) | 45,3 (3,1) |
+| Detector de baches | S+ | 7,0 (0,9) | 8,0 (0,8) | 0,8 (3,7) |
+| Asiento con masaje | S+ | 4,8 (1,0) | 4,9 (0,7) | 6,2 (2,5) |
+| Gato de la suerte | S+ | 7,3 (1,2) | 8,5 (0,9) | 27,1 (1,9) |
+| Detector de metales | S+ | 6,6 (1,1) | 5,9 (1,0) | 7,7 (2,5) |
+| Planta de Paconi | L | 8,0 (1,1) | 8,2 (1,0) | 26,7 (3,0) |
+| Puré de J.A. | L | 12,8 (1,3) | 12,8 (0,7) | 20,5 (2,5) |
+| Bocata de calamares infinito | L | 9,5 (1,4) | 8,5 (1,1) | 12,4 (1,9) |
+| Porción de pizza | L | 9,6 (1,4) | 9,9 (0,8) | 31,0 (3,3) |
+| Bidón energético | L | 8,7 (1,0) | 9,4 (0,9) | 6,2 (3,2) |
+| Café con porras de las 6 de la mañana | L | 6,5 (1,1) | 8,3 (1,1) | 13,9 (2,9) |
+| Cualidad Urraca | rasgo | 7,1 (1,1) | 4,8 (0,6) | 13,9 (3,0) |
+| Cualidad Conoce la ciudad | rasgo | 5,3 (1,1) | 6,7 (0,7) | 1,4 (2,8) |
+| Cualidad Simpático | rasgo | 2,9 (0,7) | 4,7 (1,0) | 64,7 (3,9) |
+| Defecto Desastre | rasgo | -1,5 (0,9) | -4,2 (0,8) | -12,1 (3,2) |
+| Defecto Lento | rasgo | -5,7 (1,1) | -8,1 (1,0) | -5,7 (3,1) |
+_16 semillas × 80 jornadas, en 689 s_

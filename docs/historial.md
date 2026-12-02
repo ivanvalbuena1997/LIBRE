@@ -256,3 +256,4 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 202. Más clientes se van sin pagar: un 5 % de las carreras (antes un 2 %). Los objetos que lo evitan (la Pegatina de Bizum, el Rosario, el Espejo, la Cámara y el Datáfono) ahora sí se notan.
 203. El tope de propinas de cada conductor cuenta ya solo lo suyo (rasgos y objetos), no las mejoras. Con todas las mejoras de propinas, los objetos de propinas y Simpático vuelven a notarse.
 204. La Cámara de seguridad sube a categoría S y el Datáfono portátil baja a A: con más impagos, la Cámara rendía más que casi todos los S.
+205. Cinco objetos más fuertes: el Ventilador de pinza (−20 % de cansancio), Spotify Premium (+25 % de propinas y −15 % de cansancio), el Kit de herramientas (la mitad de averías y −40 % de pinchazos), el Botiquín (−55 % de bajas) y el Detector de baches, que además baja la espera un 7 %.
