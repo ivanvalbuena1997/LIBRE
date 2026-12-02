@@ -292,7 +292,24 @@
    * Suma los efectos de las mejoras compradas. Con zonaId incluye también
    * las mejoras que solo valen en esa zona.
    */
+  /*
+   * Se calcula mucho (varias veces por coche y hora): se guarda por partida y
+   * zona hasta que cambian las mejoras compradas (Iván, 02-12-2026: medir
+   * las mejoras tardaba 40 minutos). El resultado va congelado: no se toca.
+   */
+  const cacheModificadores = new WeakMap();
   function modificadores(estado, zonaId) {
+    const clave = JSON.stringify(estado.mejoras || {});
+    let cache = cacheModificadores.get(estado);
+    if (!cache || cache.clave !== clave) {
+      cache = { clave, porZona: {} };
+      cacheModificadores.set(estado, cache);
+    }
+    const z = zonaId || '';
+    if (!cache.porZona[z]) cache.porZona[z] = Object.freeze(calcularModificadores(estado, zonaId));
+    return cache.porZona[z];
+  }
+  function calcularModificadores(estado, zonaId) {
     const m = {
       segundosDia: 0, consumo: 1, consumoCombustion: 1, busqueda: 1, cola: 1, demanda: 1, seguro: 1,
       cuotaEmisora: false, dejarVolante: false, gestionZonas: false, incognito: false,

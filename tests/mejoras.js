@@ -1,21 +1,37 @@
 /*
  * Libre · cuánto deja cada mejora del árbol. No es una prueba: es una
- * medida para equilibrar (Iván, 02-12-2026, tras añadir las de diez por
- * rama).
+ * medida para equilibrar (Iván, 02-12-2026).
  *
  * Dos flotas fijas, sin ti al volante (dejas el volante), conductores sin
  * rasgos y sin objetos, y libranza apagada:
  *   media: 4 licencias y 8 conductores A de nivel 5.
  *   grande: 10 licencias y 20 conductores S de nivel 8.
- * En cada una, con TODAS las mejoras al máximo (menos la final), se quita
- * una cada vez y se mide lo que se pierde: € por minuto real de juego (la
- * Jornada larga alarga la jornada, así que se compara por minuto, no por
- * jornada). De ahí, en cuántos minutos de juego se paga entera.
  *
- *   node tests/mejoras.js [semillas] [jornadas]
- *   SOLO=reseñas,ifema node tests/mejoras.js   (solo esas, por id)
+ * Método (el segundo, 02-12-2026 por la tarde): con todas las mejoras
+ * menos una, las de demanda se tapaban entre sí (un coche no hace más
+ * carreras de las que caben en la hora) y salían «no se nota». Ahora cada
+ * mejora se SUMA a una base con todas las demás, y si la mejora toca algo
+ * que choca con ese techo (demanda, búsqueda o cola: `SATURAN`), la base
+ * tampoco tiene las otras que tocan eso mismo. Las de propinas o costes
+ * no se quitan entre sí: se multiplican y se ayudan, no se tapan. Se mide
+ * € por minuto real (la Jornada larga alarga la jornada) con y sin ella, en
+ * las mismas semillas, y de ahí en cuántos minutos se paga.
+ *
+ * Ruido: la diferencia se mide en cada semilla; el margen es dos veces su
+ * error típico. Si la diferencia no pasa del margen, «no se nota».
+ * Las que el bot no puede ver (no compra coches, no despide, no guarda
+ * objetos, no usa la libranza, no rebusca y fija el nivel de sus
+ * conductores) no se miden: salen como «el bot no lo ve».
+ *
+ * En paralelo, un proceso por núcleo.
+ *
+ *   node tests/mejoras.js [semillas] [jornadas]     (de serie, 16 × 30)
+ *   SOLO=resenas,ifema node tests/mejoras.js        (solo esas, por id)
+ *   NUCLEOS=2 node tests/mejoras.js                  (cuántos procesos)
  */
 'use strict';
+const os = require('os');
+const { fork } = require('child_process');
 require('../js/config.js');
 require('../js/simulacion.js');
 const sim = globalThis.Libre.sim;
@@ -24,16 +40,16 @@ c.licencias.libranza = false;
 c.historia.eventos.activos = false;
 if (c.chat && c.chat.preguntas) c.chat.preguntas.prob = 0;
 
-const SEMILLAS = Number(process.argv[2]) || 3;
-const JORNADAS = Number(process.argv[3]) || 20;
 const DT = 0.25;
-const SOLO = process.env.SOLO ? process.env.SOLO.split(',') : null;
-
 const FLOTAS = {
   media: { licencias: 4, categoria: 'A', nivel: 5 },
   grande: { licencias: 10, categoria: 'S', nivel: 8 }
 };
 const XP = function (nivel) { return c.conductores.niveles.experiencia[nivel - 1]; };
+// Efectos que el bot no puede ver (ver la cabecera).
+const INVISIBLES = ['precioCoche', 'finiquito', 'almacen', 'incognito', 'rebuscar', 'experiencia', 'pesosCandidatos'];
+// Efectos que chocan con el techo de carreras por hora (ver la cabecera).
+const SATURAN = ['demanda', 'busqueda', 'cola'];
 
 function generador(semilla) {
   let s = semilla % 2147483647;
@@ -41,17 +57,8 @@ function generador(semilla) {
   return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
 }
 
-function todas(quitar) {
-  const m = {};
-  c.mejoras.forEach(function (x) {
-    if (x.requiereTodas || x.id === quitar) return;
-    m[x.id] = x.niveles ? x.niveles.length : 1;
-  });
-  return m;
-}
-
 /* € netos por minuto real de una flota con estas mejoras. */
-function partida(semilla, flota, mejoras) {
+function partida(semilla, flota, mejoras, jornadas) {
   const rng = generador(semilla * 31 + 7);
   const e = sim.crearEstadoInicial(0, rng);
   e.azar = semilla * 7919 + 1;
@@ -85,7 +92,7 @@ function partida(semilla, flota, mejoras) {
   const netos = [];
   let ultimo = null;
   const segJornada = sim.segundosPorDia(e);
-  const pasos = Math.round(JORNADAS * segJornada / DT);
+  const pasos = Math.round(jornadas * segJornada / DT);
   for (let i = 0; i < pasos; i++) {
     if (i % 40 === 0) {
       conductores.forEach(function (t) { t.xp = XP(flota.nivel); });
@@ -97,39 +104,118 @@ function partida(semilla, flota, mejoras) {
       netos.push(sim.netoCaja(e.caja.ayer));
     }
   }
+  // La primera jornada no cuenta (arranque).
   const neto = netos.slice(1).reduce(function (a, b) { return a + b; }, 0) / Math.max(1, netos.length - 1);
   return neto / (segJornada / 60);
 }
 
-function precioTotal(x) {
-  return x.niveles ? x.niveles.reduce(function (s, n) { return s + n.precio; }, 0) : x.precio;
+// ------------------------------------------------------------ Trabajador
+if (process.argv[2] === '--trabajador') {
+  process.on('message', function (t) {
+    process.send({ clave: t.clave, valor: partida(t.semilla, FLOTAS[t.flota], t.mejoras, t.jornadas) });
+  });
+  return;
 }
 
-const inicio = Date.now();
-const media = function (v) { return v.reduce(function (a, b) { return a + b; }, 0) / v.length; };
-const euros = function (n) { return Math.round(n).toLocaleString('es-ES') + ' €'; };
-const res = {};
-Object.keys(FLOTAS).forEach(function (f) {
-  const base = [];
-  for (let s = 1; s <= SEMILLAS; s++) base.push(partida(s, FLOTAS[f], todas(null)));
-  res[f] = { base: media(base), mejoras: {} };
-  c.mejoras.forEach(function (x) {
-    if (x.requiereTodas || (SOLO && SOLO.indexOf(x.id) === -1)) return;
-    const v = [];
-    for (let s = 1; s <= SEMILLAS; s++) v.push(base[s - 1] - partida(s, FLOTAS[f], todas(x.id)));
-    res[f].mejoras[x.id] = media(v);
+// ------------------------------------------------------------ Principal
+const SEMILLAS = Number(process.argv[2]) || 16;
+const JORNADAS = Number(process.argv[3]) || 30;
+const SOLO = process.env.SOLO ? process.env.SOLO.split(',') : null;
+const NUCLEOS = Number(process.env.NUCLEOS) || os.cpus().length;
+
+function efectos(x) {
+  const claves = {};
+  (x.niveles ? x.niveles.map(function (n) { return n.efecto; }) : [x.efecto]).forEach(function (e) {
+    Object.keys(e || {}).forEach(function (k) { if (k !== 'soloZona') claves[k] = true; });
+  });
+  return Object.keys(claves);
+}
+const maximo = function (x) { return x.niveles ? x.niveles.length : 1; };
+const precioTotal = function (x) { return x.niveles ? x.niveles.reduce(function (s, n) { return s + n.precio; }, 0) : x.precio; };
+const normales = c.mejoras.filter(function (x) { return !x.requiereTodas; });
+
+/* La base de una mejora: todas menos ella y las que comparten con ella un efecto de SATURAN. */
+function baseDe(x) {
+  const suyos = efectos(x).filter(function (k) { return SATURAN.indexOf(k) !== -1; });
+  const m = {};
+  normales.forEach(function (y) {
+    if (y.id === x.id || efectos(y).some(function (k) { return suyos.indexOf(k) !== -1; })) return;
+    m[y.id] = maximo(y);
+  });
+  return m;
+}
+
+const medir = normales.filter(function (x) { return !SOLO || SOLO.indexOf(x.id) !== -1; });
+const tareas = [];
+const plan = {};   // id → { invisible, base: clave, con: clave }
+const vistas = {};
+function pedir(flota, semilla, mejoras) {
+  const clave = flota + '|' + semilla + '|' + JSON.stringify(mejoras);
+  if (!vistas[clave]) { vistas[clave] = true; tareas.push({ clave, flota, semilla, mejoras, jornadas: JORNADAS }); }
+  return clave;
+}
+medir.forEach(function (x) {
+  if (efectos(x).some(function (k) { return INVISIBLES.indexOf(k) !== -1; })) { plan[x.id] = { invisible: true }; return; }
+  const base = baseDe(x);
+  const con = Object.assign({}, base); con[x.id] = maximo(x);
+  plan[x.id] = { base: {}, con: {} };
+  Object.keys(FLOTAS).forEach(function (f) {
+    plan[x.id].base[f] = []; plan[x.id].con[f] = [];
+    for (let s = 1; s <= SEMILLAS; s++) {
+      plan[x.id].base[f].push(pedir(f, s, base));
+      plan[x.id].con[f].push(pedir(f, s, con));
+    }
   });
 });
 
-console.log('Con todas las mejoras: flota media ' + euros(res.media.base) + ' por minuto real; flota grande ' + euros(res.grande.base) + '.\n');
-console.log('| Rama | Mejora | Precio (todos los niveles) | € por minuto (media) | Se paga en (media) | € por minuto (grande) | Se paga en (grande) |');
-console.log('| --- | --- | --- | --- | --- | --- | --- |');
-const minutos = function (precio, porMin) { return porMin > 0.05 ? Math.round(precio / porMin) + ' min' : 'no se nota'; };
-c.mejoras.forEach(function (x) {
-  if (x.requiereTodas || (SOLO && SOLO.indexOf(x.id) === -1)) return;
-  const p = precioTotal(x);
-  const a = res.media.mejoras[x.id], b = res.grande.mejoras[x.id];
-  console.log('| ' + x.rama + ' | ' + x.nombre + ' | ' + euros(p) + ' | ' + a.toFixed(1).replace('.', ',') + ' | ' + minutos(p, a) +
-    ' | ' + b.toFixed(1).replace('.', ',') + ' | ' + minutos(p, b) + ' |');
-});
-console.log('\n_' + SEMILLAS + ' semillas × ' + JORNADAS + ' jornadas, en ' + Math.round((Date.now() - inicio) / 1000) + ' s._');
+const inicio = Date.now();
+const resultados = {};
+let hechas = 0;
+let siguiente = 0;
+console.error(tareas.length + ' partidas de ' + JORNADAS + ' jornadas en ' + NUCLEOS + ' procesos…');
+
+function repartir(hijo) {
+  if (siguiente >= tareas.length) { hijo.disconnect(); return; }
+  hijo.send(tareas[siguiente++]);
+}
+let vivos = 0;
+for (let i = 0; i < Math.min(NUCLEOS, tareas.length); i++) {
+  const hijo = fork(__filename, ['--trabajador']);
+  vivos++;
+  hijo.on('message', function (r) {
+    resultados[r.clave] = r.valor;
+    hechas++;
+    if (hechas % 50 === 0) console.error(hechas + ' / ' + tareas.length + ' (' + Math.round((Date.now() - inicio) / 1000) + ' s)');
+    repartir(hijo);
+  });
+  hijo.on('exit', function () { if (--vivos === 0) informe(); });
+  repartir(hijo);
+}
+if (!tareas.length) informe();
+
+function informe() {
+  const euros = function (n) { return Math.round(n).toLocaleString('es-ES') + ' €'; };
+  const coma = function (n) { return n.toFixed(1).replace('.', ','); };
+  /* Diferencia media por semilla y su margen (2 errores típicos). */
+  function diferencia(id, f) {
+    const d = plan[id].con[f].map(function (k, i) { return resultados[k] - resultados[plan[id].base[f][i]]; });
+    const media = d.reduce(function (a, b) { return a + b; }, 0) / d.length;
+    const varianza = d.reduce(function (a, b) { return a + (b - media) * (b - media); }, 0) / Math.max(1, d.length - 1);
+    return { media, margen: 2 * Math.sqrt(varianza / d.length) };
+  }
+  function celda(p, r) {
+    const valor = coma(r.media) + ' ± ' + coma(r.margen);
+    const paga = r.media > r.margen && r.media > 0.05 ? Math.round(p / r.media) + ' min' : 'no se nota';
+    return valor + ' | ' + paga;
+  }
+  console.log('| Rama | Mejora | Precio (todos los niveles) | € por minuto (media) | Se paga en (media) | € por minuto (grande) | Se paga en (grande) |');
+  console.log('| --- | --- | --- | --- | --- | --- | --- |');
+  medir.forEach(function (x) {
+    const p = precioTotal(x);
+    const fila = '| ' + x.rama + ' | ' + x.nombre + ' | ' + euros(p) + ' | ';
+    if (plan[x.id].invisible) { console.log(fila + 'el bot no lo ve | | el bot no lo ve | |'); return; }
+    console.log(fila + celda(p, diferencia(x.id, 'media')) + ' | ' + celda(p, diferencia(x.id, 'grande')) + ' |');
+  });
+  console.log('\n_' + SEMILLAS + ' semillas × ' + JORNADAS + ' jornadas, ' + tareas.length + ' partidas en ' + NUCLEOS +
+    ' procesos, en ' + Math.round((Date.now() - inicio) / 1000) + ' s._');
+}

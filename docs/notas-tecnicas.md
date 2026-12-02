@@ -822,6 +822,10 @@ nombra sin decir en qué archivo están: búscalas con grep.
   `finiquito` (lo usa `costeDespido(t, estado)`; sin `estado`, sin mejoras)
   y `experiencia` (multiplica `niveles.porCarrera` en
   `terminarCarreraConductor()`). Iconos en `ICONOS_MEJORA`.
+- `modificadores()` se guarda por partida y zona (`cacheModificadores`, un
+  WeakMap) hasta que cambia `estado.mejoras` (comparado con
+  `JSON.stringify`); el resultado va congelado. Medir las mejoras con el
+  bot iba cinco veces más lento sin él (02-12-2026); mismos resultados.
 - Reequilibrio de esas mejoras (Iván, 02-12-2026, tras `tests/mejoras.js`):
   efectos más fuertes y algunos precios más bajos (DISENO.md). La Asesoría
   deja `finiquito: 0` (despedir gratis): `modificadores()` lo comprueba con
