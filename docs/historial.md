@@ -259,3 +259,6 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 205. Cinco objetos más fuertes: el Ventilador de pinza (−20 % de cansancio), Spotify Premium (+25 % de propinas y −15 % de cansancio), el Kit de herramientas (la mitad de averías y −40 % de pinchazos), el Botiquín (−55 % de bajas) y el Detector de baches, que además baja la espera un 7 %.
 206. El grupo de la flota ya no repite conversaciones: una no vuelve a salir hasta que han salido todas las de su tipo (la charla, las de cada suceso y las preguntas).
 207. En Mejoras, «Tu flota con las mejoras» enseña también la probabilidad de avería por turno (ninguna mejora la cambia; sube con los km del coche).
+208. Las averías son más frecuentes: un 1 % al empezar cada turno (antes un 0,3 %), y suben con los km del coche: 1,5 % desde 50.000 km, 2 % desde 100.000, 3 % desde 150.000 y 4 % desde 200.000.
+209. Los conductores se cansan antes (1 de energía por minuto con pasajero, 0,6 buscando y 0,15 en la cola) y descansan 40 minutos en vez de 30. Los objetos y mejoras de cansancio pesan más.
+210. A las 7:00, al cerrar la caja, las carreras con el cliente a bordo se cobran enteras: ya no aparecen en el ticket del día siguiente.

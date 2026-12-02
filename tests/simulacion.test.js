@@ -1579,6 +1579,29 @@ prueba('Tope de propinas: solo lo del conductor; con todas las mejoras, un objet
   cerca(prob(), sinNada * config.objetos.lista.find(function (o) { return o.id === 'ambientador'; }).efecto.propina, 1e-9);
 });
 
+prueba('A las 7:00 se cobran enteras las carreras con el cliente a bordo', function () {
+  const e = flotaDe(3);
+  let ultimo = null, cierres = 0, cobradas = 0;
+  for (let i = 0; i < 12 * sim.segundosPorDia(e) / 0.25; i++) {
+    const antes = e.totales.carreras;
+    sim.avanzar(e, 0.25);
+    if (e.caja.ayer && e.caja.ayer.dia !== ultimo) {
+      ultimo = e.caja.ayer.dia;
+      cierres++;
+      const cierre = config.reloj.minutoCierreCaja + (e.caja.ayer.dia + 1) * sim.MIN_DIA;
+      e.licencias.forEach(function (l) {
+        ['dia', 'noche'].forEach(function (tn) {
+          const c = l.turnos[tn] && l.turnos[tn].carrera;
+          assert.ok(!c || c.vacio || c.finEspera >= cierre, 'nadie lleva a bordo un cliente de la jornada de antes');
+        });
+      });
+      if (e.totales.carreras > antes) cobradas++;
+    }
+  }
+  assert.ok(cierres >= 10);
+  assert.ok(cobradas >= 1, 'alguna noche se cobra una carrera justo al cierre');
+});
+
 prueba('Asesoría laboral: despedir sale gratis (Iván, 02-12-2026)', function () {
   const e = flotaDe(1);
   e.dinero = 1e6;
@@ -2101,10 +2124,13 @@ prueba('desgaste: las averías suben con los km y la definitiva empieza en kmDes
   const a = config.eventos.averia, r = config.eventos.rotura;
   const lic = { vehiculo: 'turismo', km: 0 };
   cerca(sim.factorAveriaKm(lic), 1);
-  lic.km = a.kmDoble;
-  cerca(sim.factorAveriaKm(lic), 2);
-  lic.km = 10 * a.kmDoble;
-  cerca(sim.factorAveriaKm(lic), a.factorKmMax);
+  // Por tramos (Iván, 02-12-2026): ×1,5 desde 50.000 km… y ×4 de tope.
+  lic.km = a.porKm[0].desde - 1;
+  cerca(sim.factorAveriaKm(lic), 1);
+  lic.km = a.porKm[0].desde;
+  cerca(sim.factorAveriaKm(lic), a.porKm[0].factor);
+  lic.km = 10 * a.porKm[a.porKm.length - 1].desde;
+  cerca(sim.factorAveriaKm(lic), a.porKm[a.porKm.length - 1].factor);
   lic.km = r.kmDesde - 1;
   assert.strictEqual(sim.probRotura(lic), 0, 'sin riesgo antes de kmDesde');
   lic.km = (r.kmDesde + r.kmMax) / 2;
@@ -2187,9 +2213,10 @@ prueba('averías normales: también en tu coche y más con los km (también en l
   t.cualidad = null; t.cualidad2 = null; t.defecto = null; t.defecto2 = null; t.objetos = [];
   g.licencias[0].km = 0;
   const base = sim.statsConductor(g, t, 'noche').find(function (x) { return x.clave === 'averia'; }).valor;
-  g.licencias[0].km = config.eventos.averia.kmDoble;
+  const tramo = config.eventos.averia.porKm[1];
+  g.licencias[0].km = tramo.desde;
   const st = sim.statsConductor(g, t, 'noche').find(function (x) { return x.clave === 'averia'; });
-  cerca(st.valor, base * 2);
+  cerca(st.valor, base * tramo.factor);
   assert.ok(st.fuentes.some(function (f) { return f.tipo === 'coche'; }));
 });
 

@@ -131,6 +131,11 @@ nombra sin decir en qué archivo están: búscalas con grep.
   en `eventosDeCarrera()`), en `terminarCarreraConductor()` y en tu
   `terminarCarrera()`; de la propina y la recompensa, el conductor se queda
   `porcentajeConductor()` (gasto 'conductores'), como de la carrera.
+- Cobro al cierre (Iván, 02-12-2026): en `avanzar()`, antes de
+  `cerrarCaja()`, `cobrarAlCierre()` termina las carreras con el cliente a
+  bordo (`ahora >= finEspera`; la tuya con `terminarCarrera()`, las de los
+  conductores con `terminarCarreraConductor()`), enteras. Las que aún
+  esperan cliente siguen. `apuntarFacturado()` usa ahora `finEspera`.
 - Tope de propinas (Iván, 02-12-2026): `topeConductor('propina', …)` solo
   sobre lo del conductor (`f.propina`: rasgos, objetos); la probabilidad
   es `(base + m.propinaProb) × tope(f.propina) × coche`, en
@@ -351,7 +356,9 @@ nombra sin decir en qué archivo están: búscalas con grep.
   `precioAlquiler()` sube igual, sin Leasing. En Conductores, bajo la placa (`.licencia-km`, al día en
   `actualizar` con `data-km-licencia`).
 - Desgaste del coche (idea 7, Iván 19-11-2026): `factorAveriaKm(lic)`
-  multiplica la avería normal (`eventos.averia.kmDoble`, `factorKmMax`) y
+  multiplica la avería normal por tramos (`eventos.averia.porKm`: el
+  `factor` del último tramo cuyo `desde` ya se ha pasado; 02-12-2026, antes
+  `kmDoble` y `factorKmMax`) y
   `probRotura(lic)` da la avería definitiva por turno (`eventos.rotura`:
   0 hasta `kmDesde`, cuadrática hasta `probMax` en `kmMax`). Las dos se
   sortean al empezar cada turno (`sortearInicioDeTurnos()`, pendiente

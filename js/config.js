@@ -110,14 +110,21 @@
       },
       baja: { nombre: 'Bajas', probTurno: 0.02, jornadasMin: 1, jornadasMax: 5 },
       averia: {
-        nombre: 'Averías', probTurno: 0.003, jornadasMin: 3, jornadasMax: 8,
+        // Iván, 02-12-2026: del 0,3 al 1 % por turno (casi no se notaban).
+        nombre: 'Averías', probTurno: 0.01, jornadasMin: 3, jornadasMax: 8,
         costeMin: 150, costeMax: 400,
         cochesMinimos: 2,          // con menos coches no hay averías
-        // Iván, 19-11-2026: con los km del coche hay más averías. La
-        // probabilidad se multiplica por 1 + km / kmDoble (×2 a los 200.000
-        // km), como mucho por factorKmMax. Vale también para tu coche.
-        kmDoble: 200000,
-        factorKmMax: 2.5
+        // Con los km del coche hay más averías (Iván, 02-12-2026): desde esos
+        // km, la probabilidad se multiplica por `factor` (1 %, 1,5 %, 2 %, 3 %
+        // y 4 %); el último es el tope por km (los defectos del conductor
+        // pueden subirla más). Vale también para tu coche. Antes, ×(1 + km /
+        // 200.000), hasta ×2,5.
+        porKm: [
+          { desde: 50000, factor: 1.5 },
+          { desde: 100000, factor: 2 },
+          { desde: 150000, factor: 3 },
+          { desde: 200000, factor: 4 }
+        ]
       },
       // Avería definitiva (idea 7, Iván, 19-11-2026): el coche va al desguace
       // y la licencia se queda sin coche. Sin riesgo hasta kmDesde; luego la
@@ -622,8 +629,9 @@
 
     cansancio: {
       maximo: 100,
-      gastoPorMinuto: { pasajero: 0.75, buscando: 0.55, cola: 0.2 },
-      descansoMinutos: 30
+      // Iván, 02-12-2026: antes 0,75 / 0,55 / 0,2 y 30 minutos.
+      gastoPorMinuto: { pasajero: 1, buscando: 0.6, cola: 0.15 },
+      descansoMinutos: 40
     },
 
     conductores: {

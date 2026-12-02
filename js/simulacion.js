@@ -1339,10 +1339,10 @@
   /*
    * Apunta en la caja de hoy lo que acaba de facturar un turno (tuyo o de un
    * conductor), para las medias de Estadísticas. `inicio`: minuto en que
-   * empezó la carrera. Si empezó antes del último cierre (el turno de noche
-   * que acaba a medias a las 7:00), cuenta en la jornada en que empezó, que
-   * ya está en el historial (Iván, 02-12-2026): si no, al día siguiente, si
-   * su licencia libraba, ese dinero no contaba en ninguna media.
+   * subió el cliente. Si fue antes del último cierre, cuenta en esa jornada,
+   * que ya está en el historial (Iván, 02-12-2026). Desde que las carreras
+   * con cliente se cobran a las 7:00 (cobrarAlCierre()) casi no pasa; queda
+   * por si acaso.
    */
   function apuntarFacturado(estado, turno, importe, inicio) {
     if (!(importe > 0)) return;
@@ -3751,7 +3751,7 @@
     const facturado = estado.totales.ingresos + estado.caja.hoy.extras - antes;
     const u = ubicacionJugador(estado);
     if (u) sumarFacturado(estado, buscarLicencia(estado, u.licenciaId), facturado);
-    apuntarFacturado(estado, { quien: 'jugador' }, facturado, carrera.inicio);
+    apuntarFacturado(estado, { quien: 'jugador' }, facturado, carrera.finEspera);
     ganarExperienciaPersonaje(estado, resumen, cfg().personaje.experiencia.tuCarrera);
   }
 
@@ -3955,7 +3955,7 @@
     sumarFacturado(estado, estado.licencias.find(function (l) { return l.turnos.dia === turno || l.turnos.noche === turno; }), cobrado);
     turno.carreras = (turno.carreras || 0) + 1;
     turno.facturado = (turno.facturado || 0) + cobrado;
-    apuntarFacturado(estado, turno, cobrado, carrera.inicio);
+    apuntarFacturado(estado, turno, cobrado, carrera.finEspera);
     // Academia de taxistas (29-11-2026): más experiencia por carrera.
     // Y un ÚNICO que enseña (Don Ramón, con `dirige.experiencia`), a los demás.
     const maestros = quienesDirigen(estado).reduce(function (f, x) { return x.t === turno ? f : f * (x.u.dirige.experiencia || 1); }, 1);
@@ -4270,11 +4270,11 @@
 
   // ------------------------------------------------- Desgaste del coche
 
-  /* Las averías normales suben con los km del coche (×2 a kmDoble). */
+  /* Las averías normales suben con los km del coche, por tramos (averia.porKm). */
   function factorAveriaKm(lic) {
-    const a = cfg().eventos.averia;
     if (lic && lic.alquiler) return 1;   // el de alquiler no se gasta
-    return Math.min(a.factorKmMax, 1 + (lic && lic.km || 0) / a.kmDoble);
+    const km = (lic && lic.km) || 0;
+    return cfg().eventos.averia.porKm.reduce(function (f, t) { return km >= t.desde ? t.factor : f; }, 1);
   }
 
   /* Probabilidad por turno de avería definitiva según los km (0 hasta kmDesde). */
@@ -4575,6 +4575,22 @@
   }
 
   /* Todas las carreras de conductores en curso (para buscar el siguiente fin). */
+  /*
+   * A las 7:00, antes de cerrar la caja, se cobran enteras las carreras con
+   * el cliente ya a bordo (Iván, 02-12-2026: antes se cobraban al acabar,
+   * ya en la jornada siguiente, y salían en su ticket y en «Tus taxis
+   * hoy»). Las que aún buscan o esperan cliente siguen: su cliente sube ya
+   * en la jornada nueva.
+   */
+  function cobrarAlCierre(estado, resumen) {
+    const ahora = estado.reloj.minutos;
+    const tuya = estado.jugador.carrera;
+    if (tuya && ahora >= tuya.finEspera) terminarCarrera(estado, resumen);
+    turnosConCarrera(estado).forEach(function (t) {
+      if (!t.carrera.vacio && ahora >= t.carrera.finEspera) terminarCarreraConductor(estado, resumen, t);
+    });
+  }
+
   function turnosConCarrera(estado) {
     const lista = [];
     estado.licencias.forEach(function (lic) {
@@ -4664,6 +4680,7 @@
         if (h === cfg().turnos.dia.horaInicio || h === cfg().turnos.dia.horaFin) monedasFinDeTurno(estado, resumen);
       }
       if (llega && limite % MIN_DIA === cfg().reloj.minutoCierreCaja) {
+        cobrarAlCierre(estado, resumen);
         cerrarCaja(estado, resumen);
         if (pararse) {
           estado.cierrePendiente = sumarCierres([estado.caja.ayer]);
