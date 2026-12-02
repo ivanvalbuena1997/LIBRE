@@ -6,21 +6,30 @@
  * turno, vacío); todos llevan lo mismo. Se compara con la misma flota sin
  * nada: € de neto por conductor y jornada, y aparte el valor de venta de
  * lo que encuentran (los objetos encontrados no se equipan ni se venden
- * durante la medida). Dos momentos: «pronto» (sin mejoras) y «tarde»
+ * durante la medida). Tres momentos: «pronto» (sin mejoras), «tarde»
  * (Callejero, Taxi impecable, Propinas 3, Pago con tarjeta, Mecánico 3 y
- * Deflectores).
+ * Deflectores) y «final» (todas las mejoras al máximo menos la final;
+ * Iván, 02-12-2026: con todas las de propinas, los objetos de propinas
+ * valen mucho más que al principio).
  *
- *   node tests/objetos.js [semillas] [jornadas] [json]   (16 × 80: unos 8 minutos)
+ * En paralelo, un proceso por núcleo (NUCLEOS=n).
+ *
+ *   node tests/objetos.js [semillas] [jornadas] [json]   (16 × 80: unos 6 minutos)
  */
 'use strict';
 require('../js/config.js');
 require('../js/simulacion.js');
 const sim = globalThis.Libre.sim;
 const c = globalThis.Libre.config;
+const os = require('os');
+const { fork } = require('child_process');
 c.licencias.libranza = false;
 c.historia.eventos.activos = false;
+if (c.chat && c.chat.preguntas) c.chat.preguntas.prob = 0;
 
-const SEMILLAS = Number(process.argv[2]) || 6;
+// Los trabajadores reciben las jornadas detrás de '--trabajador'.
+const TRABAJADOR = process.argv[2] === '--trabajador';
+const SEMILLAS = TRABAJADOR ? 0 : Number(process.argv[2]) || 6;
 const JORNADAS = Number(process.argv[3]) || 40;
 const JSON_BRUTO = process.argv[4] === 'json';
 const DT = 0.25;
@@ -35,8 +44,11 @@ function generador(semilla) {
 
 const ESCENARIOS = {
   pronto: {},
-  tarde: { callejero: 1, limpieza: 1, propinas: 3, datafono: 1, mecanico: 3, deflectores: 1 }
+  tarde: { callejero: 1, limpieza: 1, propinas: 3, datafono: 1, mecanico: 3, deflectores: 1 },
+  final: {}
 };
+c.mejoras.forEach(function (m) { if (!m.requiereTodas) ESCENARIOS.final[m.id] = m.niveles ? m.niveles.length : 1; });
+const NOMBRES = Object.keys(ESCENARIOS);
 
 // Qué se mide: cada objeto y, para comparar, unos rasgos.
 const PRUEBAS = c.objetos.lista.map(function (o) {
@@ -92,21 +104,51 @@ function partida(semilla, escenario, prueba) {
   return { neto: media / conductores.length, hallado: hallado / JORNADAS / conductores.length };
 }
 
+// ------------------------------------------------------------ Trabajador
+if (TRABAJADOR) {
+  process.on('message', function (t) {
+    const prueba = t.prueba === null ? {} : PRUEBAS.find(function (p) { return p.id === t.prueba; });
+    process.send({ esc: t.esc, prueba: t.prueba, semilla: t.semilla, r: partida(t.semilla, t.esc, prueba) });
+  });
+  return;
+}
+
 const out = {};
 const inicio = Date.now();
-Object.keys(ESCENARIOS).forEach(function (esc) {
-  out[esc] = {};
-  const base = [];
-  for (let s = 1; s <= SEMILLAS; s++) base.push(partida(s, esc, {}));
-  out[esc].base = base;
-  PRUEBAS.forEach(function (p) {
-    const vs = [];
-    for (let s = 1; s <= SEMILLAS; s++) {
-      const r = partida(s, esc, p);
-      vs.push({ neto: r.neto - base[s - 1].neto, hallado: r.hallado - base[s - 1].hallado });
-    }
-    out[esc][p.id] = vs;
-  });
+const tareas = [];
+NOMBRES.forEach(function (esc) {
+  out[esc] = { base: [] };
+  PRUEBAS.forEach(function (p) { out[esc][p.id] = []; });
+  for (let s = 1; s <= SEMILLAS; s++) {
+    tareas.push({ esc, prueba: null, semilla: s });
+    PRUEBAS.forEach(function (p) { tareas.push({ esc, prueba: p.id, semilla: s }); });
+  }
+});
+const crudo = {};
+let siguiente = 0, vivos = 0;
+const NUCLEOS = Number(process.env.NUCLEOS) || os.cpus().length;
+function repartir(hijo) {
+  if (siguiente >= tareas.length) { hijo.disconnect(); return; }
+  hijo.send(tareas[siguiente++]);
+}
+for (let i = 0; i < Math.min(NUCLEOS, tareas.length); i++) {
+  const hijo = fork(__filename, ['--trabajador', String(JORNADAS)]);
+  vivos++;
+  hijo.on('message', function (m) { crudo[m.esc + '|' + m.prueba + '|' + m.semilla] = m.r; repartir(hijo); });
+  hijo.on('exit', function () { if (--vivos === 0) informe(); });
+  repartir(hijo);
+}
+
+function informe() {
+NOMBRES.forEach(function (esc) {
+  for (let s = 1; s <= SEMILLAS; s++) {
+    const base = crudo[esc + '|null|' + s];
+    out[esc].base.push(base);
+    PRUEBAS.forEach(function (p) {
+      const r = crudo[esc + '|' + p.id + '|' + s];
+      out[esc][p.id].push({ neto: r.neto - base.neto, hallado: r.hallado - base.hallado });
+    });
+  }
 });
 const media = function (v) { return v.reduce(function (a, b) { return a + b; }, 0) / v.length; };
 const de = function (v) {
@@ -114,19 +156,22 @@ const de = function (v) {
   return Math.sqrt(v.reduce(function (a, b) { return a + (b - m) * (b - m); }, 0) / (v.length - 1) / v.length);
 };
 const f = function (n) { return n.toFixed(1).replace('.', ','); };
-['pronto', 'tarde'].forEach(function (esc) {
+NOMBRES.forEach(function (esc) {
   const b = out[esc].base;
   console.log('Base ' + esc + ': neto ' + f(media(b.map(function (x) { return x.neto; }))) + ' € y encuentra ' +
     f(media(b.map(function (x) { return x.hallado; }))) + ' € por conductor y jornada');
 });
-console.log('| Qué | Cat. | Pronto: neto (±) | Pronto: encontrado | Tarde: neto (±) | Tarde: encontrado | Tarde: total |');
-console.log('| --- | --- | --- | --- | --- | --- | --- |');
+// Total = neto + lo que vale lo encontrado; entre paréntesis, el error típico del neto.
+console.log('| Qué | Cat. | ' + NOMBRES.map(function (n) { return n[0].toUpperCase() + n.slice(1) + ': total (±)'; }).join(' | ') + ' |');
+console.log('| --- | --- | ' + NOMBRES.map(function () { return '---'; }).join(' | ') + ' |');
 PRUEBAS.forEach(function (p) {
-  const pr = out.pronto[p.id], ta = out.tarde[p.id];
   const n = function (v) { return v.map(function (x) { return x.neto; }); };
   const h = function (v) { return v.map(function (x) { return x.hallado; }); };
-  console.log('| ' + p.nombre + ' | ' + p.cat + ' | ' + f(media(n(pr))) + ' (' + f(de(n(pr))) + ') | ' + f(media(h(pr))) + ' | ' +
-    f(media(n(ta))) + ' (' + f(de(n(ta))) + ') | ' + f(media(h(ta))) + ' | ' + f(media(n(ta)) + media(h(ta))) + ' |');
+  console.log('| ' + p.nombre + ' | ' + p.cat + ' | ' + NOMBRES.map(function (esc) {
+    const v = out[esc][p.id];
+    return f(media(n(v)) + media(h(v))) + ' (' + f(de(n(v))) + ')';
+  }).join(' | ') + ' |');
 });
-console.log('_' + Math.round((Date.now() - inicio) / 1000) + ' s_');
+console.log('_' + SEMILLAS + ' semillas × ' + JORNADAS + ' jornadas, en ' + Math.round((Date.now() - inicio) / 1000) + ' s_');
 if (JSON_BRUTO) console.log(JSON.stringify(out));
+}

@@ -181,8 +181,10 @@ fijados por Iván, no precios reales. Si aparece un valor sin fuente, se marca
   `tests/progresion.js` (que lo exporta, con `opciones`: `personaje`,
   `hastaNivel`, `minutos`). Informe en `docs/analisis-prestigio.md`.
 - `node tests/objetos.js [semillas] [jornadas]` tampoco es una prueba: mide
-  cuánto deja cada objeto por conductor y jornada (sin mejoras y con
-  propinas y otras mejoras). Informe en `docs/analisis-objetos.md`.
+  cuánto deja cada objeto por conductor y jornada en tres momentos: sin
+  mejoras, con propinas y otras mejoras, y con todas al máximo. En
+  paralelo, un proceso por núcleo (`NUCLEOS=n`). Informe en
+  `docs/analisis-objetos.md`.
 - `node tests/mejoras.js [semillas] [jornadas]` (con `SOLO=id1,id2`) tampoco: mide
   cuánto deja cada mejora (€ por minuto real, sumándola a una flota con las
   demás; si es de demanda, búsqueda o cola, sin las otras que tocan eso) en
