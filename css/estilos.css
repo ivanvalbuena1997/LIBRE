@@ -210,6 +210,8 @@
   --taxi-tarifa: #26305c;
   --taxi-tarifa-texto: #e8eeff;
   --taxi-etiqueta: #e8ddf2;
+  --taxi-zona: #2a2232;          /* zonas bajo el taxímetro, sin clientes */
+  --taxi-zona-apagada: #a497b0;
   --racha-brillo: #ffb52e;     /* racha: luz de recreativa del taxímetro */
 
   /* Sombras y velos */
@@ -1022,7 +1024,8 @@ body[data-vista="calle"] main { padding-top: var(--esp-1); }
   margin-bottom: var(--esp-3);
 }
 
-/* Taxímetro: cuerpo oscuro de 132 px con piloto, tarifa y display de LED */
+/* Taxímetro: cuerpo oscuro de 132 px con piloto, tarifa y display de LED
+   (en Calle, 116 px y las zonas pegadas debajo: ver «Zonas») */
 .taximetro {
   display: flex;
   gap: var(--esp-5);
@@ -1429,26 +1432,60 @@ body[data-vista="calle"] main { padding-top: var(--esp-1); }
 .ajuste-volumen input { flex: 1; width: auto; height: 44px; }
 .ajuste-volumen input:disabled { opacity: 0.4; }
 
-/* Zonas: una fila de chips que se desliza de lado si no caben; las
-   cerradas, en un último chip discontinuo. Con clientes, en azul (ui-chip-zona--activa);
-   la tuya, cuando conduces, rellena de azul. */
+/* Zonas (Iván, 02-12-2026): una franja oscura pegada bajo el taxímetro,
+   como su parte de abajo, con un botón compacto por zona: icono y viajes por
+   hora arriba, un coche y cuántos tuyos hay abajo. Con clientes, encendida
+   (ui-chip-zona--activa); sin ellos, apagada; la tuya, cuando conduces, en
+   azul. Las cerradas, en el último, con un candado. */
+#sec-taximetro { margin-bottom: 0; }
+#sec-taximetro .taximetro {
+  height: 116px;
+  border-radius: var(--r-taximetro) var(--r-taximetro) 0 0;
+  box-shadow: none;
+  padding-top: var(--esp-5);
+  padding-bottom: var(--esp-3);
+}
+#sec-taximetro .taximetro.vigilado { box-shadow: 0 0 0 3px var(--sol); }
 .zonas-fila {
   display: flex;
-  gap: var(--esp-3);
-  overflow-x: auto;
-  scrollbar-width: none;
-  margin: 0 calc(-1 * var(--margen));
-  padding: 0 var(--margen);
+  gap: var(--esp-2);
+  padding: 0 var(--esp-4) var(--esp-3);
+  border-radius: 0 0 var(--r-taximetro) var(--r-taximetro);
+  background: var(--taxi-cuerpo);
+  box-shadow: 0 8px 20px var(--sombra-taximetro);
 }
-.zonas-fila::-webkit-scrollbar { display: none; }
-.zona-tarjeta { white-space: nowrap; line-height: 1.2; }
-.zona-tarjeta.mia { background: var(--marca); border-color: var(--marca); }
-.zona-tarjeta.mia .ui-chip-zona-nombre,
-.zona-tarjeta.mia .ui-chip-zona-detalle { color: var(--sobre-color); }
-button.zona-tarjeta:disabled { opacity: 0.6; cursor: default; }
-.ui-chip-zona-detalle { font-variant-numeric: tabular-nums; }
-/* Último chip: las zonas cerradas, en gris y discontinuo. */
-.zona-cerradas { border-style: dashed; background: transparent; }
+.zona-mini {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: var(--esp-2) var(--esp-1);
+  border: 0;
+  border-radius: var(--r-piloto);
+  background: var(--taxi-zona);
+  color: var(--taxi-zona-apagada);
+  font-family: var(--letra-cuerpo);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  white-space: nowrap;
+  cursor: default;
+}
+button.zona-mini { cursor: pointer; }
+.zona-mini-arriba, .zona-mini-abajo { display: flex; align-items: center; gap: 3px; max-width: 100%; overflow: hidden; }
+.zona-mini-arriba { font-weight: 800; font-size: var(--t-normal); }
+.zona-mini-arriba .icono { width: 17px; height: 17px; }
+.zona-mini-abajo { font-weight: 700; font-size: var(--t-mini); }
+.zona-mini-abajo .icono { width: 13px; height: 13px; }
+.zona-mini.ui-chip-zona--activa { background: var(--taxi-tarifa); color: var(--taxi-tarifa-texto); }
+.zona-mini.mia { background: var(--marca); color: var(--sobre-color); }
+.zona-mini.vacia .zona-mini-arriba { font-size: var(--t-mini); }
+button.zona-mini:disabled { opacity: 0.6; cursor: default; }
+.zona-mini:focus-visible { outline: 3px solid var(--marca); outline-offset: 2px; }
+.zona-cerradas { flex: 0 1 auto; padding: var(--esp-2) var(--esp-3); background: transparent; border: 1px dashed var(--taxi-zona-apagada); cursor: pointer; }
 
 /* Flota */
 .icono {

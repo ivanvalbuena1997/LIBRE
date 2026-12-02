@@ -895,6 +895,10 @@
         {
           "n": 197,
           "texto": "Arreglado: la carrera que un conductor deja a medias al cerrar la caja (el turno de noche a las 7:00) se cobra al día siguiente, pero en sus medias cuenta ya en la jornada en que la empezó. Antes, si al día siguiente libraba su licencia, ese dinero no contaba en ninguna media."
+        },
+        {
+          "n": 198,
+          "texto": "Las zonas van ahora pegadas al taxímetro, más compactas: un icono por zona (un avión para el Aeropuerto, un tren para Estaciones…), los viajes por hora y cuántos taxis tuyos hay en cada una. La pantalla de Calle gana espacio."
         }
       ]
     }

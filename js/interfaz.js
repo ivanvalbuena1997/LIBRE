@@ -32,7 +32,7 @@
   const Libre = raiz.Libre = raiz.Libre || {};
   const ui = Libre.ui = Libre.ui || {};
 
-  const secciones = [ui.seccionTaximetro, ui.seccionTicket, ui.seccionCaja, ui.seccionZonas, ui.seccionObjetivo, ui.seccionTaxis,
+  const secciones = [ui.seccionTaximetro, ui.seccionZonas, ui.seccionTicket, ui.seccionCaja, ui.seccionObjetivo, ui.seccionTaxis,
     ui.seccionConductores, ui.seccionAlmacen, ui.seccionMejoras, ui.seccionEstadisticas, ui.seccionPartida, ui.seccionPersonaje, ui.seccionIntro,
     ui.seccionEvento, ui.seccionChat];
 

@@ -681,12 +681,27 @@
   };
 
   /*
-   * Zonas: las abiertas, una fila de chips (nombre y dato: viajes/h y coches
-   * tuyos ahí, o la hora a la que abre); con clientes ahora van en azul.
-   * Mientras conduces a mano, tocar una elige la zona (la tuya, rellena).
-   * Las cerradas, en una sola línea debajo con la mejora que las abre.
+   * Zonas (Iván, 02-12-2026: más compactas, pegadas al taxímetro): una franja
+   * oscura bajo él con un botón por zona abierta: su icono y los viajes por
+   * hora arriba, y abajo un coche con cuántos tuyos hay ahí (o, sin
+   * clientes, cuándo abre). El nombre y el texto largo, en title y
+   * aria-label. Con clientes ahora, encendida; sin ellos, apagada. Mientras
+   * conduces a mano, tocar una elige la zona (la tuya, en azul). Las
+   * cerradas, en un último botón con un candado y cuántas son.
    */
-  // Próxima hora con clientes en una zona, como texto ("Abre a las 21:00").
+  const ICONOS_ZONA = {
+    centro: '<path d="M3 21h18M5 21V10l4-3v14M9 21V5l6-2v18M15 21V9l4 2v10"/>',
+    ocio: '<path d="M4 4h16l-8 9z"/><path d="M12 13v7M8 20h8"/>',
+    aeropuerto: '<path d="M21 13.5l-8-3V4.5a1.5 1.5 0 0 0-3 0v6l-7 3v2l7-1.5v4.2L8 19.5V21l3.5-1 3.5 1v-1.5l-2-1.3V14l8 1.5z"/>',
+    estaciones: '<rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 10h12M9.5 13.5h.01M14.5 13.5h.01M8 21l2-4M16 21l-2-4"/>',
+    coche: '<path d="M5.5 13l1.6-4.2A2 2 0 0 1 9 7.5h6a2 2 0 0 1 1.9 1.3L18.5 13"/><rect x="3" y="13" width="18" height="5" rx="2"/><path d="M6 18v2M18 18v2"/>',
+    candado: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
+  };
+  function iconoZona(id, clase) {
+    return '<svg class="icono ' + (clase || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICONOS_ZONA[id] || ICONOS_ZONA.centro) + '</svg>';
+  }
+
+  // Próxima hora con clientes en una zona: { largo: «Abre mañana a las 07:00», corto: «Mañana» }.
   ui.cacheApertura = {};
   function textoApertura(estado, zonaId) {
     const ahora = ui.jornadaDe(estado.reloj.minutos);
@@ -695,16 +710,17 @@
     if (ui.cacheApertura.clave !== clave) ui.cacheApertura = { clave };
     if (ui.cacheApertura[zonaId] !== undefined) return ui.cacheApertura[zonaId];
     const umbral = Libre.config.economia.demandaMinimaManual;
-    let texto = 'Sin clientes esta semana';
+    let texto = { largo: 'Sin clientes esta semana', corto: '—' };
     for (let h = 1; h <= 7 * 24; h++) {
       const info = Libre.sim.infoReloj((horaActual + h) * 60);
       if (Libre.sim.demandaZona(estado, zonaId, info) >= umbral) {
-        const a = 'a las ' + ui.dos(info.hora) + ':00';
+        const hora = ui.dos(info.hora) + ':00';
+        const a = 'a las ' + hora;
         const jornada = ui.jornadaDe((horaActual + h) * 60);
         const dias = jornada.dia - ahora.dia;
-        texto = dias === 0 ? 'Abre ' + a
-          : dias === 1 ? 'Abre mañana ' + a
-          : 'Abre el ' + jornada.nombreDia.toLowerCase() + ' ' + a;
+        texto = dias === 0 ? { largo: 'Abre ' + a, corto: hora }
+          : dias === 1 ? { largo: 'Abre mañana ' + a, corto: 'Mañana' }
+          : { largo: 'Abre el ' + jornada.nombreDia.toLowerCase() + ' ' + a, corto: jornada.nombreDia.slice(0, 3) };
         break;
       }
     }
@@ -734,47 +750,48 @@
       const u = Libre.sim.ubicacionJugador(estado);
       const ids = Object.keys(c.zonas);
       const cerradas = ids.filter(function (id) { return !Libre.sim.zonaDesbloqueada(estado, id); });
-      // Las cerradas, en un último chip («2 cerradas»): al tocarlo dice qué
-      // mejora abre cada una (antes era una línea debajo, que no cabía).
+      // Las cerradas, en un último botón: al tocarlo dice qué mejora abre cada una.
       const chipCerradas = cerradas.length === 0 ? '' :
-        '<button type="button" class="zona-tarjeta ui-chip-zona zona-cerradas" data-zonas-cerradas' +
-        ' aria-label="Zonas cerradas: ' + ui.esc(textoZonasCerradas(estado)) + '">' +
-        '<span class="ui-chip-zona-nombre">' + cerradas.length + (cerradas.length === 1 ? ' cerrada' : ' cerradas') + '</span>' +
-        '<span class="ui-chip-zona-detalle">Qué las abre ›</span></button>';
+        '<button type="button" class="zona-mini zona-cerradas" data-zonas-cerradas' +
+        ' title="Zonas cerradas: ' + ui.esc(textoZonasCerradas(estado)) + '"' +
+        ' aria-label="' + cerradas.length + (cerradas.length === 1 ? ' zona cerrada' : ' zonas cerradas') + ': ' + ui.esc(textoZonasCerradas(estado)) + '">' +
+        '<span class="zona-mini-arriba">' + iconoZona('candado') + '<span>' + cerradas.length + '</span></span>' +
+        '<span class="zona-mini-abajo">' + (cerradas.length === 1 ? 'cerrada' : 'cerradas') + '</span></button>';
       return '<div class="zonas-fila" role="group" aria-label="Zonas">' + ids.filter(function (id) {
         return cerradas.indexOf(id) === -1;
       }).map(function (id) {
-        const zona = c.zonas[id];
-        const cuerpo = '<span class="ui-chip-zona-nombre">' + ui.esc(zona.nombre) + '</span>' +
-          '<span class="ui-chip-zona-detalle" id="zona-dato-' + id + '"></span>';
+        const cuerpo = '<span class="zona-mini-arriba">' + iconoZona(id) + '<span id="zona-dato-' + id + '"></span></span>' +
+          '<span class="zona-mini-abajo">' + iconoZona('coche', 'zona-mini-coche') + '<span id="zona-coches-' + id + '"></span></span>';
         if (aMano) {
           const mia = id === u.datos.zona;
-          return '<button type="button" class="zona-tarjeta ui-chip-zona' + (mia ? ' mia' : '') + '" id="zona-' + id + '" ' +
-            'data-accion="elegirZona" data-args="' + u.licenciaId + '|' + u.turno + '|' + id + '" title="' + ui.esc(zona.descripcion) + '"' +
-            ' aria-pressed="' + mia + '">' + cuerpo + '</button>';
+          return '<button type="button" class="zona-tarjeta zona-mini' + (mia ? ' mia' : '') + '" id="zona-' + id + '" ' +
+            'data-accion="elegirZona" data-args="' + u.licenciaId + '|' + u.turno + '|' + id + '" aria-pressed="' + mia + '">' + cuerpo + '</button>';
         }
-        return '<div class="zona-tarjeta ui-chip-zona" id="zona-' + id + '" title="' + ui.esc(zona.descripcion) + '">' + cuerpo + '</div>';
+        return '<div class="zona-tarjeta zona-mini" id="zona-' + id + '" role="img">' + cuerpo + '</div>';
       }).join('') + chipCerradas + '</div>';
     },
     actualizar: function (estado) {
+      const c = Libre.config;
       const info = Libre.sim.infoReloj(estado.reloj.minutos);
       const grupos = Libre.sim.cochesPorZona(estado, info);
-      const umbral = Libre.config.economia.demandaMinimaManual;
+      const umbral = c.economia.demandaMinimaManual;
       const pausa = Libre.sim.enPausa(estado);
       document.querySelectorAll('button.zona-tarjeta[data-accion]').forEach(function (b) { b.disabled = pausa; });
       Libre.sim.zonasDisponibles(estado).forEach(function (id) {
         const coches = grupos[id] ? grupos[id].length : 0;
         const r = Libre.sim.rendimientoZona(estado, id, coches, info);
         const vacia = r.demanda < umbral;
-        // Con clientes ahora: azul (la maqueta); sin ellos, blanca y en gris.
-        ui.$('zona-' + id).classList.toggle('ui-chip-zona--activa', !vacia);
-        ui.$('zona-' + id).classList.toggle('vacia', vacia);
-        // Texto corto para que quepa en media pantalla de móvil.
-        let texto;
-        if (vacia) texto = textoApertura(estado, id);
-        else if (coches > 0) texto = Math.round(r.demanda) + '/h · ' + coches + (coches === 1 ? ' coche' : ' coches');
-        else texto = Math.round(r.demanda) + ' viajes/h';
-        ui.$('zona-dato-' + id).textContent = texto;
+        const el = ui.$('zona-' + id);
+        el.classList.toggle('ui-chip-zona--activa', !vacia);
+        el.classList.toggle('vacia', vacia);
+        const apertura = vacia ? textoApertura(estado, id) : null;
+        const arriba = vacia ? apertura.corto : Math.round(r.demanda) + '/h';
+        if (ui.$('zona-dato-' + id).textContent !== arriba) ui.$('zona-dato-' + id).textContent = arriba;
+        if (ui.$('zona-coches-' + id).textContent !== String(coches)) ui.$('zona-coches-' + id).textContent = String(coches);
+        // El nombre y el texto largo, para quien no ve el icono (y al pasar el ratón).
+        const largo = c.zonas[id].nombre + ': ' + (vacia ? apertura.largo : Math.round(r.demanda) + ' viajes por hora') +
+          ' · ' + coches + (coches === 1 ? ' coche tuyo' : ' coches tuyos');
+        if (el.getAttribute('aria-label') !== largo) { el.setAttribute('aria-label', largo); el.title = largo; }
       });
     }
   };
