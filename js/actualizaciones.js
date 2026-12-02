@@ -883,6 +883,10 @@
         {
           "n": 194,
           "texto": "El Curso gestión de zonas pasa a 3.500 € y va justo antes de la Oficina de gestión, después de RRHH."
+        },
+        {
+          "n": 195,
+          "texto": "Treinta conversaciones nuevas en el grupo de la flota: diez avisos tuyos a tus conductores (los rollos del datáfono, el depósito lleno, el relevo a la hora, una multa en el carril bus…) con sus respuestas, y veinte de charla entre ellos (la tarjeta del Carrefour, la novia que espera al novio en patinete, el cliente que iba a la T4 y volaba desde la T1…)."
         }
       ]
     }
