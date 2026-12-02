@@ -841,3 +841,7 @@ nombra sin decir en qué archivo están: búscalas con grep.
   respuesta. La pista 'hallazgo' (con `objeto`) la deja `hallazgo()`. En
   pantalla, `htmlResponder()` (`data-chat-responder`) y `.chat-nota`. Las
   pruebas las apagan (`prob = 0`) salvo la suya.
+- Agenda de contactos (02-12-2026): `pesosCandidatos(estado, base)` quita
+  siempre las categorías de debajo de `modificadoresPersonaje().candidatosMinimo`
+  (vale en cada sorteo de candidatos: cierre, contratar, rebuscar, RRHH);
+  `textoRepartoCandidatos()` da el reparto para la hoja de RRHH.

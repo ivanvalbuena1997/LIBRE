@@ -243,3 +243,4 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 ## 2 de diciembre de 2026 · Ajustes
 
 191. Ahorros (mejora de tu taxista) da ahora 3.000, 6.000 y 9.000 € al empezar de cero. Y responder en el grupo de la flota da cinco veces más experiencia a tus conductores.
+192. La Agenda de contactos (mejora de tu taxista) mejora: tus candidatos son siempre de categoría A o mejor, nunca B, y no solo al empezar la partida. Con el Departamento de RRHH, sus porcentajes se reparten sin los B, y su hoja te lo enseña.

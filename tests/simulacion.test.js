@@ -3394,5 +3394,25 @@ prueba('Grupo: preguntas con dos respuestas, lo que conllevan y su nota; caducan
   }
 });
 
+prueba('Agenda de contactos: nunca candidatos B, también al rebuscar y con RRHH (sus pesos sin los B)', function () {
+  const e = sim.crearEstadoInicial(0);
+  e.dinero = 1e7;
+  e.personaje.mejoras = { agenda: 1 };
+  for (let i = 0; i < 40; i++) {
+    e.azar = 100 + i;
+    sim.sortearCandidatos(e);
+    e.candidatos.forEach(function (x) { assert.notStrictEqual(x.categoria, 'B'); });
+  }
+  const rrhh = config.mejoras.find(function (m) { return m.id === 'rrhh'; });
+  const p5 = rrhh.niveles[4].efecto.pesosCandidatos;
+  const pesos = sim.pesosCandidatos(e, p5);
+  assert.strictEqual(pesos.B, 0);
+  assert.strictEqual(pesos.L, p5.L);
+  assert.ok(/^A \d+ %/.test(sim.textoRepartoCandidatos(e, p5)), sim.textoRepartoCandidatos(e, p5));
+  // Sin la Agenda, salen B.
+  e.personaje.mejoras = {};
+  assert.ok(sim.pesosCandidatos(e).B > 0);
+});
+
 console.log(pasadas + ' pruebas correctas');
 

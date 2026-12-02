@@ -127,6 +127,11 @@
       pie = '<p class="nodo-completa">Comprada' + (m.niveles ? ' entera: los ' + m.niveles.length + ' niveles' : '') + '.</p>';
     } else {
       if (m.niveles) texto += ' Nivel ' + siguiente.nivel + ': ' + ui.esc(siguiente.descripcion);
+      // RRHH con la Agenda de contactos: los mismos pesos, sin los B.
+      const nivelSig = m.niveles && m.niveles[siguiente.nivel - 1];
+      if (nivelSig && nivelSig.efecto.pesosCandidatos && Libre.sim.modificadoresPersonaje(estado).candidatosMinimo) {
+        texto += ' Con tu Agenda de contactos, sin los B: ' + ui.esc(Libre.sim.textoRepartoCandidatos(estado, nivelSig.efecto.pesosCandidatos)) + '.';
+      }
       pie = ui.boton('<span>' + (m.niveles ? 'Comprar nivel ' + siguiente.nivel : 'Comprar') + '</span><span>' + ui.euros(siguiente.precio) + '</span>',
         'comprarMejora', [m.id], 'ui-boton ui-boton--principal ui-boton--ancho nodo-comprar', siguiente.precio);
     }

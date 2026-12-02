@@ -594,7 +594,9 @@
           descripcion: 'Tu primer coche sale de fábrica, a 0 km, en vez de usado.',
           niveles: [{ coste: 3, efecto: { cocheNuevo: true } }] },
         { id: 'agenda', nombre: 'Agenda de contactos', grupo: 'arranque',
-          descripcion: 'Los primeros candidatos de cada partida son como mínimo de categoría A.',
+          // Iván, 02-12-2026: siempre, no solo los primeros. Con RRHH, sus
+          // porcentajes sin los B (se reparten entre las demás).
+          descripcion: 'Conoces a los mejores taxistas de Madrid: tus candidatos son siempre de categoría A o mejor, nunca B.',
           niveles: [{ coste: 12, efecto: { candidatosMinimo: 'A' } }] },
         { id: 'veterano', nombre: 'Veterano', grupo: 'arranque',
           descripcion: 'Ganas más experiencia y llegas antes al siguiente reinicio.',

@@ -557,7 +557,7 @@ El juego completo tiene cinco etapas; cada una añade un tipo de vehículo y una
 | Callejero de memoria (2) | 9 / 15 | Tu espera, un 10 y un 20 % más corta | — |
 | Ahorros (3) | 3 / 9 / 15 | Cada partida empieza con 3.000, 6.000 y 9.000 € más (Iván, 02-12-2026; antes 1.000, 3.000 y 6.000) | — |
 | Coche a estrenar | 3 | Tu primer coche, a 0 km | — |
-| Agenda de contactos | 12 | Los primeros candidatos de cada partida, de categoría A o mejor | — |
+| Agenda de contactos | 12 | Tus candidatos son **siempre** de categoría A o mejor, nunca B (Iván, 02-12-2026; antes, solo los primeros de cada partida). Sin RRHH: A 71 %, S 21 %, S+ 6 %, LEGENDARIO 1 %. Con RRHH, sus pesos sin los B (en su nivel 5: A 39 %, S 32 %, S+ 20 %, LEGENDARIO 9 %); la hoja de RRHH lo enseña | — |
 | Veterano (2) | 12 / 18 | Un 25 y un 50 % más de experiencia | — |
 | Tesla Model 3 | 15 | Desbloquea la gama (idea 23; aún sin coche) | — |
 | Mercedes Clase S | 24 | Desbloquea la gama más alta (aún sin coche) | Tesla |

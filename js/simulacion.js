@@ -2619,11 +2619,25 @@
   }
 
   /* Probabilidad de cada categoría en los candidatos: { id: peso }. */
-  function pesosCandidatos(estado) {
-    const m = modificadores(estado).pesosCandidatos;
+  function pesosCandidatos(estado, base) {
+    const m = base || modificadores(estado).pesosCandidatos;
     const pesos = {};
     cfg().categorias.forEach(function (c) { pesos[c.id] = m && m[c.id] !== undefined ? m[c.id] : c.peso; });
+    // Agenda de contactos (mejora del personaje; desde el 02-12-2026, siempre):
+    // las categorías de debajo de la mínima no salen; el resto se reparte.
+    const minimo = modificadoresPersonaje(estado).candidatosMinimo;
+    if (minimo) {
+      const orden = cfg().categorias.map(function (x) { return x.id; });
+      orden.slice(0, orden.indexOf(minimo)).forEach(function (id) { pesos[id] = 0; });
+    }
     return pesos;
+  }
+  /* «A 39 % · S 32 % · …»: el reparto de candidatos de unos pesos (los de RRHH), con la Agenda si la tienes. */
+  function textoRepartoCandidatos(estado, base) {
+    const pesos = pesosCandidatos(estado, base);
+    const total = Object.keys(pesos).reduce(function (s, k) { return s + pesos[k]; }, 0);
+    return cfg().categorias.filter(function (c) { return pesos[c.id] > 0; })
+      .map(function (c) { return c.nombre + ' ' + Math.round(pesos[c.id] / total * 100) + ' %'; }).join(' · ');
   }
 
   /* Cuántos objetos sin equipar caben en el almacén (con la mejora «Taquillas»). */
@@ -4648,6 +4662,7 @@
     aplicarArranque,
     buscarUnico,
     unicoDe,
+    textoRepartoCandidatos,
     responderPregunta,
     abrirPregunta,
     despedirPorBarbaridad,
