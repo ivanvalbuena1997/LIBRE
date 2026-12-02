@@ -863,6 +863,16 @@
           "texto": "Nueve conversaciones nuevas de charla en el grupo de la flota: el GPS por dentro del Retiro, las croquetas de una señora, los patinetes, el aire acondicionado en enero, la cena de la flota…"
         }
       ]
+    },
+    {
+      "fecha": "2026-12-02",
+      "titulo": "Ajustes",
+      "cambios": [
+        {
+          "n": 191,
+          "texto": "Ahorros (mejora de tu taxista) da ahora 3.000, 6.000 y 9.000 € al empezar de cero. Y responder en el grupo de la flota da cinco veces más experiencia a tus conductores."
+        }
+      ]
     }
   ];
 })(globalThis);

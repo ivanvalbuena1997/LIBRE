@@ -2444,7 +2444,7 @@ prueba('personaje: las mejoras de arranque dan dinero, coche a 0 km y candidatos
   const dinero = e.dinero;
   e.personaje.mejoras = { ahorros: 3, cocheNuevo: 1, agenda: 1 };
   sim.aplicarArranque(e);
-  assert.strictEqual(e.dinero, dinero + 6000);
+  assert.strictEqual(e.dinero, dinero + 9000);
   assert.strictEqual(e.licencias[0].km, 0);
   assert.ok(e.candidatos.length > 0);
   e.candidatos.forEach(function (x) { assert.notStrictEqual(x.categoria, 'B', 'sin candidatos B'); });
@@ -2493,7 +2493,7 @@ prueba('prestigio: desde el nivel 3, empezar de cero gasta los puntos y solo con
   assert.strictEqual(n.personaje.xp, 0);
   assert.strictEqual(n.personaje.reinicios, 1);
   assert.strictEqual(sim.nivelPersonaje(n).nivel, 0);
-  assert.strictEqual(n.dinero, config.economia.dineroInicial + 1000);
+  assert.strictEqual(n.dinero, config.economia.dineroInicial + 3000);
   assert.strictEqual(n.licencias.length, 1);
   assert.strictEqual(n.licencias[0].km, 0);
   assert.deepStrictEqual(n.mejoras, {});
@@ -3363,7 +3363,7 @@ prueba('Grupo: preguntas con dos respuestas, lo que conllevan y su nota; caducan
     const r = sim.responderPregunta(e, m.pregunta.clave, 0);
     assert.ok(r.ok, r.mensaje);
     assert.strictEqual(e.dinero, dinero - 200);
-    assert.strictEqual(quien.xp, xp + 30);
+    assert.strictEqual(quien.xp, xp + config.chat.preguntas.lista[0].opciones[0].resultados[0].xp);
     const ultimo = e.chat.mensajes[e.chat.mensajes.length - 1];
     assert.ok(/200/.test(ultimo.nota) && /experiencia/.test(ultimo.nota), ultimo.nota);
     assert.ok(e.chat.mensajes.some(function (x) { return x.de === 'tu' && x.texto === 'Claro, ahora te los paso.'; }));

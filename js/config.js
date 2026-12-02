@@ -585,9 +585,10 @@
         { id: 'ahorros', nombre: 'Ahorros', grupo: 'arranque',
           descripcion: 'Empiezas cada partida con dinero de más.',
           niveles: [
-            { coste: 3, descripcion: 'Empiezas con 1.000 € más.', efecto: { dineroInicial: 1000 } },
-            { coste: 9, descripcion: 'Empiezas con 3.000 € más.', efecto: { dineroInicial: 3000 } },
-            { coste: 15, descripcion: 'Empiezas con 6.000 € más.', efecto: { dineroInicial: 6000 } }
+            // Iván, 02-12-2026: 3.000 / 6.000 / 9.000 € (antes 1.000 / 3.000 / 6.000).
+            { coste: 3, descripcion: 'Empiezas con 3.000 € más.', efecto: { dineroInicial: 3000 } },
+            { coste: 9, descripcion: 'Empiezas con 6.000 € más.', efecto: { dineroInicial: 6000 } },
+            { coste: 15, descripcion: 'Empiezas con 9.000 € más.', efecto: { dineroInicial: 9000 } }
           ] },
         { id: 'cocheNuevo', nombre: 'Coche a estrenar', grupo: 'arranque',
           descripcion: 'Tu primer coche sale de fábrica, a 0 km, en vez de usado.',
@@ -1636,16 +1637,18 @@
        */
       preguntas: {
         prob: 0.2,
+        // La experiencia, ×5 desde el 02-12-2026 (Iván: daba muy poco; 150 son
+        // unas cinco jornadas de un conductor).
         sinRespuesta: 'Bueno, ya veo que el jefe no contesta. 😒',
         lista: [
           { id: 'adelanto', lineas: [['c1', 'Jefe, ¿me podría adelantar 200 € este mes? Se me ha roto la lavadora.']],
             opciones: [
-              { texto: 'Claro, ahora te los paso.', resultados: [{ respuesta: [['c1', '¡Gracias, jefe! Esta semana voy a tope. 💪']], dinero: -200, xp: 30 }] },
+              { texto: 'Claro, ahora te los paso.', resultados: [{ respuesta: [['c1', '¡Gracias, jefe! Esta semana voy a tope. 💪']], dinero: -200, xp: 150 }] },
               { texto: 'Este mes no puede ser.', resultados: [{ respuesta: [['c1', 'Vale, jefe… lo entiendo. 😕']] }] }
             ] },
           { id: 'comunion', lineas: [['c1', 'Jefe, hoy es la comunión de mi hija. ¿Puedo librar?']],
             opciones: [
-              { texto: 'Ve, la familia es lo primero.', resultados: [{ respuesta: [['c1', '¡Mil gracias! Te guardo un trozo de tarta. 🎂']], baja: 1, xp: 30 }] },
+              { texto: 'Ve, la familia es lo primero.', resultados: [{ respuesta: [['c1', '¡Mil gracias! Te guardo un trozo de tarta. 🎂']], baja: 1, xp: 150 }] },
               { texto: 'Lo siento, te necesito.', resultados: [
                 { prob: 0.7, respuesta: [['c1', 'Vale…']] },
                 { prob: 0.3, respuesta: [['c1', 'Vale…'], ['c1', 'Jefe, me he levantado fatal. Hoy no puedo. 🤒']], baja: 1 }] }
@@ -1657,18 +1660,18 @@
             ] },
           { id: 'gimnasio', lineas: [['c1', 'Jefe, ¿pagamos entre todos un gimnasio para la flota? Así aguantamos mejor los turnos.']],
             opciones: [
-              { texto: 'Venga, yo invito.', resultados: [{ respuesta: [['c1', '¡Eres un crack, jefe! 💪']], dinero: -150, xpTodos: 15 }] },
+              { texto: 'Venga, yo invito.', resultados: [{ respuesta: [['c1', '¡Eres un crack, jefe! 💪']], dinero: -150, xpTodos: 75 }] },
               { texto: 'Que cada uno se lo pague.', resultados: [{ respuesta: [['c1', 'Pues nada, a hacer flexiones en la parada.']] }] }
             ] },
           { id: 'asado', requiere: ['pelado'], lineas: [['pelado', 'Che, jefe, ¿pasás la factura del asado del domingo como gasto de empresa?']],
             opciones: [
-              { texto: 'Pásamela, que sois mi equipo.', resultados: [{ respuesta: [['pelado', '¡Sos un capo! Te guardé un choripán.']], dinero: -80, xp: 30 }] },
+              { texto: 'Pásamela, que sois mi equipo.', resultados: [{ respuesta: [['pelado', '¡Sos un capo! Te guardé un choripán.']], dinero: -80, xp: 150 }] },
               { texto: 'Eso lo pagas tú, Pelado.', resultados: [{ respuesta: [['pelado', '¡Qué amarrete, jefe! Bueno, el próximo asado lo hacés vos.']] }] }
             ] },
           { id: 'futbolista', lineas: [['c1', 'Jefe, he llevado a un futbolista y quiere que le lleve siempre. ¿Le doy mi número personal?']],
             opciones: [
               { texto: 'Claro, cliente fijo.', resultados: [{ respuesta: [['c1', '¡Me ha dejado 50 € de propina! ⚽']], dinero: 50 }] },
-              { texto: 'No, que pida por la central.', resultados: [{ respuesta: [['c1', 'Vale, jefe. Profesional ante todo.']], xp: 30 }] }
+              { texto: 'No, que pida por la central.', resultados: [{ respuesta: [['c1', 'Vale, jefe. Profesional ante todo.']], xp: 150 }] }
             ] },
           { id: 'migas', lineas: [['c1', 'Jefe, ¿quién se ha dejado el coche lleno de migas? Me niego a trabajar así.']],
             opciones: [
@@ -1680,18 +1683,18 @@
           { id: 'hallazgoQuedar', cuando: 'hallazgo', lineas: [['c1', 'Jefe, me he encontrado esto en el coche: {objeto}. ¿Me lo puedo quedar?']],
             opciones: [
               { texto: 'Quédatelo, te lo has ganado.', resultados: [{ respuesta: [['c1', '¡Gracias! Me lo pongo ya.']], equipar: true }] },
-              { texto: 'Al almacén, que es de la empresa.', resultados: [{ respuesta: [['c1', 'Vale, jefe, lo dejo en las taquillas.']], xp: 20 }] }
+              { texto: 'Al almacén, que es de la empresa.', resultados: [{ respuesta: [['c1', 'Vale, jefe, lo dejo en las taquillas.']], xp: 100 }] }
             ] },
           { id: 'nocheLoca', lineas: [['c1', 'Jefe, esta noche es la final y van a salir todos. ¿Me quedo una hora más?']],
             opciones: [
               { texto: 'Quédate, se paga doble.', resultados: [
                 { prob: 0.6, respuesta: [['c1', '¡Vamos! 🔥']], dinero: 80 },
                 { prob: 0.4, respuesta: [['c1', '¡Vamos! 🔥'], ['c1', 'Jefe… estoy reventado. Hoy no puedo con mi alma.']], dinero: 80, baja: 1 }] },
-              { texto: 'Vete a dormir, que mañana trabajas.', resultados: [{ respuesta: [['c1', 'Gracias, jefe, lo necesitaba. 😴']], xp: 30 }] }
+              { texto: 'Vete a dormir, que mañana trabajas.', resultados: [{ respuesta: [['c1', 'Gracias, jefe, lo necesitaba. 😴']], xp: 150 }] }
             ] },
           { id: 'ingles', lineas: [['c1', 'Jefe, con tanto turista en Barajas… ¿me pagas un curso de inglés?']],
             opciones: [
-              { texto: 'Hecho, mañana te apuntas.', resultados: [{ respuesta: [['c1', 'Thank you, boss! 🇬🇧']], dinero: -120, xp: 60 }] },
+              { texto: 'Hecho, mañana te apuntas.', resultados: [{ respuesta: [['c1', 'Thank you, boss! 🇬🇧']], dinero: -120, xp: 300 }] },
               { texto: 'Con señas te apañas.', resultados: [{ respuesta: [['c1', 'Vale… «Where you go, mister?»']] }] }
             ] },
           { id: 'pagaDaniela', requiere: ['daniela'], lineas: [['daniela', 'Jefe, quiero subida de paga. 5 € más. Son las chuches.']],
