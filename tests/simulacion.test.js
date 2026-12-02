@@ -1516,6 +1516,9 @@ prueba('Tu flota con las mejoras: sin mejoras y ahora, también por zona', funct
   const e = flotaDe(1);
   const fila = function (clave) { return sim.valoresFlota(e).find(function (f) { return f.clave === clave; }); };
   assert.strictEqual(fila('demanda').sin, 1);
+  // Las subfilas de zona salen aunque aún no tengas la mejora (Iván, 02-12-2026).
+  assert.ok(fila('busqueda').zonas.some(function (z) { return z.zona === 'ocio' && z.ahora === 1; }));
+  assert.ok(fila('busqueda').zonas.some(function (z) { return z.zona === 'centro'; }));
   assert.strictEqual(fila('demanda').ahora, 1);
   e.mejoras.limpieza = 1;
   e.mejoras.asesoria = 1;

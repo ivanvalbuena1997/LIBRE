@@ -830,8 +830,9 @@ nombra sin decir en qué archivo están: búscalas con grep.
 - «Tu flota con las mejoras» (Iván, 02-12-2026): `valoresFlota(estado)` da
   las filas `{ grupo, clave, unidad, sin, ahora, zonas }` con los valores de
   la config sin ninguna mejora (`calcularModificadores({ mejoras: {} })`) y
-  con las tuyas; `zonas`, las zonas abiertas donde una mejora `soloZona` lo
-  deja distinto; `soloEn` (la cola, solo en el aeropuerto) da los valores de
+  con las tuyas; `zonas`, las zonas donde alguna mejora (comprada o no) toca
+  ese efecto con `soloZona` (`zonasDeEfecto`), y las abiertas donde queda
+  distinto; `soloEn` (la cola, solo en el aeropuerto) da los valores de
   esa zona sin subfilas. La interfaz (`htmlValoresFlota()`, ui-mejoras.js)
   pone nombres y formato por `unidad`; abierta o plegada en
   `ui.valoresFlotaAbierto` (localStorage `libre-valores-flota`, clic con

@@ -399,6 +399,18 @@
     const sin = calcularModificadores({ mejoras: {} });
     const conMejoras = modificadores(estado);
     const filas = [];
+    // Qué efectos tiene alguna mejora solo en una zona: { demanda: ['ocio'], … }.
+    const zonasDeEfecto = {};
+    c.mejoras.forEach(function (x) {
+      (x.niveles ? x.niveles.map(function (n) { return n.efecto; }) : [x.efecto]).forEach(function (e) {
+        if (!e || !e.soloZona) return;
+        Object.keys(e).forEach(function (k) {
+          if (k === 'soloZona') return;
+          zonasDeEfecto[k] = zonasDeEfecto[k] || [];
+          if (zonasDeEfecto[k].indexOf(e.soloZona) === -1) zonasDeEfecto[k].push(e.soloZona);
+        });
+      });
+    });
     function fila(grupo, clave, unidad, valor, extra) {
       const f = Object.assign({ grupo, clave, unidad, sin: valor(sin, null), ahora: valor(conMejoras, null), zonas: [] }, extra || {});
       // Lo que solo existe en una zona (la cola de Barajas): sus valores, sin subfilas.
@@ -408,10 +420,12 @@
         filas.push(f);
         return;
       }
+      // Subfila de una zona: siempre que alguna mejora (tuya o no) toque esto
+      // solo en ella (Iván, 02-12-2026), o si ahí queda distinto.
       Object.keys(c.zonas).forEach(function (z) {
-        if (!zonaDesbloqueada(estado, z)) return;
         const enZona = valor(modificadores(estado, z), z);
-        if (JSON.stringify(enZona) !== JSON.stringify(f.ahora)) f.zonas.push({ zona: z, sin: valor(calcularModificadores({ mejoras: {} }, z), z), ahora: enZona });
+        const tocaZona = (zonasDeEfecto[clave] || []).indexOf(z) !== -1;
+        if (tocaZona || (zonaDesbloqueada(estado, z) && JSON.stringify(enZona) !== JSON.stringify(f.ahora))) f.zonas.push({ zona: z, sin: valor(calcularModificadores({ mejoras: {} }, z), z), ahora: enZona });
       });
       filas.push(f);
     }
