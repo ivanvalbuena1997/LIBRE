@@ -973,6 +973,10 @@
         {
           "n": 215,
           "texto": "En el Almacén, el botón «Tierlist de objetos y rasgos» enseña qué objetos, cualidades y defectos rinden más, medidos con el bot del juego."
+        },
+        {
+          "n": 216,
+          "texto": "En el Almacén, «Equipo de la flota»: un desplegable con todos tus conductores y lo que lleva cada uno, con el color de su tier. Toca un objeto para quitarlo o un hueco libre para equipar, sin ir ficha por ficha."
         }
       ]
     }

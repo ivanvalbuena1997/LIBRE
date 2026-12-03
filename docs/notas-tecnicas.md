@@ -188,6 +188,13 @@ nombra sin decir en qué archivo están: búscalas con grep.
   (`config.conductores.finiquito`). Sin dinero no se puede; va a la caja
   como incidencia «Finiquitos» y sus objetos vuelven al almacén (o a la
   bandeja si no caben). La interfaz siempre pide confirmación.
+- Equipo de la flota (Iván, 03-12-2026; `ui-almacen.js`): `htmlEquipo()`
+  (desplegable; `ui.equipoAbierto`, localStorage `libre-equipo-flota`,
+  `data-equipo-flota`) y `htmlHojaElegirObjeto()` (`ui.equipoEligiendo` =
+  'licencia|turno', `data-equipo-elegir`, `data-cerrar-equipo-elegir`,
+  Escape). Equipan y quitan las acciones de siempre (`equiparObjeto`,
+  `quitarObjeto`). El color: `tierDeObjeto()` busca el objeto en
+  `config.tierlist` (clases `equipo-tier-0` a `-4`, con los `--tier-*`).
 - Tierlist del Almacén (Iván, 03-12-2026; `ui-almacen.js`):
   `htmlHojaTierlist()` con `config.tierlist` (`[id, valor]` por tier;
   `desde` en objetos y cualidades, `hasta` en defectos; null el último).

@@ -2393,6 +2393,58 @@ button.ficha-objeto:focus-visible { outline: 3px solid var(--marca); outline-off
 .tier-nota { font-weight: 800; color: var(--dinero); font-variant-numeric: tabular-nums; }
 .tier-nota--mal { color: var(--peligro); }
 
+/* Equipo de la flota (Almacén; Iván, 03-12-2026): desplegable con una fila
+   por conductor y sus huecos; lo puesto, con el color de su tier. */
+.equipo-flota { margin-bottom: var(--esp-5); overflow: hidden; }
+.equipo-cabecera {
+  display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 56px;
+  padding: var(--esp-3) var(--esp-6); border: 0; background: transparent; color: var(--tinta);
+  font-family: var(--letra-titulo); font-weight: 800; font-size: var(--t-cuerpo); text-align: left; cursor: pointer;
+}
+.equipo-cabecera small { display: block; font-family: var(--letra-cuerpo); font-weight: 700; font-size: var(--t-mini); color: var(--tinta-suave); }
+.equipo-cabecera:focus-visible { outline: 3px solid var(--marca); outline-offset: -3px; }
+#equipo-flota { padding: 0 var(--esp-6) var(--esp-5); }
+.equipo-nota { margin: 0 0 var(--esp-3); font-size: var(--t-mini); color: var(--tinta-suave); }
+.equipo-lista { margin: 0; padding: 0; list-style: none; }
+.equipo-fila { display: flex; align-items: center; gap: var(--esp-3); padding: var(--esp-3) 0; border-top: 1px solid var(--linea); }
+.equipo-cara { width: 40px; height: 40px; flex: none; border-radius: 50%; overflow: hidden; }
+.equipo-quien { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.equipo-quien strong { font-size: var(--t-normal); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.equipo-quien small { font-size: var(--t-micro); color: var(--tinta-suave); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.equipo-huecos { display: flex; gap: 6px; flex: none; }
+.equipo-hueco {
+  position: relative; width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center;
+  border-radius: 12px; border: 2px solid var(--linea); background: var(--papel); padding: 0; font: inherit; cursor: pointer;
+}
+.equipo-hueco .icono-dibujo { width: 34px; height: 34px; }
+.equipo-hueco--libre { border: 2px dashed var(--marca); background: var(--tinte-azul); color: var(--marca); font-weight: 800; font-size: 20px; }
+.equipo-hueco--cerrado { cursor: default; border-color: transparent; background: var(--linea); color: var(--tinta-suave); font-size: 9px; font-weight: 800; text-align: center; line-height: 1.1; }
+.equipo-hueco:focus-visible { outline: 3px solid var(--marca); outline-offset: 2px; }
+.equipo-tier-letra {
+  position: absolute; right: -5px; bottom: -5px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; line-height: 1;
+  border: 2px solid var(--tarjeta);
+}
+.equipo-tier-0 { border-color: var(--tier-s); background: color-mix(in srgb, var(--tier-s) 14%, var(--tarjeta)); }
+.equipo-tier-0 .equipo-tier-letra { background: var(--tier-s); color: var(--sobre-color); }
+.equipo-tier-1 { border-color: var(--tier-a); background: color-mix(in srgb, var(--tier-a) 18%, var(--tarjeta)); }
+.equipo-tier-1 .equipo-tier-letra { background: var(--tier-a); color: var(--tinta); }
+.equipo-tier-2 { border-color: var(--tier-b); background: color-mix(in srgb, var(--tier-b) 22%, var(--tarjeta)); }
+.equipo-tier-2 .equipo-tier-letra { background: var(--tier-b); color: var(--tinta); }
+.equipo-tier-3 { border-color: var(--tier-c); background: color-mix(in srgb, var(--tier-c) 22%, var(--tarjeta)); }
+.equipo-tier-3 .equipo-tier-letra { background: var(--tier-c); color: var(--tinta); }
+.equipo-tier-4 { border-color: var(--tier-d); background: color-mix(in srgb, var(--tier-d) 30%, var(--tarjeta)); }
+.equipo-tier-4 .equipo-tier-letra { background: var(--tier-d); color: var(--tinta); }
+.equipo-opciones { margin: 0; padding: 0; list-style: none; }
+.equipo-opcion {
+  display: flex; align-items: center; gap: var(--esp-4); width: 100%; min-height: 56px; padding: var(--esp-2) 0;
+  border: 0; border-top: 1px solid var(--linea); background: transparent; font: inherit; color: var(--tinta); text-align: left; cursor: pointer;
+}
+.equipo-opcion .equipo-hueco { cursor: inherit; }
+.equipo-opcion-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.equipo-opcion-texto strong { font-size: var(--t-normal); }
+.equipo-opcion-texto small { font-size: var(--t-mini); color: var(--tinta-suave); }
+
 /* «Tu flota con las mejoras» (Iván, 02-12-2026): tarjeta plegable encima del
    árbol; tres columnas (qué, sin mejoras, ahora). Lo que tus mejoras cambian,
    en azul y en negrita. */

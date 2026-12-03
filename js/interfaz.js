@@ -586,6 +586,7 @@
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && ui.chatAbierto) abrirChat(false);
       if (ev.key === 'Escape' && ui.tierlistAbierta) { ui.tierlistAbierta = false; opciones.redibujar(); }
+      if (ev.key === 'Escape' && ui.equipoEligiendo) { ui.equipoEligiendo = null; opciones.redibujar(); }
     });
 
     main.addEventListener('click', function (ev) {
@@ -721,6 +722,24 @@
       if (nodo) {
         ui.nodoAbierto = nodo.dataset.nodo;
         ui.enfocarMejora = true;
+        opciones.redibujar();
+        return;
+      }
+      // Equipo de la flota (Almacén; Iván, 03-12-2026): plegar, elegir hueco.
+      if (ev.target.closest('[data-equipo-flota]')) {
+        ui.equipoAbierto = !ui.equipoAbierto;
+        try { raiz.localStorage.setItem('libre-equipo-flota', ui.equipoAbierto ? '1' : ''); } catch (e) { /* da igual */ }
+        opciones.redibujar();
+        return;
+      }
+      const elegirHueco = ev.target.closest('[data-equipo-elegir]');
+      if (elegirHueco) {
+        ui.equipoEligiendo = elegirHueco.dataset.equipoElegir;
+        opciones.redibujar();
+        return;
+      }
+      if (ev.target.closest('[data-cerrar-equipo-elegir]')) {
+        ui.equipoEligiendo = null;
         opciones.redibujar();
         return;
       }
@@ -958,6 +977,7 @@
       }
       if (resultado && resultado.ok && el.dataset.accion === 'equiparObjeto') {
         ui.equipando = null;
+        ui.equipoEligiendo = null;
         ui.enfocarHoja = 'ficha';
         opciones.redibujar();
       }
