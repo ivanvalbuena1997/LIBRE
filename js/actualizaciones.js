@@ -976,7 +976,7 @@
         },
         {
           "n": 216,
-          "texto": "En el Almacén, «Equipo de la flota»: un desplegable con todos tus conductores y lo que lleva cada uno, con el color de su tier. Toca un objeto para quitarlo o un hueco libre para equipar, sin ir ficha por ficha."
+          "texto": "En el Almacén, «Equipo de la flota»: un desplegable con todos tus conductores y lo que lleva cada uno, con el color de su rareza. Toca un objeto para quitarlo o un hueco libre para equipar, sin ir ficha por ficha."
         }
       ]
     }

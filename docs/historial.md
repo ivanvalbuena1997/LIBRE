@@ -270,4 +270,4 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 213. En el grupo de la flota, la misma conversación ya no sale dos días seguidos: no se repite hasta pasadas 20 jornadas. Si la de un suceso (un cliente que no paga, un pinchazo…) salió hace poco, ese día sale charla.
 214. Quince conversaciones nuevas en el grupo de la flota para lo que más pasa: clientes que no pagan, pinchazos, averías, vómitos y propinas (tres de cada).
 215. En el Almacén, el botón «Tierlist de objetos y rasgos» enseña qué objetos, cualidades y defectos rinden más, medidos con el bot del juego.
-216. En el Almacén, «Equipo de la flota»: un desplegable con todos tus conductores y lo que lleva cada uno, con el color de su tier. Toca un objeto para quitarlo o un hueco libre para equipar, sin ir ficha por ficha.
+216. En el Almacén, «Equipo de la flota»: un desplegable con todos tus conductores y lo que lleva cada uno, con el color de su rareza. Toca un objeto para quitarlo o un hueco libre para equipar, sin ir ficha por ficha.

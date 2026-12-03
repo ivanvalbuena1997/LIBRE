@@ -303,27 +303,21 @@
   /*
    * Equipo de la flota (Iván, 03-12-2026): desplegable del Almacén con una
    * fila por conductor (los de las licencias y los de la reserva) y sus
-   * huecos. Lo puesto sale con el color de su tier (config.tierlist) y se
-   * quita al tocarlo; un hueco libre abre la lista del almacén, de mejor a
-   * peor tier; los que llegan con el nivel, con su nivel. Abierto o
+   * huecos. Lo puesto sale con el color de su rareza y se quita al
+   * tocarlo; un hueco libre abre la lista del almacén, de mejor a peor
+   * rareza; los que llegan con el nivel, con su nivel. Abierto o
    * plegado se recuerda en el navegador.
    */
   ui.equipoAbierto = (function () {
     try { return !!raiz.localStorage.getItem('libre-equipo-flota'); } catch (e) { return false; }
   })();
   ui.equipoEligiendo = null;   // 'licencia|turno' del hueco que se está llenando
-  /* Tier de un objeto en la tierlist: { i (0 = el mejor), tier, valor } o null. */
-  function tierDeObjeto(id) {
-    const filas = Libre.config.tierlist.objetos;
-    for (let i = 0; i < filas.length; i++) {
-      const x = filas[i].items.find(function (it) { return it[0] === id; });
-      if (x) return { i, tier: filas[i].tier, valor: x[1] };
-    }
-    return null;
+  /* Color de lo equipado: el de la rareza del objeto (Iván, 03-12-2026). */
+  function claseRarezaObjeto(o) {
+    return 'equipo-rareza-' + (o.categoria === 'S+' ? 'Smas' : o.categoria);
   }
-  function claseTier(id) {
-    const t = tierDeObjeto(id);
-    return t ? 'equipo-tier-' + t.i : 'equipo-tier-ninguno';
+  function letraRareza(o) {
+    return '<span class="equipo-tier-letra">' + ui.esc(o.categoria) + '</span>';
   }
   function conductoresDelEquipo(estado) {
     const lista = [];
@@ -345,10 +339,9 @@
     const casillas = [];
     llevados.forEach(function (id) {
       const o = Libre.sim.buscarObjeto(id);
-      const tier = tierDeObjeto(id);
-      casillas.push('<button type="button" class="equipo-hueco ' + claseTier(id) + '" data-accion="quitarObjeto" data-args="' + x.lic + '|' + x.turno + '|' + id + '"' +
-        ' title="' + ui.esc(o.nombre + ': ' + ui.textoEfecto(o.efecto)) + '" aria-label="Quitar ' + ui.esc(o.nombre) + (tier ? ', tier ' + tier.tier : '') + ', a ' + ui.esc(t.nombre) + '">' +
-        ui.icono(id) + (tier ? '<span class="equipo-tier-letra">' + ui.esc(tier.tier) + '</span>' : '') + '</button>');
+      casillas.push('<button type="button" class="equipo-hueco ' + claseRarezaObjeto(o) + '" data-accion="quitarObjeto" data-args="' + x.lic + '|' + x.turno + '|' + id + '"' +
+        ' title="' + ui.esc(o.nombre + ': ' + ui.textoEfecto(o.efecto)) + '" aria-label="Quitar ' + ui.esc(o.nombre) + ', categoría ' + ui.esc(o.categoria) + ', a ' + ui.esc(t.nombre) + '">' +
+        ui.icono(id) + letraRareza(o) + '</button>');
     });
     for (let i = llevados.length; i < huecos; i++) {
       casillas.push('<button type="button" class="equipo-hueco equipo-hueco--libre" data-equipo-elegir="' + x.lic + '|' + x.turno + '"' +
@@ -371,10 +364,10 @@
       '<span class="flota-plegar" aria-hidden="true">' + (abierto ? '▲' : '▼') + '</span></button>';
     if (!abierto) return '<div class="ui-tarjeta equipo-flota">' + cabecera + '</div>';
     return '<div class="ui-tarjeta equipo-flota">' + cabecera + '<div id="equipo-flota">' +
-      '<p class="equipo-nota">Toca un objeto puesto para quitarlo; un hueco libre, para equipar. El color es su tier en la tierlist.</p>' +
+      '<p class="equipo-nota">Toca un objeto puesto para quitarlo; un hueco libre, para equipar. El color es su rareza.</p>' +
       '<ul class="equipo-lista">' + lista.map(function (x) { return htmlFilaEquipo(estado, x); }).join('') + '</ul></div></div>';
   }
-  /* Hoja para llenar un hueco: lo del almacén que no lleva ya, de mejor a peor tier. */
+  /* Hoja para llenar un hueco: lo del almacén que no lleva ya, de mejor a peor rareza. */
   function htmlHojaElegirObjeto(estado) {
     const clave = ui.equipoEligiendo;
     if (!clave) return '';
@@ -383,14 +376,12 @@
     const t = x && x.t;
     if (!t) { ui.equipoEligiendo = null; return ''; }
     const llevados = t.objetos || [];
-    const valor = function (o) { const x = tierDeObjeto(o.id); return x ? x.valor : -99; };
-    const lista = objetosDelAlmacen(estado).filter(function (o) { return llevados.indexOf(o.id) === -1; })
-      .sort(function (a, b) { return valor(b) - valor(a); }).map(function (o) {
-        const tier = tierDeObjeto(o.id);
+    // objetosDelAlmacen() ya viene de mejor a peor rareza.
+    const lista = objetosDelAlmacen(estado).filter(function (o) { return llevados.indexOf(o.id) === -1; }).map(function (o) {
         return '<li><button type="button" class="equipo-opcion" data-accion="equiparObjeto" data-args="' + partes[0] + '|' + partes[1] + '|' + o.id + '">' +
-          '<span class="equipo-hueco ' + claseTier(o.id) + '">' + ui.icono(o.id) + (tier ? '<span class="equipo-tier-letra">' + ui.esc(tier.tier) + '</span>' : '') + '</span>' +
+          '<span class="equipo-hueco ' + claseRarezaObjeto(o) + '">' + ui.icono(o.id) + letraRareza(o) + '</span>' +
           '<span class="equipo-opcion-texto"><strong>' + ui.esc(o.nombre) + '</strong><small>' + ui.esc(ui.textoEfecto(o.efecto)) + '</small></span>' +
-          ui.etiquetaCategoria(o.categoria, true) + '</button></li>';
+          '<span class="equipo-cantidad">×' + estado.objetos[o.id] + '</span></button></li>';
       }).join('');
     return '<div class="hoja-fondo" data-cerrar-equipo-elegir></div>' +
       '<div class="hoja hoja-equipo" role="dialog" aria-modal="true" aria-labelledby="equipo-elegir-titulo">' +

@@ -193,8 +193,8 @@ nombra sin decir en qué archivo están: búscalas con grep.
   `data-equipo-flota`) y `htmlHojaElegirObjeto()` (`ui.equipoEligiendo` =
   'licencia|turno', `data-equipo-elegir`, `data-cerrar-equipo-elegir`,
   Escape). Equipan y quitan las acciones de siempre (`equiparObjeto`,
-  `quitarObjeto`). El color: `tierDeObjeto()` busca el objeto en
-  `config.tierlist` (clases `equipo-tier-0` a `-4`, con los `--tier-*`).
+  `quitarObjeto`). El color, el de su rareza (`equipo-rareza-<categoría>`,
+  con los `--rareza-*`).
 - Tierlist del Almacén (Iván, 03-12-2026; `ui-almacen.js`):
   `htmlHojaTierlist()` con `config.tierlist` (`[id, valor]` por tier;
   `desde` en objetos y cualidades, `hasta` en defectos; null el último).
