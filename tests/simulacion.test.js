@@ -3332,12 +3332,15 @@ prueba('Grupo: los km del coche de El Pelado y Daniela solo cuando de verdad cui
   solo('danielaAlvaro');
   const n0 = e.chat.mensajes.length;
   const caja = { dia: 6, chat: [], carreras: 0, ingresos: 0, extras: 0, combustible: 0, conductores: 0, fijos: 0, otros: 0, incidencias: {} };
+  // Por su primera línea: desde el 02-12-2026, con todas las demás ya
+  // salidas empieza otro ciclo de charla, y alguna de Daniela también nombra a Álvaro.
+  const suya = config.chat.conversaciones.find(function (c) { return c.id === 'danielaAlvaro'; }).lineas[0][1];
   sim.chatAlCierre(e, caja);
-  assert.ok(!e.chat.mensajes.slice(n0).some(function (m) { return /Álvaro/.test(m.texto); }));
+  assert.ok(!e.chat.mensajes.slice(n0).some(function (m) { return m.texto.indexOf(suya.slice(0, 20)) === 0; }));
   solo('danielaAlvaro');
   caja.chat = [{ tipo: 'danielaCuida', quien: null }];
   sim.chatAlCierre(e, caja);
-  assert.ok(e.chat.mensajes.some(function (m) { return /Álvaro/.test(m.texto); }));
+  assert.ok(e.chat.mensajes.some(function (m) { return m.texto.indexOf(suya.slice(0, 20)) === 0; }));
   // Paconi: su baja escribe al momento y no deja la pista de la fiebre.
   meter('paconi', e.licencias[0], 'dia');
   const paconi = e.licencias[0].turnos.dia;
