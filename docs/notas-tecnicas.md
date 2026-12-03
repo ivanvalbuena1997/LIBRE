@@ -684,7 +684,7 @@ nombra sin decir en qué archivo están: búscalas con grep.
   requiere y `niveles` con `coste` en puntos y efecto total; 300 puntos
   entre todas, hay una prueba) y `estado.personaje = { xp, puntos,
   mejoras: { id: nivel } }`. `modificadoresPersonaje()` las suma (racha,
-  incognitoTu, rachaMaximo, rachaReaccion, cansancio y espera solo tuyos en
+  incognitoTu, rachaPaso y rachaCarreras (el del nivel), rachaReaccion, cansancio y espera solo tuyos en
   `factoresCansancio()` y `buscarCliente()`, experiencia, y las de arranque:
   dineroInicial, cocheNuevo, candidatosMinimo, que aplica
   `aplicarArranque()`; gamas: ver «Gamas de coche»). `faltaParaMejoraPersonaje()`
