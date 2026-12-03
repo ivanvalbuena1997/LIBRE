@@ -493,3 +493,106 @@ Búho +3,0 / +3,6 / −3,4 (antes +2,2 / +3,1 / +0,1) y Madrugador +4,9 /
 +2,7 / −5,6 (antes +1,1 / +2,9 / −0,8). Suben un poco al principio; al
 final quedan dentro del ruido (±3–4 €). Sus opuestos siguen en −4 a −5 €:
 esperar menos choca con los clientes que hay, esperar más quita carreras.
+
+
+## 7.ª medición: tierlist completa (3 de diciembre de 2026)
+
+`node tests/objetos.js 16 80` (17 min), todos los objetos y todos los
+rasgos con las reglas del 3-12-2026. Para la tierlist (infografía
+«Tierlist de Libre»), la nota de cada uno es lo que suma o resta al neto
+de un conductor B de nivel 5, en %, de media entre pronto (base 42,8 €),
+tarde (56,3 €) y final (467,5 €).
+
+- **Objetos.** S (12 % o más): Porras, Puré, Pizza. A (8–12 %): Masaje,
+  Bidón, Bolsa, Gato, Cámara, Detector de baches, Silla, Paconi, Bocata,
+  Navegador, Rueda. B (5–8 %): Kit, Nevera, Antifaz, Spotify, Detector de
+  metales, Ventilador, Escáner, Calcetines, Linterna, Bufanda, Rosario.
+  C (2–5 %): Alfombrillas, Datáfono, Perrito, Funda, Chicles, Termo,
+  Cargador, Botiquín, Manómetro, Callejero, Pañuelos. D (menos de 2 %):
+  GPS, Gafas, Caramelos, Vitaminas, Bizum, Espejo, Cojín, Ambientador, LED.
+- **Cualidades.** S: Cuidadoso, Ojo avizor, Siesta exprés. A: Pulcro,
+  Conoce la ciudad, De hierro, Simpático. B: Anfibio, Urraca, Honrado,
+  Madrugador. C: Búho, Incansable.
+- **Defectos.** Muy malos: Manazas, Despistado. Malos: Antipático,
+  Remolón, Guarro, Enfermizo, Lento. Molestos: Dormilón, Trasnochador,
+  Aprovechado, Blandengue. Leves: Desastre, Azucarillo.
+
+Base pronto: neto 42,8 € y encuentra 9,8 € por conductor y jornada
+Base tarde: neto 56,3 € y encuentra 10,0 € por conductor y jornada
+Base final: neto 467,5 € y encuentra 26,9 € por conductor y jornada
+| Qué | Cat. | Pronto: total (±) | Tarde: total (±) | Final: total (±) |
+| --- | --- | --- | --- | --- |
+| Mapa del Metro de 1998 | B | 0,0 (0,0) | 0,0 (0,0) | 0,0 (0,0) |
+| Perrito del salpicadero | B | 2,3 (1,2) | 2,5 (1,1) | 1,9 (3,2) |
+| Rosario del retrovisor | B | 3,0 (1,1) | 2,7 (1,2) | 15,7 (3,1) |
+| Ambientador | B | -2,2 (1,2) | 0,9 (1,1) | 6,5 (3,5) |
+| Cojín lumbar | B | 0,4 (1,5) | -0,8 (0,6) | 4,0 (2,1) |
+| Termo de café | B | -0,2 (1,4) | 3,3 (1,0) | 6,3 (3,1) |
+| Gafas de sol | B | 0,4 (1,5) | 1,7 (1,1) | -3,7 (2,8) |
+| Funda de asientos | B | -0,0 (1,6) | 2,6 (0,7) | 18,4 (3,5) |
+| Pegatina «Aceptamos Bizum» | B | 0,4 (1,6) | -0,4 (0,9) | 6,2 (3,1) |
+| Luces LED de colores en el techo | B | -1,9 (1,4) | -0,5 (1,1) | 1,8 (2,8) |
+| Paquete de pañuelos | B | 0,2 (1,5) | 2,3 (1,0) | 7,6 (3,6) |
+| Callejero de papel | B | 0,5 (1,5) | 3,2 (1,4) | -3,0 (3,4) |
+| GPS | A | 0,2 (1,6) | 2,5 (1,2) | -5,3 (4,1) |
+| Manómetro de ruedas | A | 1,1 (1,2) | 1,9 (1,1) | 2,2 (2,9) |
+| Caramelos para clientes | A | -0,5 (1,2) | 0,6 (1,3) | 9,4 (2,7) |
+| Espejo panorámico | A | 0,4 (1,6) | -0,4 (0,9) | 6,2 (3,1) |
+| Vitaminas | A | 1,1 (1,6) | -1,0 (0,5) | 5,0 (2,1) |
+| Alfombrillas de goma | A | 1,9 (1,7) | 1,9 (0,7) | 23,9 (2,8) |
+| Paquete de chicles de menta | A | 1,7 (1,4) | 1,2 (0,9) | 9,3 (3,2) |
+| Linterna de bolsillo | A | 3,5 (1,5) | 4,0 (0,9) | 5,2 (2,1) |
+| Cámara de seguridad | S | 5,3 (1,4) | 5,3 (0,8) | 31,9 (2,7) |
+| Antifaz de avión | A | 4,8 (1,6) | 3,8 (1,1) | 13,4 (2,3) |
+| Rueda de repuesto | S | 5,0 (1,6) | 7,4 (0,9) | 0,1 (3,5) |
+| Radio-escáner | S | 3,9 (1,9) | 5,0 (1,3) | -0,3 (4,1) |
+| Kit de herramientas | S | 6,0 (1,6) | 4,2 (1,1) | 4,6 (2,2) |
+| Cargador para clientes | S | 0,2 (1,5) | 1,4 (1,1) | 17,2 (4,1) |
+| Botiquín | S | 1,2 (1,4) | 1,3 (0,8) | 7,0 (1,4) |
+| Saco de 10 kg de colines | S | 0,0 (0,0) | 0,0 (0,0) | 0,0 (0,0) |
+| Spotify Premium | S | 2,5 (2,0) | 3,6 (1,4) | 33,4 (3,0) |
+| Datáfono portátil | A | 2,7 (2,0) | 2,2 (1,4) | 9,9 (2,9) |
+| Calcetines de la suerte (sin lavar) | S | 3,6 (1,5) | 5,7 (1,2) | -6,1 (2,8) |
+| Bufanda mitad y mitad | S | 2,7 (1,4) | 2,8 (1,4) | 20,0 (3,7) |
+| Ventilador de pinza | S | 3,3 (1,4) | 4,1 (0,9) | 15,6 (2,9) |
+| Bolsa para vómitos | S+ | 5,6 (1,7) | 5,0 (0,6) | 43,8 (3,1) |
+| Navegador con tráfico en directo | S+ | 5,2 (1,3) | 7,3 (0,7) | 1,3 (3,3) |
+| Silla ergonómica | S+ | 5,6 (1,7) | 5,3 (1,0) | 22,1 (2,5) |
+| Nevera con agua fría | S+ | 1,7 (1,3) | 4,8 (1,1) | 39,8 (3,4) |
+| Detector de baches | S+ | 6,1 (1,4) | 7,8 (0,9) | 0,1 (2,9) |
+| Asiento con masaje | S+ | 5,8 (1,5) | 9,6 (1,1) | 20,0 (2,6) |
+| Gato de la suerte | S+ | 5,8 (2,0) | 6,6 (0,8) | 25,7 (3,9) |
+| Detector de metales | S+ | 3,5 (1,8) | 4,6 (0,7) | 13,8 (2,9) |
+| Planta de Paconi | L | 4,6 (1,9) | 5,9 (1,3) | 23,8 (2,9) |
+| Puré de J.A. | L | 10,4 (1,4) | 12,9 (0,9) | 17,4 (3,6) |
+| Bocata de calamares infinito | L | 5,8 (1,6) | 6,1 (1,3) | 8,6 (2,7) |
+| Porción de pizza | L | 7,6 (1,8) | 11,4 (0,9) | 27,1 (3,6) |
+| Bidón energético | L | 8,8 (1,0) | 5,3 (1,5) | 6,6 (3,2) |
+| Café con porras de las 6 de la mañana | L | 11,3 (1,5) | 14,1 (1,8) | 40,6 (3,7) |
+| Cualidad Simpático | cualidad | 1,1 (1,6) | 5,8 (0,8) | 61,6 (4,1) |
+| Cualidad Cuidadoso | cualidad | 11,2 (1,2) | 8,2 (1,1) | 23,1 (3,0) |
+| Cualidad Conoce la ciudad | cualidad | 7,1 (1,5) | 7,1 (0,8) | 0,8 (2,7) |
+| Cualidad De hierro | cualidad | 5,5 (1,8) | 6,6 (1,1) | 11,5 (3,2) |
+| Cualidad Ojo avizor | cualidad | 7,9 (1,9) | 8,0 (1,0) | 13,2 (3,1) |
+| Cualidad Honrado | cualidad | 0,8 (2,0) | 5,1 (1,1) | 24,3 (4,0) |
+| Cualidad Búho | cualidad | 3,0 (2,0) | 3,6 (1,2) | -3,4 (3,1) |
+| Cualidad Madrugador | cualidad | 4,9 (1,7) | 2,7 (1,0) | -5,6 (3,8) |
+| Cualidad Pulcro | cualidad | 3,9 (1,3) | 6,2 (0,8) | 48,2 (3,4) |
+| Cualidad Urraca | cualidad | 4,9 (1,9) | 3,0 (0,9) | 11,6 (3,2) |
+| Cualidad Anfibio | cualidad | 3,8 (0,3) | 4,6 (0,4) | 18,0 (1,2) |
+| Cualidad Incansable | cualidad | -0,9 (1,9) | 1,6 (1,0) | 19,1 (2,7) |
+| Cualidad Siesta exprés | cualidad | 5,7 (1,5) | 9,4 (0,8) | 21,5 (3,2) |
+| Defecto Antipático | defecto | -4,8 (1,5) | -6,5 (1,0) | -35,5 (3,1) |
+| Defecto Manazas | defecto | -11,8 (1,9) | -8,5 (1,5) | -31,3 (2,5) |
+| Defecto Lento | defecto | -6,2 (1,6) | -6,2 (1,4) | -3,8 (3,6) |
+| Defecto Enfermizo | defecto | -5,8 (1,4) | -5,7 (1,1) | -17,0 (3,3) |
+| Defecto Despistado | defecto | -9,4 (1,8) | -10,6 (1,1) | -30,3 (2,7) |
+| Defecto Dormilón | defecto | -5,1 (1,8) | -4,4 (1,2) | -2,6 (3,3) |
+| Defecto Trasnochador flojo | defecto | -4,2 (1,6) | -5,0 (1,1) | -5,2 (2,9) |
+| Defecto Guarro | defecto | -3,0 (1,8) | -5,2 (0,9) | -55,6 (3,4) |
+| Defecto Aprovechado | defecto | -2,0 (1,8) | -3,9 (0,8) | -35,8 (2,3) |
+| Defecto Desastre | defecto | -2,6 (1,4) | -3,5 (1,1) | -11,3 (3,1) |
+| Defecto Azucarillo | defecto | -1,5 (1,5) | -2,0 (1,0) | -13,1 (3,8) |
+| Defecto Blandengue | defecto | -3,3 (1,4) | -4,5 (1,0) | -7,4 (4,3) |
+| Defecto Remolón | defecto | -7,1 (1,5) | -5,0 (0,8) | -18,9 (2,9) |
+_16 semillas × 80 jornadas, en 1041 s_
