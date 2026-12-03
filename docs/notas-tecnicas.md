@@ -188,6 +188,13 @@ nombra sin decir en qué archivo están: búscalas con grep.
   (`config.conductores.finiquito`). Sin dinero no se puede; va a la caja
   como incidencia «Finiquitos» y sus objetos vuelven al almacén (o a la
   bandeja si no caben). La interfaz siempre pide confirmación.
+- Botones con `data-precio` (`interfaz.js`, `actualizar()`): se desactivan
+  si no te llega. Los que además son `data-destino` (el hueco de un turno
+  libre: contratar y también soltar a alguien de la reserva) no se
+  desactivan, solo llevan la clase `sin-dinero` (atenuados; a plena vista
+  mientras mueves a alguien) y no abren los candidatos. Iván, 03-12-2026:
+  con 94 € el hueco quedaba desactivado y no se podía poner a nadie de la
+  reserva en el turno de noche (un botón desactivado no recibe el toque).
 - Equipo de la flota (Iván, 03-12-2026; `ui-almacen.js`): `htmlEquipo()`
   (desplegable; `ui.equipoAbierto`, localStorage `libre-equipo-flota`,
   `data-equipo-flota`) y `htmlHojaElegirObjeto()` (`ui.equipoEligiendo` =

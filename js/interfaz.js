@@ -250,7 +250,7 @@
       mejoras: ui.hayMejoraComprable(estado)
     };
     document.querySelectorAll('#sec-conductores [data-precio]').forEach(function (b) {
-      if (!b.disabled && !b.closest('.hoja')) hay.conductores = true;
+      if (!b.disabled && !b.classList.contains('sin-dinero') && !b.closest('.hoja')) hay.conductores = true;
     });
     Object.keys(hay).forEach(function (vista) {
       const marca = document.querySelector('[data-aviso="' + vista + '"]');
@@ -941,6 +941,8 @@
         return;
       }
       const elegir = ev.target.closest('[data-elegir-conductor]');
+      // Sin dinero para contratar no se abren los candidatos (como cuando estaba desactivado).
+      if (elegir && elegir.classList.contains('sin-dinero')) return;
       if (elegir) {
         ui.eligiendoConductor = elegir.dataset.elegirConductor;
         ui.ventaParaContratar = false;
@@ -1182,7 +1184,16 @@
     // data-solo-pausa: además, solo con el día cerrado (Renovar coche).
     const pausa = Libre.sim.enPausa(estado);
     document.querySelectorAll('[data-precio]').forEach(function (b) {
-      b.disabled = estado.dinero < Number(b.dataset.precio) || (b.hasAttribute('data-solo-pausa') && !pausa);
+      const no = estado.dinero < Number(b.dataset.precio) || (b.hasAttribute('data-solo-pausa') && !pausa);
+      // Un hueco vacío es «contratar» y también el sitio donde soltar a uno
+      // de la reserva (Iván, 03-12-2026: sin dinero para contratar quedaba
+      // desactivado y no se podía poner a nadie). No se desactiva: se atenúa.
+      if (b.hasAttribute('data-destino')) {
+        b.disabled = false;
+        b.classList.toggle('sin-dinero', no);
+        return;
+      }
+      b.disabled = no;
     });
 
     secciones.forEach(function (s) {

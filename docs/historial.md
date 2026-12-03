@@ -271,3 +271,4 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 214. Quince conversaciones nuevas en el grupo de la flota para lo que más pasa: clientes que no pagan, pinchazos, averías, vómitos y propinas (tres de cada).
 215. En el Almacén, el botón «Tierlist de objetos y rasgos» enseña qué objetos, cualidades y defectos rinden más, medidos con el bot del juego.
 216. En el Almacén, «Equipo de la flota»: un desplegable con todos tus conductores y lo que lleva cada uno, con el color de su rareza. Toca un objeto para quitarlo o un hueco libre para equipar, sin ir ficha por ficha.
+217. Arreglado: sin dinero para contratar, no se podía poner en un turno libre a un conductor de la reserva (el hueco se quedaba desactivado). Ahora se ve atenuado, pero acepta al conductor.

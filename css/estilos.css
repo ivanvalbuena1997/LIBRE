@@ -1773,7 +1773,11 @@ button.zona-mini:disabled { opacity: 0.6; cursor: default; }
 }
 .cara-vacia .retrato-texto { border: 2px dashed var(--tinta-suave); color: var(--tinta-suave); }
 .cara-vacia .cara-nombre { color: var(--tinta-suave); }
-.cara-vacia:disabled { opacity: 0.55; }
+.cara-vacia:disabled,
+.cara-vacia.sin-dinero { opacity: 0.55; cursor: default; }
+/* Sin dinero para contratar sigue siendo destino al mover a alguien de la reserva: entonces, a plena vista. */
+body.eligiendo-destino .cara-vacia.sin-dinero,
+body.arrastrando .cara-vacia.sin-dinero { opacity: 1; cursor: pointer; }
 .cara-foto.grande .retrato { width: 72px; height: 72px; }
 
 /* Reserva: tarjeta de borde discontinuo con 5 huecos de 44 px */

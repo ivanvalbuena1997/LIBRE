@@ -977,6 +977,10 @@
         {
           "n": 216,
           "texto": "En el Almacén, «Equipo de la flota»: un desplegable con todos tus conductores y lo que lleva cada uno, con el color de su rareza. Toca un objeto para quitarlo o un hueco libre para equipar, sin ir ficha por ficha."
+        },
+        {
+          "n": 217,
+          "texto": "Arreglado: sin dinero para contratar, no se podía poner en un turno libre a un conductor de la reserva (el hueco se quedaba desactivado). Ahora se ve atenuado, pero acepta al conductor."
         }
       ]
     }
