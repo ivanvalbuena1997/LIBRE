@@ -1,5 +1,8 @@
 # Libre · convenciones del proyecto
 
+Para retomar el trabajo en un chat nuevo: **`docs/traspaso.md`** (estado,
+organización, forma de trabajar y errores a evitar).
+
 Juego incremental de gestión de taxis en Madrid. El diseño completo está en
 `DISENO.md` (pensado para leerlo como diseñador, con capturas en
 `docs/capturas/`); la versión actual cubre solo las etapas 1 y 2 (apartado
