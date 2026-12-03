@@ -824,6 +824,10 @@ nombra sin decir en qué archivo están: búscalas con grep.
   grupo)` da las de un grupo (la charla, las de un suceso, las preguntas)
   que aún no han salido y, si ya salieron todas, las borra de `recientes`
   y empieza otro ciclo de ese grupo (antes, `sinRepetir`: las últimas 15).
+  Enfriamiento (Iván, 03-12-2026; versión 47 del guardado): `chat.ultimaVez`
+  (id → jornada en que salió) y `enfriandose()`: ninguna vuelve a salir
+  hasta pasadas `config.chat.enfriamiento` jornadas (20), ni al cierre ni
+  con `chatAlInstante()`.
   `enviarPrimerMensaje()` (el texto propuesto, `primerMensajeChat()`) lo
   estrena; antes no se escribe nada. `leerChat()`. Daniela no hace de c1
   ni c2 (`conductoresDelChat()`): habla con sus frases. Pantalla:

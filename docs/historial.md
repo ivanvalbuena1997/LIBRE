@@ -264,3 +264,7 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 210. A las 7:00, al cerrar la caja, las carreras con el cliente a bordo se cobran enteras: ya no aparecen en el ticket del día siguiente.
 211. Veinte conversaciones nuevas en el grupo de la flota sobre normativa, tarifas y el gremio: las nuevas tarifas, el uniforme, la zona de bajas emisiones, una inspección en Atocha, el curso de inglés para taxistas, la noche de Fin de Año…
 212. Las cualidades Búho y Madrugador rinden algo más: un 15 % menos de espera en su turno (antes un 12 %).
+
+## 3 de diciembre de 2026 · Ajustes
+
+213. En el grupo de la flota, la misma conversación ya no sale dos días seguidos: no se repite hasta pasadas 20 jornadas. Si la de un suceso (un cliente que no paga, un pinchazo…) salió hace poco, ese día sale charla.

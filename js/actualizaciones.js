@@ -957,6 +957,16 @@
           "texto": "Las cualidades Búho y Madrugador rinden algo más: un 15 % menos de espera en su turno (antes un 12 %)."
         }
       ]
+    },
+    {
+      "fecha": "2026-12-03",
+      "titulo": "Ajustes",
+      "cambios": [
+        {
+          "n": 213,
+          "texto": "En el grupo de la flota, la misma conversación ya no sale dos días seguidos: no se repite hasta pasadas 20 jornadas. Si la de un suceso (un cliente que no paga, un pinchazo…) salió hace poco, ese día sale charla."
+        }
+      ]
     }
   ];
 })(globalThis);

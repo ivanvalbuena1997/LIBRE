@@ -257,6 +257,11 @@
     23: function (estado) {
       if (estado.lluvia && !estado.lluvia.tipo) estado.lluvia.tipo = 'chubasco';
     },
+    // 46 → 47: enfriamiento de las conversaciones del grupo (Iván,
+    // 03-12-2026): cuándo salió cada una, de momento ninguna apuntada.
+    46: function (estado) {
+      if (estado.chat && !estado.chat.ultimaVez) estado.chat.ultimaVez = {};
+    },
     // 45 → 46: la cara encaja con el nombre (Iván, 29-11-2026): Mamadou, Mei
     // e Ionuț (hoy Bogdan) que tuvieran una que no, reciben otra (también candidatos y despedidos).
     45: function (estado) {

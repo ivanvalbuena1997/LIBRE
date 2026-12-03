@@ -861,7 +861,7 @@
    * (enviarPrimerMensaje()) no se escribe nada.
    */
   function chatNuevo() {
-    return { iniciado: false, mensajes: [], noLeidos: 0, recientes: [] };
+    return { iniciado: false, mensajes: [], noLeidos: 0, recientes: [], ultimaVez: {} };
   }
 
   /* Apunta lo que ha pasado en la jornada (`t`, el conductor; null si nadie). */
@@ -989,7 +989,14 @@
     const sobran = chat.mensajes.length - cfg().chat.maxMensajes;
     if (sobran > 0) chat.mensajes.splice(0, sobran);
     if (conv.id && chat.recientes.indexOf(conv.id) === -1) chat.recientes.push(conv.id);
+    if (conv.id) { chat.ultimaVez = chat.ultimaVez || {}; chat.ultimaVez[conv.id] = dia; }
     return true;
+  }
+
+  /* ¿Salió hace menos de `chat.enfriamiento` jornadas? (Iván, 03-12-2026) */
+  function enfriandose(chat, id, dia) {
+    const ultima = (chat.ultimaVez || {})[id];
+    return ultima !== undefined && dia - ultima < cfg().chat.enfriamiento;
   }
 
   /*
@@ -1030,7 +1037,7 @@
     // Las que pueden salir de un grupo: sin salir aún en el ciclo, ni hoy, ni otra de su coro.
     const validas = function (filtro) {
       return sinSalir(chat, c.conversaciones.filter(function (x) { return filtro(x) && cumpleRequisitos(estado, x); }))
-        .filter(function (x) { return usadas.indexOf(x.id) === -1 && !(x.grupo && grupos.indexOf(x.grupo) !== -1); });
+        .filter(function (x) { return usadas.indexOf(x.id) === -1 && !(x.grupo && grupos.indexOf(x.grupo) !== -1) && !enfriandose(chat, x.id, caja.dia); });
     };
     let escritas = 0;
     // Primero lo que ha pasado (en orden al azar, sin repetir tipo).
@@ -1240,9 +1247,10 @@
   function chatAlInstante(estado, tipo) {
     const chat = estado.chat;
     if (!chat || !chat.iniciado) return false;
+    const hoy = jornadaDe(estado.reloj.minutos);
     const posibles = sinSalir(chat, cfg().chat.conversaciones.filter(function (x) {
       return x.cuando === tipo && cumpleRequisitos(estado, x);
-    }));
+    })).filter(function (x) { return !enfriandose(chat, x.id, hoy); });
     if (!posibles.length) return false;
     const conv = posibles[Math.floor(azar(estado) * posibles.length)];
     return escribirConversacion(estado, conv, jornadaDe(estado.reloj.minutos), null);

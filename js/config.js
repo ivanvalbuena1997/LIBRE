@@ -17,7 +17,7 @@
   Libre.config = {
     // Sube este número cuando cambie la forma del estado guardado y añade
     // una migración en guardado.js.
-    versionGuardado: 46,
+    versionGuardado: 47,
 
     reloj: {
       // Decisión de diseño: un día de juego dura 2 minutos reales al principio.
@@ -1630,6 +1630,10 @@
     chat: {
       maxMensajes: 80,
       porCierre: { min: 1, max: 3 },
+      // Iván, 03-12-2026: la misma conversación no vuelve a salir hasta
+      // pasadas estas jornadas (las de los sucesos son pocas y los sucesos,
+      // casi diarios: «el clásico» salía dos días seguidos). Equilibrio.
+      enfriamiento: 20,
       primero: {
         texto: 'Equipo: hoy hemos montado {empresa} S.L. El negocio va bien gracias a vosotros. ¡A por más carreras!',
         lineas: [['c1', '¡Enhorabuena, jefe!'], ['c2', '¿Eso significa subida de sueldo?']]

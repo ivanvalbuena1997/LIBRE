@@ -3392,6 +3392,33 @@ prueba('Grupo: una conversación no se repite hasta que han salido todas las de 
   assert.strictEqual(new Set(salidas.slice(0, 40)).size, 40, 'las 40 primeras, todas distintas');
 });
 
+prueba('Grupo: la misma conversación de un suceso no sale dos veces en 20 jornadas', function () {
+  const e = sim.crearEstadoInicial(0);
+  e.dinero = 1e7;
+  sim.comprarLicencia(e); sim.comprarLicencia(e);
+  e.licencias.forEach(function (l) {
+    if (!l.vehiculo) sim.comprarVehiculo(e, l.id);
+    ['dia', 'noche'].forEach(function (tn) { if (!l.turnos[tn]) sim.contratarConductor(e, l.id, tn, 0); });
+  });
+  assert.ok(sim.montarSociedad(e, 'Prueba').ok);
+  assert.ok(sim.enviarPrimerMensaje(e, 'Hola').ok);
+  const quien = sim.todosLosConductores(e)[0].t.id;
+  const deImpago = config.chat.conversaciones.filter(function (c) { return c.cuando === 'sinPagar'; }).map(function (c) { return c.id; });
+  const cuando = {};
+  for (let dia = 1; dia <= 40; dia++) {
+    // Un impago cada día: antes, sus 2–3 conversaciones salían en bucle.
+    const caja = { dia, chat: [{ tipo: 'sinPagar', quien }], carreras: 0, ingresos: 0, extras: 0, combustible: 0, conductores: 0, fijos: 0, otros: 0, incidencias: {} };
+    sim.chatAlCierre(e, caja);
+    deImpago.forEach(function (id) {
+      if (e.chat.ultimaVez[id] !== dia) return;
+      if (cuando[id] !== undefined) assert.ok(dia - cuando[id] >= config.chat.enfriamiento, id + ' repetida a los ' + (dia - cuando[id]) + ' días');
+      cuando[id] = dia;
+    });
+  }
+  assert.ok(Object.keys(cuando).length >= 1, 'sale la de impagos');
+  assert.ok(Object.keys(cuando).every(function (id) { return cuando[id] > config.chat.enfriamiento; }), 'y vuelve a salir pasado el enfriamiento');
+});
+
 prueba('Grupo: con Paconi y 3 Pacos o Franciscos, le corean tres tocayos distintos', function () {
   const e = sim.crearEstadoInicial(0);
   e.dinero = 1e7;
