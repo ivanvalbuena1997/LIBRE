@@ -965,6 +965,10 @@
         {
           "n": 213,
           "texto": "En el grupo de la flota, la misma conversación ya no sale dos días seguidos: no se repite hasta pasadas 20 jornadas. Si la de un suceso (un cliente que no paga, un pinchazo…) salió hace poco, ese día sale charla."
+        },
+        {
+          "n": 214,
+          "texto": "Quince conversaciones nuevas en el grupo de la flota para lo que más pasa: clientes que no pagan, pinchazos, averías, vómitos y propinas (tres de cada)."
         }
       ]
     }
