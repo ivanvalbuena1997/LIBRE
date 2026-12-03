@@ -195,6 +195,12 @@ nombra sin decir en qué archivo están: búscalas con grep.
   mientras mueves a alguien) y no abren los candidatos. Iván, 03-12-2026:
   con 94 € el hueco quedaba desactivado y no se podía poner a nadie de la
   reserva en el turno de noche (un botón desactivado no recibe el toque).
+- Reunión de los lunes (Iván, 03-12-2026; versión 48 del guardado):
+  `reunionLunes` sustituye a `todoRiesgo` en la rama de Taller (pide la
+  Gestoría; el Taller de chapa la pide a ella). Efecto `xpConductores`
+  (×2) en `modificadores()`: multiplica la experiencia de tu personaje por
+  cada carrera de un conductor (`terminarCarreraConductor()`). La
+  migración 47 → 48 da `reunionLunes` a quien tenía `todoRiesgo`.
 - Equipo de la flota (Iván, 03-12-2026; `ui-almacen.js`): `htmlEquipo()`
   (desplegable; `ui.equipoAbierto`, localStorage `libre-equipo-flota`,
   `data-equipo-flota`) y `htmlHojaElegirObjeto()` (`ui.equipoEligiendo` =

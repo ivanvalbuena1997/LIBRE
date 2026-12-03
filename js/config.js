@@ -17,7 +17,7 @@
   Libre.config = {
     // Sube este número cuando cambie la forma del estado guardado y añade
     // una migración en guardado.js.
-    versionGuardado: 47,
+    versionGuardado: 48,
 
     reloj: {
       // Decisión de diseño: un día de juego dura 2 minutos reales al principio.
@@ -2211,12 +2211,16 @@
         ]
       },
       {
-        id: 'todoRiesgo', nombre: 'Seguro a todo riesgo', rama: 'taller', requiere: 'gestoria', precio: 7500,
-        descripcion: 'Una póliza mejor negociada: el seguro, a mitad de precio.',
-        efecto: { seguro: 0.5 }
+        // Iván, 03-12-2026: sustituye al Seguro a todo riesgo (el seguro a
+        // mitad de precio apenas se notaba; docs/analisis-mejoras.md). Cada
+        // carrera de tus conductores te da el doble de experiencia (la de tu
+        // personaje: config.personaje.experiencia.carreraConductor). Equilibrio.
+        id: 'reunionLunes', nombre: 'Reunión de los lunes', rama: 'taller', requiere: 'gestoria', precio: 12000,
+        descripcion: 'Cada lunes repasas con la flota lo que ha pasado en la calle: cada carrera de tus conductores te da el doble de experiencia.',
+        efecto: { xpConductores: 2 }
       },
       {
-        id: 'chapa', nombre: 'Taller de chapa y pintura', rama: 'taller', requiere: 'todoRiesgo', precio: 15000,
+        id: 'chapa', nombre: 'Taller de chapa y pintura', rama: 'taller', requiere: 'reunionLunes', precio: 15000,
         descripcion: 'Las averías, en casa: un 60 % más baratas y un 60 % más cortas.',
         efecto: { averiaCoste: 0.4, averiaDias: 0.4 }
       },

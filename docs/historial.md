@@ -275,3 +275,4 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 218. La racha se lee ahora en el taxímetro como «RACHA +4 %» en vez de «RACHA ×1,04».
 219. Racha larga, renovada: además de durar más (13, 16 o 20 carreras seguidas), cada carrera de la racha suma más (+1,5, +2 o +2,5 %), hasta un +48,5 % en el nivel III. Y en el taxímetro sale con decimales cuando hace falta («RACHA +2,5 %»).
 220. Tu personaje gana 5 puntos de experiencia por cada carrera tuya (antes 4).
+221. Nueva mejora, «Reunión de los lunes» (12.000 €, Taller y seguros): cada carrera de tus conductores te da el doble de experiencia. Sustituye al Seguro a todo riesgo, que apenas se notaba; si lo tenías, ya tienes la Reunión.

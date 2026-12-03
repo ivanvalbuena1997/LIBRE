@@ -1612,6 +1612,34 @@ prueba('Tierlist: cada objeto y cada rasgo, una vez (menos el Mapa del Metro y l
   assert.deepStrictEqual(rasgos.slice().sort(), todosRasgos.slice().sort());
 });
 
+prueba('Reunión de los lunes: cada carrera de tus conductores te da el doble de experiencia', function () {
+  function xpDeConductores(conMejora) {
+    const e = flotaDe(1);
+    e.azar = 7;
+    if (conMejora) e.mejoras.reunionLunes = 1;
+    const t = e.licencias[0].turnos.noche;
+    e.personaje.xp = 0;
+    sim.avanzar(e, segundosDe(e, 24 * 60));
+    return { xp: e.personaje.xp, carreras: t.carreras };
+  }
+  const sin = xpDeConductores(false), con = xpDeConductores(true);
+  const p = config.personaje.experiencia.carreraConductor;
+  assert.ok(sin.carreras > 0);
+  assert.strictEqual(sin.xp, sin.carreras * p);
+  assert.strictEqual(con.xp, con.carreras * p * 2);
+});
+
+prueba('partidas de antes: quien tenía el Seguro a todo riesgo tiene la Reunión de los lunes', function () {
+  require('../js/guardado.js');
+  const viejo = flotaDe(1);
+  viejo.version = 47;
+  viejo.mejoras = { gestoria: 3, todoRiesgo: 1, chapa: 1 };
+  const m = globalThis.Libre.guardado.migrar(viejo).mejoras;
+  assert.strictEqual(m.reunionLunes, 1);
+  assert.strictEqual(m.todoRiesgo, undefined);
+  assert.strictEqual(m.chapa, 1);
+});
+
 prueba('Asesoría laboral: despedir sale gratis (Iván, 02-12-2026)', function () {
   const e = flotaDe(1);
   e.dinero = 1e6;

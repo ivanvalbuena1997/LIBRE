@@ -315,7 +315,7 @@
       cuotaEmisora: false, dejarVolante: false, gestionZonas: false, incognito: false,
       propinaProb: 0, propinaImporte: 1, averiaDias: 1, averiaCoste: 1,
       monedasMin: 0, monedasMax: 0, almacen: 0, baja: 1, pinchazo: 1, porcentajeConductor: 1,
-      pesosCandidatos: null, publicidad: 0, pinchazoHoras: 0, pinchazoCoste: 1, precioCoche: 1, tasaSociedad: 1, rebuscar: false, finiquito: 1, experiencia: 1, cansancio: 1, descanso: 1, rachaReaccion: 0
+      pesosCandidatos: null, publicidad: 0, pinchazoHoras: 0, pinchazoCoste: 1, precioCoche: 1, tasaSociedad: 1, rebuscar: false, finiquito: 1, experiencia: 1, cansancio: 1, descanso: 1, rachaReaccion: 0, xpConductores: 1
     };
     cfg().mejoras.forEach(function (mejora) {
       const nivel = nivelMejora(estado, mejora.id);
@@ -352,6 +352,7 @@
       if (e.cansancio) m.cansancio *= e.cansancio;
       if (e.finiquito !== undefined) m.finiquito *= e.finiquito;
       if (e.experiencia) m.experiencia *= e.experiencia;
+      if (e.xpConductores) m.xpConductores *= e.xpConductores;
       if (e.descanso) m.descanso *= e.descanso;
       if (e.rachaReaccion) m.rachaReaccion += e.rachaReaccion;
     });
@@ -459,6 +460,7 @@
     fila('conductores', 'descanso', 'minutos', function (m) { return c.cansancio.descansoMinutos * m.descanso; });
     fila('conductores', 'baja', 'prob', function (m) { return ev.baja.probTurno * m.baja; });
     fila('conductores', 'experiencia', 'factor', function (m) { return m.experiencia; });
+    fila('conductores', 'xpConductores', 'puntos', function (m) { return c.personaje.experiencia.carreraConductor * m.xpConductores; });
     fila('conductores', 'finiquito', 'rango', function (m) { return rango(c.conductores.finiquito.base, c.conductores.finiquito.porNivel, m.finiquito); }, { de: 'finiquito' });
     fila('conductores', 'candidatos', 'texto', function (m) { return textoRepartoCandidatos(estado, m.pesosCandidatos || {}); });
     fila('conductores', 'gestionZonas', 'si', function (m) { return m.gestionZonas; });
@@ -3972,7 +3974,8 @@
     // Y un ÚNICO que enseña (Don Ramón, con `dirige.experiencia`), a los demás.
     const maestros = quienesDirigen(estado).reduce(function (f, x) { return x.t === turno ? f : f * (x.u.dirige.experiencia || 1); }, 1);
     ganarExperiencia(estado, resumen, turno, cfg().conductores.niveles.porCarrera * modificadores(estado).experiencia * maestros);
-    ganarExperienciaPersonaje(estado, resumen, cfg().personaje.experiencia.carreraConductor);
+    // Reunión de los lunes (Iván, 03-12-2026): el doble.
+    ganarExperienciaPersonaje(estado, resumen, cfg().personaje.experiencia.carreraConductor * modificadores(estado).xpConductores);
     hallazgo(estado, resumen, turno);
   }
 

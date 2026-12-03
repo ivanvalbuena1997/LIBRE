@@ -257,6 +257,16 @@
     23: function (estado) {
       if (estado.lluvia && !estado.lluvia.tipo) estado.lluvia.tipo = 'chubasco';
     },
+    // 47 → 48: la Reunión de los lunes sustituye al Seguro a todo riesgo
+    // (Iván, 03-12-2026): quien lo tenía, la tiene (mismo sitio en la rama).
+    47: function (estado) {
+      const m = estado.mejoras || {};
+      if (m.todoRiesgo) { m.reunionLunes = 1; }
+      delete m.todoRiesgo;
+      if (Array.isArray(estado.mejorasAntesDeCuenta)) {
+        estado.mejorasAntesDeCuenta = estado.mejorasAntesDeCuenta.map(function (id) { return id === 'todoRiesgo' ? 'reunionLunes' : id; });
+      }
+    },
     // 46 → 47: enfriamiento de las conversaciones del grupo (Iván,
     // 03-12-2026): cuándo salió cada una, de momento ninguna apuntada.
     46: function (estado) {

@@ -67,7 +67,7 @@
     radio24: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5h-2"/>',
     diagnostico: '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M6 12h3l2-4 2 7 2-3h3M9 21h6M12 17v4"/>',
     asientosFlota: '<path d="M11 3h3.5A1.5 1.5 0 0 1 16 4.5V10h2.5A1.5 1.5 0 0 1 20 11.5V13"/><path d="M5 7h3.5A1.5 1.5 0 0 1 10 8.5V14h2.5a1.5 1.5 0 0 1 1.5 1.5V18H6.5A1.5 1.5 0 0 1 5 16.5z"/><path d="M7 18v3M13 18v3"/>',
-    todoRiesgo: '<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 3v1M12 12v6a2 2 0 0 0 4 0"/>',
+    reunionLunes: '<path d="M4 5h10a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M18 9h2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-1v3l-4-3h-3a2 2 0 0 1-2-2v-1"/>',
     chapa: '<rect x="7" y="8" width="9" height="13" rx="1.5"/><path d="M9 8V5h5v3M11.5 5V3.5h2M17.5 4.5h.01M19.5 3h.01M19.5 6h.01M21 4.5h.01M7 12h9"/>',
     concesionario: '<circle cx="7.5" cy="12" r="4"/><circle cx="7.5" cy="12" r="1.2"/><path d="M11.5 12H21M17 12v3M20 12v2"/>',
     asesoria: '<path d="M12 4v16M5 20h14M6 8h12M6 8l-3 6a3 3 0 0 0 6 0zM18 8l-3 6a3 3 0 0 0 6 0z"/>',
@@ -147,6 +147,7 @@
     { clave: 'tasaSociedad', nombre: 'Gastos de la SL', texto: pct },
     { clave: 'finiquito', nombre: 'Finiquitos', texto: function (v) { return v === 0 ? 'gratis' : pct(v); } },
     { clave: 'experiencia', nombre: 'Experiencia de los conductores', texto: pct },
+    { clave: 'xpConductores', nombre: 'Tu experiencia por carrera de un conductor', texto: function (v) { return ui.numero(Libre.config.personaje.experiencia.carreraConductor * v) + (Libre.config.personaje.experiencia.carreraConductor * v === 1 ? ' punto' : ' puntos'); } },
     { clave: 'segundosDia', nombre: 'Jornada', texto: function (v) { return '+' + ui.numero(v) + ' s'; } },
     { clave: 'almacen', nombre: 'Almacén', texto: function (v) { return ui.numero(Libre.config.objetos.almacen + v) + ' objetos'; } },
     { clave: 'monedasMax', nombre: 'Esterillas, al acabar el turno', texto: function (v, m) { return v ? ui.euros(m.monedasMin) + '–' + ui.euros(v) : 'nada'; } },
@@ -269,7 +270,7 @@
     averiaProb: 'Averías, por turno (más con los km)', averiaCoste: 'Coste de una avería', averiaDias: 'Duración de una avería', seguro: 'Seguro, por coche y día',
     precioCoche: 'Precio de los coches', porcentajeConductor: 'Lo que se queda el conductor', cansancio: 'Cansancio',
     descanso: 'Descansos', baja: 'Bajas, por turno', experiencia: 'Experiencia de los conductores', finiquito: 'Finiquito',
-    candidatos: 'Candidatos', gestionZonas: 'Eligen la zona que más deja', incognito: 'Los de nivel 10, también en libranza',
+    xpConductores: 'Tu experiencia por carrera de un conductor', candidatos: 'Candidatos', gestionZonas: 'Eligen la zona que más deja', incognito: 'Los de nivel 10, también en libranza',
     rebuscar: 'Buscar otros candidatos', jornada: 'Duración de la jornada', almacen: 'Almacén',
     esterillas: 'Esterillas, al acabar el turno', dejarVolante: 'Puedes dejar el volante',
     tasaSociedad: 'Gastos de la SL, por conductor y día', zonas: 'Zonas abiertas'
@@ -290,6 +291,7 @@
       case 'minutos': return ui.factor(Math.round(v * 10) / 10) + ' min';
       case 'segundos': return ui.numero(v) + ' s';
       case 'objetos': return ui.numero(v) + ' objetos';
+      case 'puntos': return ui.numero(v) + (v === 1 ? ' punto' : ' puntos');
       case 'si': return v ? 'Sí' : 'No';
       case 'rango':
         if (f.de === 'finiquito') return v.min === 0 && v.max === 0 ? 'gratis' : eurosSueltos(v.min) + ' + ' + eurosSueltos(v.max) + ' por nivel';

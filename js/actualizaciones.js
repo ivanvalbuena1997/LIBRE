@@ -993,6 +993,10 @@
         {
           "n": 220,
           "texto": "Tu personaje gana 5 puntos de experiencia por cada carrera tuya (antes 4)."
+        },
+        {
+          "n": 221,
+          "texto": "Nueva mejora, «Reunión de los lunes» (12.000 €, Taller y seguros): cada carrera de tus conductores te da el doble de experiencia. Sustituye al Seguro a todo riesgo, que apenas se notaba; si lo tenías, ya tienes la Reunión."
         }
       ]
     }
