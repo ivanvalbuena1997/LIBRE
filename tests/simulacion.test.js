@@ -1640,6 +1640,30 @@ prueba('partidas de antes: quien tenía el Seguro a todo riesgo tiene la Reunió
   assert.strictEqual(m.chapa, 1);
 });
 
+prueba('Un contrato diferente: al cerrar la caja, un tanto por cada km de tus conductores', function () {
+  const e = flotaDe(2);
+  e.mejoras.contratoKm = 1;
+  for (let i = 0; i < 2000 && !e.caja.ayer; i++) sim.avanzar(e, 0.25);
+  const ayer = e.caja.ayer;
+  const inc = ayer.incidencias.kmContrato;
+  const km = Object.keys(ayer.kmPorConductor).reduce(function (s, k) { return s + ayer.kmPorConductor[k]; }, 0);
+  assert.ok(km > 0 && inc, 'hay km y se cobran');
+  cerca(inc.importe, km * config.mejoras.find(function (m) { return m.id === 'contratoKm'; }).efecto.kmContrato, 1e-6);
+  cerca(sim.ganadoMejora(e, 'contratoKm'), inc.importe, 1e-6);
+});
+
+prueba('partidas de antes: quien tenía el Diagnóstico por ordenador recupera lo que pagó', function () {
+  require('../js/guardado.js');
+  const viejo = flotaDe(1);
+  viejo.version = 48;
+  viejo.dinero = 100;
+  viejo.mejoras = { climatizador: 1, diagnostico: 1, asientosFlota: 1 };
+  const e = globalThis.Libre.guardado.migrar(viejo);
+  assert.strictEqual(e.mejoras.diagnostico, undefined);
+  assert.strictEqual(e.dinero, 20100);
+  assert.strictEqual(e.mejoras.asientosFlota, 1);
+});
+
 prueba('Asesoría laboral: despedir sale gratis (Iván, 02-12-2026)', function () {
   const e = flotaDe(1);
   e.dinero = 1e6;

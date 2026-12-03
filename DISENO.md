@@ -504,9 +504,9 @@ Cinco ramas, y cada una es una cadena (Iván, 18-11-2026): solo la primera no pi
 | Clientes | Tarjeta de cliente VIP | 75.000 € | +10 puntos de probabilidad de propina, +10 % de demanda |
 | Ciudad y radio | Acuerdo con hospitales | 12.000 € | −25 % de búsqueda |
 | Ciudad y radio | Parada en IFEMA | 35.000 € | +15 % de demanda |
-| Ciudad y radio | Radio-taxi 24 horas | 65.000 € | −35 % de búsqueda |
-| Vehículo | Diagnóstico por ordenador | 20.000 € | −15 % de combustible, averías un 20 % más baratas |
-| Vehículo | Asientos ergonómicos en toda la flota | 60.000 € | −30 % de cansancio y de bajas |
+| Ciudad y radio | Radio-taxi 24 horas | 55.000 € (03-12-2026; antes 65.000) | −35 % de búsqueda |
+| Vehículo | Asientos ergonómicos en toda la flota | 25.000 € (03-12-2026; antes 60.000 y después del Diagnóstico) | −30 % de cansancio y de bajas. Ahora va justo tras el Climatizador |
+| Vehículo | Un contrato diferente | 70.000 € | Desde el 03-12-2026 (Iván), la última de la rama, en vez del Diagnóstico por ordenador (20.000 €, −15 % de combustible y averías un 20 % más baratas; de las más flojas). Al cerrar la caja, 0,10 € por cada km que han hecho tus conductores ese día (con cliente o sin él; El Pelado también, además de su plus), en la línea «Contrato por kilómetro» del ticket. Medido: se paga en ~12 h con 4 licencias y en ~5 h con 10. A quien tenía el Diagnóstico se le devuelven los 20.000 € |
 | Taller y seguros | Reunión de los lunes | 12.000 € | Cada carrera de tus conductores te da el doble de experiencia (a tu personaje: 2 puntos en vez de 1). Desde el 03-12-2026 (Iván) sustituye al Seguro a todo riesgo (7.500 €, seguro a mitad de precio), que apenas se notaba; quien lo tenía, la tiene |
 | Taller y seguros | Taller de chapa y pintura | 15.000 € | Averías un 60 % más baratas y un 60 % más cortas |
 | Taller y seguros | Concesionario de confianza | 35.000 € | Coches un 25 % más baratos |

@@ -256,3 +256,77 @@ _16 semillas × 30 jornadas, 2304 partidas en 4 procesos, en 1287 s._
   el mismo efecto sobre la misma base, así que son la misma partida.
 - Jornada larga sale negativa por minuto: alarga la jornada (más carreras
   por jornada, no por minuto), como ya se sabía.
+
+
+## 3 de diciembre de 2026: con las reglas nuevas y «Un contrato diferente»
+
+`node tests/mejoras.js` (16 × 30, 2.304 partidas, 24 min), con las reglas
+de hoy (averías al 1 %, cansancio y descansos de 40 min, impagos al 5 %,
+propinas y recompensas repartidas con el conductor) y, a prueba, Un
+contrato diferente (70.000 €) en vez del Diagnóstico y los Asientos a
+25.000 €. La Radio-taxi aún a 65.000 € (después, 55.000).
+
+| Rama | Mejora | Precio (todos los niveles) | € por minuto (media) | Se paga en (media) | € por minuto (grande) | Se paga en (grande) |
+| --- | --- | --- | --- | --- | --- | --- |
+| clientes | Callejero al día | 400 € | -8,1 ± 17,1 | no se nota | 37,7 ± 22,0 | 11 min |
+| clientes | Taxi impecable | 600 € | 10,6 ± 25,0 | no se nota | 24,3 ± 27,0 | no se nota |
+| clientes | Publicidad en el taxi | 18.400 € | 260,5 ± 2,8 | 71 min | 609,7 ± 3,6 | 30 min |
+| clientes | Propinas | 14.130 € | 140,0 ± 16,7 | 101 min | 276,8 ± 29,8 | 51 min |
+| clientes | Pago con tarjeta | 1500 € | -6,6 ± 24,7 | no se nota | 66,0 ± 31,1 | 23 min |
+| clientes | Clientes de siempre | 2000 € | 23,3 ± 19,9 | 86 min | 60,0 ± 29,6 | 33 min |
+| clientes | Reseñas de cinco estrellas | 10.000 € | 10,6 ± 25,0 | no se nota | 24,3 ± 27,0 | no se nota |
+| clientes | Contrato con empresas | 25.000 € | 17,0 ± 22,6 | no se nota | 66,7 ± 35,6 | 375 min |
+| clientes | Bodas y eventos | 35.000 € | 71,0 ± 1,0 | 493 min | 165,8 ± 1,2 | 211 min |
+| clientes | Tarjeta de cliente VIP | 75.000 € | 72,4 ± 22,0 | 1036 min | 154,4 ± 32,3 | 486 min |
+| ciudad | Enchufe en los hoteles | 1200 € | 4,1 ± 31,2 | no se nota | 41,4 ± 31,8 | 29 min |
+| ciudad | Emisora de radio-taxi | 1800 € | 17,0 ± 32,0 | no se nota | 71,4 ± 19,3 | 25 min |
+| ciudad | Parada en Atocha y Chamartín | 2200 € | 11,7 ± 26,4 | no se nota | 28,5 ± 37,9 | no se nota |
+| ciudad | Acreditación de Barajas | 2600 € | 17,7 ± 27,8 | no se nota | 95,6 ± 27,2 | 27 min |
+| ciudad | Parada junto a las salas de fiesta | 2700 € | 29,4 ± 15,0 | 92 min | 42,3 ± 29,8 | 64 min |
+| ciudad | Turnos coordinados en Barajas | 3500 € | 9,9 ± 29,4 | no se nota | 40,6 ± 40,6 | 86 min |
+| ciudad | App de pedidos | 4050 € | 21,5 ± 32,0 | no se nota | 82,6 ± 19,3 | 49 min |
+| ciudad | Acuerdo con hospitales | 12.000 € | 34,8 ± 25,3 | 345 min | 69,4 ± 24,4 | 173 min |
+| ciudad | Parada en IFEMA | 35.000 € | -6,6 ± 24,7 | no se nota | 66,0 ± 31,1 | 530 min |
+| ciudad | Radio-taxi 24 horas | 65.000 € | 31,0 ± 27,2 | 2099 min | 67,3 ± 27,2 | 965 min |
+| vehiculo | Deflectores de viento | 350 € | 7,5 ± 9,7 | no se nota | 10,4 ± 20,2 | no se nota |
+| vehiculo | Curso de conducción eficiente | 800 € | 3,7 ± 0,0 | 215 min | 8,5 ± 0,1 | 94 min |
+| vehiculo | Neumáticos de bajo consumo | 900 € | 2,9 ± 0,0 | 308 min | 6,7 ± 0,0 | 135 min |
+| vehiculo | Neumáticos de alta gama | 1300 € | 0,2 ± 25,6 | no se nota | -6,7 ± 26,0 | no se nota |
+| vehiculo | Mampara y asientos de cuero | 1620 € | 4,2 ± 22,5 | no se nota | 17,9 ± 16,7 | 91 min |
+| vehiculo | Flota híbrida | 4000 € | 33,5 ± 32,8 | 119 min | 46,2 ± 30,4 | 87 min |
+| vehiculo | Depósito de GLP | 4800 € | 34,1 ± 27,6 | 141 min | 33,6 ± 32,0 | 143 min |
+| vehiculo | Climatizador bizona | 5500 € | 61,1 ± 22,3 | 90 min | 110,2 ± 37,3 | 50 min |
+| vehiculo | Un contrato diferente | 70.000 € | 95,8 ± 1,1 | 731 min | 219,4 ± 1,3 | 319 min |
+| vehiculo | Asientos ergonómicos en toda la flota | 25.000 € | 85,2 ± 21,9 | 293 min | 173,1 ± 38,6 | 144 min |
+| taller | Mecánico propio | 3575 € | 29,7 ± 17,5 | 120 min | 66,1 ± 43,0 | 54 min |
+| taller | Curso de seguridad vial | 675 € | 3,0 ± 0,0 | 225 min | 7,5 ± 0,0 | 90 min |
+| taller | Póliza de flota | 900 € | 2,3 ± 0,0 | 400 min | 5,6 ± 0,0 | 160 min |
+| taller | Grúa propia | 1200 € | 41,8 ± 20,8 | 29 min | 24,1 ± 43,3 | no se nota |
+| taller | Leasing de coches | 2500 € | el bot no lo ve | | el bot no lo ve | |
+| taller | Gestoría propia | 14.500 € | 27,0 ± 0,0 | 537 min | 67,5 ± 0,0 | 215 min |
+| taller | Reunión de los lunes | 12.000 € | 0,0 ± 0,0 | no se nota | 0,0 ± 0,0 | no se nota |
+| taller | Taller de chapa y pintura | 15.000 € | 23,8 ± 19,7 | 629 min | 49,8 ± 46,0 | 301 min |
+| taller | Concesionario de confianza | 35.000 € | el bot no lo ve | | el bot no lo ve | |
+| taller | Asesoría laboral | 50.000 € | el bot no lo ve | | el bot no lo ve | |
+| jornada | Sacudir esterillas | 5310 € | 24,8 ± 26,0 | no se nota | 23,9 ± 36,9 | no se nota |
+| jornada | Jornada larga | 5500 € | 6,6 ± 32,1 | no se nota | -31,1 ± 43,3 | no se nota |
+| jornada | Taquillas | 161.900 € | el bot no lo ve | | el bot no lo ve | |
+| jornada | Máquina de café en la cochera | 5500 € | 87,2 ± 20,5 | 63 min | 173,4 ± 30,8 | 32 min |
+| jornada | Departamento de RRHH | 37.000 € | el bot no lo ve | | el bot no lo ve | |
+| jornada | Curso gestión de zonas | 3500 € | 221,6 ± 21,9 | 16 min | 591,3 ± 36,9 | 6 min |
+| jornada | Oficina de gestión | 4000 € | 117,3 ± 1,4 | 34 min | 274,8 ± 1,6 | 15 min |
+| jornada | Modo incógnito | 15.000 € | el bot no lo ve | | el bot no lo ve | |
+| jornada | Cazatalentos | 25.000 € | el bot no lo ve | | el bot no lo ve | |
+| jornada | Academia de taxistas | 80.000 € | el bot no lo ve | | el bot no lo ve | |
+
+_16 semillas × 30 jornadas, 2304 partidas en 4 procesos, en 1419 s._
+
+**Lo que salió y se decidió (Iván):**
+- **Un contrato diferente** a 70.000 €: +96 / +219 € por minuto, se paga
+  en ~12 h / ~5,3 h; rinde siempre igual (±1 €). Se queda a 70.000 €.
+- **Asientos ergonómicos** a 25.000 €: +85 / +173, ~4,9 h / ~2,4 h (con el
+  cansancio nuevo, descansar cuesta más). Pasan a ir antes del Contrato.
+- **Radio-taxi 24 horas**, la más lenta (~35 h / ~16 h): a 55.000 €.
+- Parada en IFEMA (no se nota / ~9 h) y Tarjeta VIP (~17 h / ~8 h), se
+  quedan. El Taller de chapa, con las averías nuevas, ~10 h / ~5 h.
+- La Reunión de los lunes (da experiencia) no la ve el bot.

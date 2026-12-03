@@ -195,6 +195,14 @@ nombra sin decir en qué archivo están: búscalas con grep.
   mientras mueves a alguien) y no abren los candidatos. Iván, 03-12-2026:
   con 94 € el hueco quedaba desactivado y no se podía poner a nadie de la
   reserva en el turno de noche (un botón desactivado no recibe el toque).
+- Un contrato diferente (Iván, 03-12-2026; versión 49 del guardado):
+  `contratoKm` sustituye a `diagnostico`, última de la rama Vehículo (pide
+  los Asientos, que ahora piden el Climatizador). Efecto `kmContrato` (€
+  por km) en `modificadores()`; en `cerrarCaja()`, la suma de
+  `caja.hoy.kmPorConductor` (los km de cada conductor, con y sin cliente;
+  `apuntarKmConductor()`) por ese precio: incidencia 'kmContrato' en
+  extras y `apuntarGanado()` (`mejoraConEfecto()` da el id). La migración
+  48 → 49 devuelve 20.000 € a quien tenía `diagnostico`.
 - Reunión de los lunes (Iván, 03-12-2026; versión 48 del guardado):
   `reunionLunes` sustituye a `todoRiesgo` en la rama de Taller (pide la
   Gestoría; el Taller de chapa la pide a ella). Efecto `xpConductores`

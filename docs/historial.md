@@ -276,3 +276,5 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 219. Racha larga, renovada: además de durar más (13, 16 o 20 carreras seguidas), cada carrera de la racha suma más (+1,5, +2 o +2,5 %), hasta un +48,5 % en el nivel III. Y en el taxímetro sale con decimales cuando hace falta («RACHA +2,5 %»).
 220. Tu personaje gana 5 puntos de experiencia por cada carrera tuya (antes 4).
 221. Nueva mejora, «Reunión de los lunes» (12.000 €, Taller y seguros): cada carrera de tus conductores te da el doble de experiencia. Sustituye al Seguro a todo riesgo, que apenas se notaba; si lo tenías, ya tienes la Reunión.
+222. Nueva mejora, «Un contrato diferente» (70.000 €, la última de Vehículo): al cerrar la caja te pagan 0,10 € por cada km que han hecho tus conductores. Sustituye al Diagnóstico por ordenador; si lo tenías, se te devuelven los 20.000 € que pagaste.
+223. Los Asientos ergonómicos en toda la flota bajan a 25.000 € (antes 60.000) y van justo después del Climatizador. La Radio-taxi 24 horas baja a 55.000 € (antes 65.000).

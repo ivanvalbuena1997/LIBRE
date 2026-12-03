@@ -65,7 +65,7 @@
     hospitales: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/>',
     ifema: '<path d="M3 20V10l9-6 9 6v10z"/><path d="M8 20v-6h8v6M3 10h18"/>',
     radio24: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5h-2"/>',
-    diagnostico: '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M6 12h3l2-4 2 7 2-3h3M9 21h6M12 17v4"/>',
+    contratoKm: '<path d="M4 18l4-12h8l4 12"/><path d="M12 6v2M12 11v2M12 16v2"/><path d="M3 21h18"/>',
     asientosFlota: '<path d="M11 3h3.5A1.5 1.5 0 0 1 16 4.5V10h2.5A1.5 1.5 0 0 1 20 11.5V13"/><path d="M5 7h3.5A1.5 1.5 0 0 1 10 8.5V14h2.5a1.5 1.5 0 0 1 1.5 1.5V18H6.5A1.5 1.5 0 0 1 5 16.5z"/><path d="M7 18v3M13 18v3"/>',
     reunionLunes: '<path d="M4 5h10a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M18 9h2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-1v3l-4-3h-3a2 2 0 0 1-2-2v-1"/>',
     chapa: '<rect x="7" y="8" width="9" height="13" rx="1.5"/><path d="M9 8V5h5v3M11.5 5V3.5h2M17.5 4.5h.01M19.5 3h.01M19.5 6h.01M21 4.5h.01M7 12h9"/>',
@@ -132,6 +132,7 @@
     { clave: 'propinaProb', nombre: 'Probabilidad de propina', texto: function (v) { return v ? '+' + ui.factor(Math.round(v * 1000) / 10) + ' puntos' : '0 puntos'; } },
     { clave: 'propinaImporte', nombre: 'Importe de las propinas', texto: pct },
     { clave: 'publicidad', nombre: 'Publicidad por carrera', texto: function (v) { return ui.euros(v); } },
+    { clave: 'kmContrato', nombre: 'Por cada km de tus conductores', texto: function (v) { return ui.euros(v); } },
     { clave: 'consumo', nombre: 'Combustible', texto: pct },
     { clave: 'consumoCombustion', nombre: 'Gasolina y gasóleo', texto: pct },
     { clave: 'baja', nombre: 'Bajas', texto: pct },
@@ -265,7 +266,7 @@
   const GRUPOS_FLOTA = { clientes: 'Clientes', coches: 'Coches', conductores: 'Conductores', jornada: 'Jornada y empresa' };
   const NOMBRES_FLOTA = {
     demanda: 'Demanda', busqueda: 'Tiempo buscando cliente', cola: 'Espera en la cola de Barajas',
-    propinaProb: 'Carreras con propina', propinaImporte: 'Propina, sobre el importe', publicidad: 'Publicidad por carrera',
+    propinaProb: 'Carreras con propina', propinaImporte: 'Propina, sobre el importe', publicidad: 'Publicidad por carrera', kmContrato: 'Por cada km de tus conductores',
     pinchazo: 'Pinchazos, por turno', pinchazoCoste: 'Coste de un pinchazo', pinchazoHoras: 'Parado por un pinchazo',
     averiaProb: 'Averías, por turno (más con los km)', averiaCoste: 'Coste de una avería', averiaDias: 'Duración de una avería', seguro: 'Seguro, por coche y día',
     precioCoche: 'Precio de los coches', porcentajeConductor: 'Lo que se queda el conductor', cansancio: 'Cansancio',

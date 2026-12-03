@@ -17,7 +17,7 @@
   Libre.config = {
     // Sube este número cuando cambie la forma del estado guardado y añade
     // una migración en guardado.js.
-    versionGuardado: 48,
+    versionGuardado: 49,
 
     reloj: {
       // Decisión de diseño: un día de juego dura 2 minutos reales al principio.
@@ -140,6 +140,7 @@
       ajuste: { nombre: 'Ajuste de periodos anteriores' },
       // El plus por km de un ÚNICO al cerrar la caja (El Pelado).
       plusKm: { nombre: 'Plus de kilómetros' },
+      kmContrato: { nombre: 'Contrato por kilómetro' },
       // Lo que cobra un ÚNICO que no conduce al cerrar la caja (Daniela).
       paga: { nombre: 'Paga y chuches' },
       // Lo que sale de tus respuestas en el grupo de la flota (adelantos, regalos…).
@@ -2099,7 +2100,7 @@
         efecto: { demanda: 1.15 }
       },
       {
-        id: 'radio24', nombre: 'Radio-taxi 24 horas', rama: 'ciudad', requiere: 'ifema', precio: 65000,
+        id: 'radio24', nombre: 'Radio-taxi 24 horas', rama: 'ciudad', requiere: 'ifema', precio: 55000,
         descripcion: 'Centralita abierta día y noche: un 35 % menos de búsqueda.',
         efecto: { busqueda: 0.65 }
       },
@@ -2154,14 +2155,18 @@
         efecto: { cansancio: 0.75 }
       },
       {
-        id: 'diagnostico', nombre: 'Diagnóstico por ordenador', rama: 'vehiculo', requiere: 'climatizador', precio: 20000,
-        descripcion: 'Detecta los fallos antes de que rompan y afina el motor: un 15 % menos de combustible y averías un 20 % más baratas.',
-        efecto: { consumo: 0.85, averiaCoste: 0.8 }
-      },
-      {
-        id: 'asientosFlota', nombre: 'Asientos ergonómicos en toda la flota', rama: 'vehiculo', requiere: 'diagnostico', precio: 60000,
+        // Iván, 03-12-2026: 25.000 € (antes 60.000) y antes del Contrato.
+        id: 'asientosFlota', nombre: 'Asientos ergonómicos en toda la flota', rama: 'vehiculo', requiere: 'climatizador', precio: 25000,
         descripcion: 'Doce horas sentado se notan menos: un 30 % menos de cansancio y de bajas.',
         efecto: { cansancio: 0.7, baja: 0.7 }
+      },
+      {
+        // Iván, 03-12-2026: sustituye al Diagnóstico por ordenador (de las más
+        // flojas), la última de la rama. Cada km de tus conductores (también El Pelado, además de su
+        // plus) deja kmContrato € al cerrar la caja. Equilibrio.
+        id: 'contratoKm', nombre: 'Un contrato diferente', rama: 'vehiculo', requiere: 'asientosFlota', precio: 70000,
+        descripcion: 'Una empresa paga a tu flota por kilómetro recorrido: 0,10 € por cada km de tus conductores, al cerrar la caja.',
+        efecto: { kmContrato: 0.1 }
       },
       // ---- Rama: Taller y seguros
       {

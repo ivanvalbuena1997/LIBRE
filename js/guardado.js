@@ -257,6 +257,17 @@
     23: function (estado) {
       if (estado.lluvia && !estado.lluvia.tipo) estado.lluvia.tipo = 'chubasco';
     },
+    // 48 → 49: Un contrato diferente sustituye al Diagnóstico por ordenador
+    // (Iván, 03-12-2026): a quien lo tenía se le devuelve lo que pagó.
+    48: function (estado) {
+      const m = estado.mejoras || {};
+      if (m.diagnostico) estado.dinero = (estado.dinero || 0) + 20000;   // lo que costaba (ya no está en la config)
+      delete m.diagnostico;
+      if (Array.isArray(estado.mejorasAntesDeCuenta)) {
+        estado.mejorasAntesDeCuenta = estado.mejorasAntesDeCuenta.filter(function (id) { return id !== 'diagnostico'; });
+      }
+      if (estado.ganadoMejoras) delete estado.ganadoMejoras.diagnostico;
+    },
     // 47 → 48: la Reunión de los lunes sustituye al Seguro a todo riesgo
     // (Iván, 03-12-2026): quien lo tenía, la tiene (mismo sitio en la rama).
     47: function (estado) {

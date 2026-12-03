@@ -315,7 +315,7 @@
       cuotaEmisora: false, dejarVolante: false, gestionZonas: false, incognito: false,
       propinaProb: 0, propinaImporte: 1, averiaDias: 1, averiaCoste: 1,
       monedasMin: 0, monedasMax: 0, almacen: 0, baja: 1, pinchazo: 1, porcentajeConductor: 1,
-      pesosCandidatos: null, publicidad: 0, pinchazoHoras: 0, pinchazoCoste: 1, precioCoche: 1, tasaSociedad: 1, rebuscar: false, finiquito: 1, experiencia: 1, cansancio: 1, descanso: 1, rachaReaccion: 0, xpConductores: 1
+      pesosCandidatos: null, publicidad: 0, pinchazoHoras: 0, pinchazoCoste: 1, precioCoche: 1, tasaSociedad: 1, rebuscar: false, finiquito: 1, experiencia: 1, cansancio: 1, descanso: 1, rachaReaccion: 0, xpConductores: 1, kmContrato: 0
     };
     cfg().mejoras.forEach(function (mejora) {
       const nivel = nivelMejora(estado, mejora.id);
@@ -353,6 +353,7 @@
       if (e.finiquito !== undefined) m.finiquito *= e.finiquito;
       if (e.experiencia) m.experiencia *= e.experiencia;
       if (e.xpConductores) m.xpConductores *= e.xpConductores;
+      if (e.kmContrato) m.kmContrato += e.kmContrato;
       if (e.descanso) m.descanso *= e.descanso;
       if (e.rachaReaccion) m.rachaReaccion += e.rachaReaccion;
     });
@@ -437,6 +438,7 @@
     fila('clientes', 'propinaProb', 'prob', function (m) { return ev.propina.probCarrera + m.propinaProb; });
     fila('clientes', 'propinaImporte', 'rango', function (m) { return rango(ev.propina.porcentajeMin, ev.propina.porcentajeMax, m.propinaImporte); }, { de: 'prob' });
     fila('clientes', 'publicidad', 'euros', function (m) { return m.publicidad; });
+    fila('clientes', 'kmContrato', 'euros', function (m) { return m.kmContrato; });
     // Coches: el combustible, por gama (sin la escala de coches, que no es de mejoras).
     Object.keys(c.vehiculos.modelos).forEach(function (id) {
       const modelo = c.vehiculos.modelos[id];
@@ -498,7 +500,7 @@
   const CUENTA_MEJORAS = {
     publicidad: 'ganado', monedasMax: 'ganado', consumo: 'ahorrado', consumoCombustion: 'ahorrado', seguro: 'ahorrado',
     averiaCoste: 'ahorrado', pinchazoCoste: 'ahorrado', precioCoche: 'ahorrado',
-    tasaSociedad: 'ahorrado'
+    tasaSociedad: 'ahorrado', kmContrato: 'ganado'
   };
   function efectoMejora(mejora, nivel) {
     return mejora.niveles ? mejora.niveles[Math.max(1, nivel) - 1].efecto : mejora.efecto;
@@ -510,6 +512,11 @@
     const e = efectoMejora(mejora, 1);
     const clave = Object.keys(CUENTA_MEJORAS).find(function (k) { return e[k] !== undefined; });
     return clave ? CUENTA_MEJORAS[clave] : null;
+  }
+  /* El id de la mejora que tiene ese efecto (para la cuenta de lo ganado). */
+  function mejoraConEfecto(clave) {
+    const m = cfg().mejoras.find(function (x) { const e = efectoMejora(x, 1); return e && e[clave] !== undefined; });
+    return m ? m.id : clave;
   }
   function apuntarGanado(estado, id, euros) {
     if (!(euros > 0)) return;
@@ -831,6 +838,14 @@
       apuntarGanado(estado, 'publicidad', carreras * porCarrera);
       incidencia(estado, resumen, 'publicidad', 'Publicidad en el taxi: ' + carreras + ' carreras a ' +
         Libre.ui_euros(porCarrera) + '.', carreras * porCarrera, 'extras');
+    }
+    // Un contrato diferente (Iván, 03-12-2026): un tanto por cada km de tus conductores.
+    const porKm = modificadores(estado).kmContrato;
+    const kmFlota = Object.keys(estado.caja.hoy.kmPorConductor || {}).reduce(function (s, k) { return s + estado.caja.hoy.kmPorConductor[k]; }, 0);
+    if (porKm > 0 && kmFlota > 0) {
+      apuntarGanado(estado, mejoraConEfecto('kmContrato'), kmFlota * porKm);
+      incidencia(estado, resumen, 'kmContrato', 'Contrato por kilómetro: ' + Math.round(kmFlota) + ' km de tus conductores a ' +
+        Libre.ui_euros(porKm) + '.', kmFlota * porKm, 'extras');
     }
     const cerrada = estado.caja.hoy;
     devolverAlquilados(estado, resumen, cerrada.dia + 1);
