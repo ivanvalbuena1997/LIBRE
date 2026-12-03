@@ -272,3 +272,4 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 215. En el Almacén, el botón «Tierlist de objetos y rasgos» enseña qué objetos, cualidades y defectos rinden más, medidos con el bot del juego.
 216. En el Almacén, «Equipo de la flota»: un desplegable con todos tus conductores y lo que lleva cada uno, con el color de su rareza. Toca un objeto para quitarlo o un hueco libre para equipar, sin ir ficha por ficha.
 217. Arreglado: sin dinero para contratar, no se podía poner en un turno libre a un conductor de la reserva (el hueco se quedaba desactivado). Ahora se ve atenuado, pero acepta al conductor.
+218. La racha se lee ahora en el taxímetro como «RACHA +4 %» en vez de «RACHA ×1,04».

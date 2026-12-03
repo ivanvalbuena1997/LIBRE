@@ -657,7 +657,7 @@ nombra sin decir en qué archivo están: búscalas con grep.
   (`requiere` puede ser una lista en las mejoras del personaje) y cada
   nivel de Racha larga pide su nivel de Fondo físico (`requiere: { id:
   nivel }` en el nivel, lo mira `faltaParaMejoraPersonaje()`). En el taxímetro, delante
-  de la etiqueta: «RACHA ×1,04 · …» (`rachaActual()`, que da también `nivel`, n / tope,
+  de la etiqueta: «RACHA +4 % · …» (antes «×1,04»; Iván, 03-12-2026) (`rachaActual()`, que da también `nivel`, n / tope,
   y `ventana`, lo que queda de 1 a 0). Recreativa: `.taximetro.racha-viva`
   con `--racha` (brillo de marco y cifras, `--racha-brillo`), `#racha-luces`
   (10 luces bajo la tarifa), `#carrera-barra.racha-ventana` (raya que se

@@ -981,6 +981,10 @@
         {
           "n": 217,
           "texto": "Arreglado: sin dinero para contratar, no se podía poner en un turno libre a un conductor de la reserva (el hueco se quedaba desactivado). Ahora se ve atenuado, pero acepta al conductor."
+        },
+        {
+          "n": 218,
+          "texto": "La racha se lee ahora en el taxímetro como «RACHA +4 %» en vez de «RACHA ×1,04»."
         }
       ]
     }

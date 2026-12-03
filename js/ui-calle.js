@@ -195,10 +195,11 @@
           (carrera ? 'No cargues la siguiente · ' : 'No cargues · ') + segVigila + ' s', 'vigilado',
           chipTarifa(conPasajero ? carrera.tarifa : info.tarifa));
       } else {
-        // Racha (idea 21): «· RACHA ×1,05» junto a la etiqueta, sin añadir alto.
+        // Racha (idea 21): «RACHA +5 % ·» junto a la etiqueta, sin añadir alto
+        // (Iván, 03-12-2026: antes «×1,05»).
         const racha = Libre.sim.rachaActual(estado);
         // Delante, para que si no cabe se corte lo otro (móviles estrechos).
-        const textoRacha = racha.n > 0 ? 'RACHA ×' + (1 + racha.bono).toLocaleString('es-ES', { minimumFractionDigits: 2 }) + ' · ' : '';
+        const textoRacha = racha.n > 0 ? 'RACHA +' + Math.round(racha.bono * 100) + ' % · ' : '';
         pintarDisplay(conPasajero ? enCurso : 0,
           textoRacha + (conPasajero ? 'IMPORTE' : ultima ? 'ÚLTIMA ' + ui.euros(ultima.importe) : 'IMPORTE'),
           estadoTexto, conPasajero ? 'ocupado' : 'libre', chipTarifa(conPasajero ? carrera.tarifa : info.tarifa));
