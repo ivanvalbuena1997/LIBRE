@@ -195,6 +195,15 @@
   --rareza-smas: #6b3fb5;
   --rareza-l: #ffc83d;         /* LEGENDARIO: texto en --tinta */
   --rareza-unico: #8c1d3a;     /* ÚNICO: granate (Iván, 25-11-2026) */
+  /* Tierlist del Almacén (Iván, 03-12-2026): etiquetas de cada tier. */
+  --tier-s: #b3302a;
+  --tier-a: #f59e3b;
+  --tier-b: #ffc83d;
+  --tier-c: #9fd18b;
+  --tier-d: #c9cdd6;
+  --tier-muy-malo: #6e1023;
+  --tier-molesto: #f0b3a8;
+  --tier-leve: #ece6d8;
   --tinte-unico: #f6e1e6;
   /* Medallas de la clasificación (Estadísticas) */
   --medalla-oro: #ffc83d;
@@ -2358,6 +2367,32 @@ button.ficha-objeto:focus-visible { outline: 3px solid var(--marca); outline-off
 .mejora-ganado strong { color: var(--dinero); font-size: var(--t-seccion); font-variant-numeric: tabular-nums; }
 .mejora-ganado small { grid-column: 1 / -1; color: var(--tinta-suave); font-size: var(--t-mini); }
 .hoja-mejora .nodo-comprar { justify-content: space-between; padding: 0 var(--esp-6); }
+/* Tierlist del Almacén (Iván, 03-12-2026): filas con la etiqueta del tier
+   a la izquierda y los objetos o rasgos en chips. */
+.tier-abrir { margin-bottom: var(--esp-5); }
+.tier-intro { margin: 0 0 var(--esp-3); font-size: var(--t-pequeno); color: var(--tinta-suave); line-height: 1.4; }
+.tier-titulo { margin: var(--esp-5) 0 var(--esp-3); font-family: var(--letra-titulo); font-size: 20px; }
+.tier-lista { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--esp-3); }
+.tier-fila { display: flex; align-items: stretch; border: 1px solid var(--linea); border-radius: var(--r-tarjeta); overflow: hidden; background: var(--tarjeta); }
+.tier-etiqueta { flex: none; width: 72px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: var(--esp-3) var(--esp-1); text-align: center; color: var(--tinta); }
+.tier-etiqueta strong { font-family: var(--letra-titulo); font-size: 26px; line-height: 1; }
+.tier-etiqueta small { font-size: 10px; font-weight: 800; line-height: 1.2; }
+.tier-defecto-0 strong, .tier-defecto-1 strong, .tier-defecto-2 strong, .tier-defecto-3 strong { font-size: 14px; }
+.tier-0 { background: var(--tier-s); color: var(--sobre-color); }
+.tier-1 { background: var(--tier-a); }
+.tier-2 { background: var(--tier-b); }
+.tier-3 { background: var(--tier-c); }
+.tier-4 { background: var(--tier-d); }
+.tier-defecto-0 { background: var(--tier-muy-malo); color: var(--sobre-color); }
+.tier-defecto-1 { background: var(--tier-s); color: var(--sobre-color); }
+.tier-defecto-2 { background: var(--tier-molesto); }
+.tier-defecto-3 { background: var(--tier-leve); }
+.tier-items { flex: 1; display: flex; flex-wrap: wrap; align-content: center; gap: var(--esp-2); padding: var(--esp-3); }
+.tier-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px 3px 4px; border-radius: 999px; border: 1px solid var(--linea); background: var(--papel); font-size: var(--t-mini); font-weight: 700; }
+.tier-chip:not(:has(.ui-rareza)) { padding-left: 9px; }
+.tier-nota { font-weight: 800; color: var(--dinero); font-variant-numeric: tabular-nums; }
+.tier-nota--mal { color: var(--peligro); }
+
 /* «Tu flota con las mejoras» (Iván, 02-12-2026): tarjeta plegable encima del
    árbol; tres columnas (qué, sin mejoras, ahora). Lo que tus mejoras cambian,
    en azul y en negrita. */

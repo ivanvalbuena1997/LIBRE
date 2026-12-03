@@ -969,6 +969,10 @@
         {
           "n": 214,
           "texto": "Quince conversaciones nuevas en el grupo de la flota para lo que más pasa: clientes que no pagan, pinchazos, averías, vómitos y propinas (tres de cada)."
+        },
+        {
+          "n": 215,
+          "texto": "En el Almacén, el botón «Tierlist de objetos y rasgos» enseña qué objetos, cualidades y defectos rinden más, medidos con el bot del juego."
         }
       ]
     }

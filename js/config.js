@@ -988,6 +988,40 @@
       }
     },
 
+    /*
+     * Tierlist del Almacén (Iván, 03-12-2026): lo medido con
+     * tests/objetos.js (docs/analisis-objetos.md, 7.ª medición). Cada
+     * [id, valor]: lo que suma o resta al neto de un conductor B de nivel 5,
+     * en %, de media entre pronto, tarde y final. Cada tier, desde `desde`
+     * (los defectos, hasta `hasta`). Se rehace al cambiar objetos o rasgos.
+     */
+    tierlist: {
+      medida: '3 de diciembre de 2026',
+      objetos: [
+        { tier: 'S', desde: 12, items: [['porras', 20.0], ['pure', 17.0], ['pizza', 14.6]] },
+        { tier: 'A', desde: 8, items: [['masaje', 11.6], ['bidon', 10.5], ['bolsaVomito', 10.4], ['gato', 10.3], ['camara', 9.5], ['baches', 9.4],
+          ['silla', 9.1], ['paconi', 8.8], ['bocata', 8.7], ['navegador', 8.5], ['rueda', 8.3]] },
+        { tier: 'B', desde: 5, items: [['herramientas', 7.5], ['nevera', 7.0], ['antifaz', 6.9], ['spotify', 6.5], ['detector', 6.4], ['ventilador', 6.1],
+          ['escaner', 6.0], ['calcetines', 5.7], ['linterna', 5.5], ['bufanda', 5.2], ['rosario', 5.1]] },
+        { tier: 'C', desde: 2, items: [['alfombrillas', 4.3], ['datafono', 4.1], ['perrito', 3.4], ['funda', 2.9], ['chicles', 2.7], ['termo', 2.2],
+          ['cargador', 2.2], ['botiquin', 2.2], ['manometro', 2.1], ['callejero', 2.1], ['panuelos', 2.1]] },
+        { tier: 'D', desde: null, items: [['gps', 1.3], ['gafas', 1.1], ['caramelos', 0.6], ['vitaminas', 0.6], ['bizum', 0.5], ['espejo', 0.5],
+          ['cojin', 0.1], ['ambientador', -0.7], ['leds', -1.6]] }
+      ],
+      cualidades: [
+        { tier: 'S', desde: 11, items: [['cuidadoso', 15.2], ['ojoAvizor', 11.8], ['siestaExpres', 11.5]] },
+        { tier: 'A', desde: 8, items: [['pulcro', 10.1], ['conoceCiudad', 9.8], ['deHierro', 9.0], ['simpatico', 8.7]] },
+        { tier: 'B', desde: 5, items: [['anfibio', 7.0], ['urraca', 6.4], ['honrado', 5.4], ['madrugador', 5.0]] },
+        { tier: 'C', desde: null, items: [['buho', 4.2], ['incansable', 1.6]] }
+      ],
+      defectos: [
+        { tier: 'Muy malos', hasta: -12, items: [['manazas', -16.5], ['despistado', -15.8]] },
+        { tier: 'Malos', hasta: -8, items: [['antipatico', -10.1], ['remolon', -9.8], ['guarro', -9.4], ['enfermizo', -9.1], ['lento', -8.8]] },
+        { tier: 'Molestos', hasta: -5, items: [['dormilon', -6.8], ['trasnochador', -6.6], ['aprovechado', -6.4], ['blandengue', -5.8]] },
+        { tier: 'Leves', hasta: null, items: [['desastre', -4.9], ['azucarillo', -3.3]] }
+      ]
+    },
+
     combustible: {
       precioLitro: 1.55,           // Dato de Iván: precio medio del litro.
       // PROVISIONAL (estimación de Claude, 24-11-2026, sin fuente): precio

@@ -585,6 +585,7 @@
     });
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && ui.chatAbierto) abrirChat(false);
+      if (ev.key === 'Escape' && ui.tierlistAbierta) { ui.tierlistAbierta = false; opciones.redibujar(); }
     });
 
     main.addEventListener('click', function (ev) {
@@ -720,6 +721,17 @@
       if (nodo) {
         ui.nodoAbierto = nodo.dataset.nodo;
         ui.enfocarMejora = true;
+        opciones.redibujar();
+        return;
+      }
+      // La tierlist del Almacén (Iván, 03-12-2026).
+      if (ev.target.closest('[data-abrir-tierlist]')) {
+        ui.tierlistAbierta = true;
+        opciones.redibujar();
+        return;
+      }
+      if (ev.target.closest('[data-cerrar-tierlist]')) {
+        ui.tierlistAbierta = false;
         opciones.redibujar();
         return;
       }

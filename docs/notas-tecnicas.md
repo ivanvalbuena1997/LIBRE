@@ -188,6 +188,12 @@ nombra sin decir en qué archivo están: búscalas con grep.
   (`config.conductores.finiquito`). Sin dinero no se puede; va a la caja
   como incidencia «Finiquitos» y sus objetos vuelven al almacén (o a la
   bandeja si no caben). La interfaz siempre pide confirmación.
+- Tierlist del Almacén (Iván, 03-12-2026; `ui-almacen.js`):
+  `htmlHojaTierlist()` con `config.tierlist` (`[id, valor]` por tier;
+  `desde` en objetos y cualidades, `hasta` en defectos; null el último).
+  Abierta en `ui.tierlistAbierta` (`data-abrir-tierlist`,
+  `data-cerrar-tierlist`, Escape). Una prueba comprueba que salen todos
+  los objetos (menos el Mapa del Metro y los Colines) y todos los rasgos.
 - Filtros del Almacén (Iván, 26-11-2026; `ui-almacen.js`): `ui.filtroCategoria`
   y `ui.filtroStat`, guardados en `localStorage` (`libre-filtro-almacen`),
   aparte de la partida. `statsQueMejora(o)` traduce los efectos a la stat

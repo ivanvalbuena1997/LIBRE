@@ -254,17 +254,64 @@
     return htmlBandeja(estado) + (todos.length ? htmlFiltros(estado) : '') + cuerpo + htmlPanelInventario(estado) + htmlCombinarSolo(estado);
   }
 
+  /*
+   * Tierlist (Iván, 03-12-2026): una hoja desde el título del Almacén con
+   * los objetos, las cualidades y los defectos por tiers
+   * (config.tierlist, medido con el bot). Nombres y rarezas, de la config.
+   */
+  ui.tierlistAbierta = false;
+  function notaTier(v) {
+    const t = (v > 0 ? '+' : v < 0 ? '−' : '') + ui.factor(Math.abs(v)) + ' %';
+    return '<span class="tier-nota ' + (v < 0 ? 'tier-nota--mal' : '') + '">' + t + '</span>';
+  }
+  function rangoTier(filas, i, campo) {
+    const f = filas[i];
+    const pct = function (n) { return (n < 0 ? '−' : '') + ui.factor(Math.abs(n)) + ' %'; };
+    if (campo === 'desde') {
+      if (f.desde === null) return 'menos de ' + pct(filas[i - 1].desde);
+      return i === 0 ? pct(f.desde) + ' o más' : pct(f.desde) + '–' + pct(filas[i - 1].desde);
+    }
+    if (f.hasta === null) return 'menos de ' + pct(filas[i - 1].hasta);
+    return i === 0 ? pct(f.hasta) + ' o peor' : pct(filas[i - 1].hasta).replace(' %', '') + ' a ' + pct(f.hasta);
+  }
+  function htmlTiers(filas, campo, clase, chip) {
+    return '<ol class="tier-lista">' + filas.map(function (f, i) {
+      return '<li class="tier-fila"><span class="tier-etiqueta ' + clase + '-' + i + '"><strong>' + ui.esc(f.tier) + '</strong>' +
+        '<small>' + rangoTier(filas, i, campo) + '</small></span><span class="tier-items">' + f.items.map(chip).join('') + '</span></li>';
+    }).join('') + '</ol>';
+  }
+  function htmlHojaTierlist() {
+    if (!ui.tierlistAbierta) return '';
+    const t = Libre.config.tierlist;
+    const chipObjeto = function (x) {
+      const o = Libre.sim.buscarObjeto(x[0]);
+      return '<span class="tier-chip">' + ui.etiquetaCategoria(o.categoria, true) + '<span>' + ui.esc(o.nombre) + '</span>' + notaTier(x[1]) + '</span>';
+    };
+    const chipRasgo = function (x) {
+      return '<span class="tier-chip"><span>' + ui.esc(Libre.sim.buscarRasgo(x[0]).nombre) + '</span>' + notaTier(x[1]) + '</span>';
+    };
+    return '<div class="hoja-fondo" data-cerrar-tierlist></div>' +
+      '<div class="hoja hoja-tierlist" role="dialog" aria-modal="true" aria-labelledby="tierlist-titulo">' +
+      '<span class="hoja-asa" aria-hidden="true"></span>' +
+      '<div class="hoja-cabecera"><h3 id="tierlist-titulo">Tierlist</h3>' + ui.botonCerrarHoja('data-cerrar-tierlist', 'Cerrar la tierlist') + '</div>' +
+      '<p class="tier-intro">Lo que cada objeto y cada rasgo suma o resta a lo que deja un conductor B de nivel 5, de media entre el principio, la mitad y el final de la partida. Medido el ' + ui.esc(t.medida) + '.</p>' +
+      '<h4 class="tier-titulo">Objetos</h4>' + htmlTiers(t.objetos, 'desde', 'tier', chipObjeto) +
+      '<h4 class="tier-titulo">Cualidades</h4>' + htmlTiers(t.cualidades, 'desde', 'tier', chipRasgo) +
+      '<h4 class="tier-titulo">Defectos</h4>' + htmlTiers(t.defectos, 'hasta', 'tier-defecto', chipRasgo) + '</div>';
+  }
+
   /* «Libra los lunes · fin de semana: días impares» (según letra y paridad). */
 
   const seccionAlmacen = {
     id: 'sec-almacen',
-    firma: function (estado) { return ui.firmaFlota(estado) + '|' + ui.filtroCategoria + '|' + ui.filtroStat + '|' + estado.ajustes.combinarHasta; },
+    firma: function (estado) { return ui.firmaFlota(estado) + '|' + ui.filtroCategoria + '|' + ui.filtroStat + '|' + estado.ajustes.combinarHasta + '|' + ui.tierlistAbierta; },
     html: function (estado) {
       return '<div class="pantalla-titulo"><h2 class="ui-titulo ui-titulo--pantalla">Almacén</h2>' +
         // Lo que vale todo lo guardado (venta de almacén y bandeja).
         '<span class="almacen-valor" title="Lo que te darían si lo vendieras todo">Vale ' + ui.euros(Libre.sim.valorAlmacen(estado)) + '</span>' +
         '<span>Objetos ' + Libre.sim.objetosEnAlmacen(estado) + ' de ' + Libre.sim.capacidadAlmacen(estado) + '</span></div>' +
-        htmlInventario(estado);
+        '<button type="button" class="ui-boton ui-boton--secundario ui-boton--ancho tier-abrir" data-abrir-tierlist>Tierlist de objetos y rasgos</button>' +
+        htmlInventario(estado) + htmlHojaTierlist();
     }
   };
 

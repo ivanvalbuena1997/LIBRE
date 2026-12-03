@@ -1602,6 +1602,16 @@ prueba('A las 7:00 se cobran enteras las carreras con el cliente a bordo', funct
   assert.ok(cobradas >= 1, 'alguna noche se cobra una carrera justo al cierre');
 });
 
+prueba('Tierlist: cada objeto y cada rasgo, una vez (menos el Mapa del Metro y los Colines)', function () {
+  const t = config.tierlist;
+  const ids = function (filas) { return [].concat.apply([], filas.map(function (f) { return f.items.map(function (x) { return x[0]; }); })); };
+  const objetos = ids(t.objetos), rasgos = ids(t.cualidades).concat(ids(t.defectos));
+  const esperados = config.objetos.lista.map(function (o) { return o.id; }).filter(function (id) { return id !== 'mapaMetro' && id !== 'colines'; });
+  assert.deepStrictEqual(objetos.slice().sort(), esperados.slice().sort());
+  const todosRasgos = config.conductores.cualidades.concat(config.conductores.defectos).map(function (r) { return r.id; });
+  assert.deepStrictEqual(rasgos.slice().sort(), todosRasgos.slice().sort());
+});
+
 prueba('Asesoría laboral: despedir sale gratis (Iván, 02-12-2026)', function () {
   const e = flotaDe(1);
   e.dinero = 1e6;
