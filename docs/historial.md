@@ -273,3 +273,5 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 216. En el Almacén, «Equipo de la flota»: un desplegable con todos tus conductores y lo que lleva cada uno, con el color de su rareza. Toca un objeto para quitarlo o un hueco libre para equipar, sin ir ficha por ficha.
 217. Arreglado: sin dinero para contratar, no se podía poner en un turno libre a un conductor de la reserva (el hueco se quedaba desactivado). Ahora se ve atenuado, pero acepta al conductor.
 218. La racha se lee ahora en el taxímetro como «RACHA +4 %» en vez de «RACHA ×1,04».
+219. Racha larga, renovada: además de durar más (13, 16 o 20 carreras seguidas), cada carrera de la racha suma más (+1,5, +2 o +2,5 %), hasta un +48,5 % en el nivel III. Y en el taxímetro sale con decimales cuando hace falta («RACHA +2,5 %»).
+220. Tu personaje gana 5 puntos de experiencia por cada carrera tuya (antes 4).

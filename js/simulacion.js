@@ -315,7 +315,7 @@
       cuotaEmisora: false, dejarVolante: false, gestionZonas: false, incognito: false,
       propinaProb: 0, propinaImporte: 1, averiaDias: 1, averiaCoste: 1,
       monedasMin: 0, monedasMax: 0, almacen: 0, baja: 1, pinchazo: 1, porcentajeConductor: 1,
-      pesosCandidatos: null, publicidad: 0, pinchazoHoras: 0, pinchazoCoste: 1, precioCoche: 1, tasaSociedad: 1, rebuscar: false, finiquito: 1, experiencia: 1, cansancio: 1, descanso: 1, rachaMaximo: 0, rachaReaccion: 0
+      pesosCandidatos: null, publicidad: 0, pinchazoHoras: 0, pinchazoCoste: 1, precioCoche: 1, tasaSociedad: 1, rebuscar: false, finiquito: 1, experiencia: 1, cansancio: 1, descanso: 1, rachaReaccion: 0
     };
     cfg().mejoras.forEach(function (mejora) {
       const nivel = nivelMejora(estado, mejora.id);
@@ -353,7 +353,6 @@
       if (e.finiquito !== undefined) m.finiquito *= e.finiquito;
       if (e.experiencia) m.experiencia *= e.experiencia;
       if (e.descanso) m.descanso *= e.descanso;
-      if (e.rachaMaximo) m.rachaMaximo += e.rachaMaximo;
       if (e.rachaReaccion) m.rachaReaccion += e.rachaReaccion;
     });
     return m;
@@ -2567,7 +2566,7 @@
   function modificadoresPersonaje(estado) {
     const m = {
       racha: false, incognitoTu: false, cocheNuevo: false, candidatosMinimo: null,
-      rachaMaximo: 0, rachaReaccion: 0, dineroInicial: 0,
+      rachaPaso: null, rachaCarreras: null, rachaReaccion: 0, dineroInicial: 0,
       cansancio: 1, espera: 1, experiencia: 1, gamas: []
     };
     cfg().personaje.mejoras.forEach(function (mej) {
@@ -2577,7 +2576,8 @@
       Object.keys(e).forEach(function (k) {
         if (k === 'gama') m.gamas.push(e.gama);
         else if (typeof e[k] === 'boolean' || typeof e[k] === 'string') m[k] = e[k];
-        else if (k === 'rachaMaximo' || k === 'rachaReaccion' || k === 'dineroInicial') m[k] += e[k];
+        else if (k === 'rachaReaccion' || k === 'dineroInicial') m[k] += e[k];
+        else if (k === 'rachaPaso' || k === 'rachaCarreras') m[k] = e[k];
         else m[k] *= e[k];
       });
     });
@@ -3662,7 +3662,7 @@
     const r = encadenarRacha(estado);
     estado.jugador.carrera.importe *= 1 + r.bono;
     estado.jugador.carrera.racha = r.n;
-    return exito(r.alMaximo ? '¡Racha máxima! Cada carrera cobra un ' + Math.round(r.bono * 100) + ' % más mientras no pares.' : '');
+    return exito(r.alMaximo ? '¡Racha máxima! Cada carrera cobra un ' + String(Math.round(r.bono * 1000) / 10).replace('.', ',') + ' % más mientras no pares.' : '');
   }
 
   /*
@@ -3672,8 +3672,12 @@
    * mientras llevas cliente). Sin la mejora Racha de tu personaje, siempre 0.
    */
   function topeRacha(estado) {
-    const r = cfg().racha;
-    return Math.round((r.maximo + modificadores(estado).rachaMaximo + modificadoresPersonaje(estado).rachaMaximo) / r.porCarrera);
+    return modificadoresPersonaje(estado).rachaCarreras || cfg().racha.carreras;
+  }
+  /* Lo que cobra de más la carrera n de la racha: la primera, `primera`; cada una más, el paso (Iván, 03-12-2026). */
+  function bonoRacha(estado, n) {
+    if (!(n > 0)) return 0;
+    return cfg().racha.primera + (n - 1) * (modificadoresPersonaje(estado).rachaPaso || cfg().racha.paso);
   }
   function rachaViva(estado) {
     const r = estado.jugador.racha;
@@ -3685,7 +3689,7 @@
     const antes = rachaViva(estado) ? estado.jugador.racha.n : -1;
     const n = Math.min(antes + 1, topeRacha(estado));
     estado.jugador.racha = { n, turno: claveTurnoCansancio(estado.reloj.minutos), hasta: null };
-    return { n, bono: n * cfg().racha.porCarrera, alMaximo: n === topeRacha(estado) && antes === n - 1 };
+    return { n, bono: bonoRacha(estado, n), alMaximo: n === topeRacha(estado) && antes === n - 1 };
   }
   /* Al cobrar: tienes segundosVentana() reales para buscar la siguiente. */
   function abrirVentanaRacha(estado) {
@@ -3714,7 +3718,7 @@
     const maximo = topeRacha(estado);
     const ventana = viva && r.hasta !== null && r.hasta > r.desde
       ? Math.max(0, (r.hasta - estado.reloj.minutos) / (r.hasta - r.desde)) : null;
-    return { n, bono: n * cfg().racha.porCarrera, maximo, nivel: maximo ? n / maximo : 0, ventana,
+    return { n, bono: bonoRacha(estado, n), maximo, nivel: maximo ? n / maximo : 0, ventana,
       disponible: modificadoresPersonaje(estado).racha };
   }
 

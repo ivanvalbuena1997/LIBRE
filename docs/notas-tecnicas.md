@@ -650,10 +650,14 @@ nombra sin decir en qué archivo están: búscalas con grep.
   según n / tope, en minutos
   de juego) o la corta si toca descansar; el pesetas la corta. Al cambiar
   de turno (`claveTurnoCansancio`) se pierde sola. Para mejoras y objetos
-  del personaje: `rachaMaximo` y `rachaReaccion` en `modificadores()`.
+  del personaje: `rachaReaccion` en `modificadores()`. Desde el 03-12-2026
+  (Iván): `bonoRacha(estado, n)` = `racha.primera` + (n − 1) × paso (el
+  `rachaPaso` del nivel de Racha larga o `racha.paso`), con tope
+  `rachaCarreras` o `racha.carreras` (`topeRacha()`); antes `porCarrera` × n
+  hasta `maximo` + `rachaMaximo`.
   Desde el 24-11-2026 la da la mejora del personaje `racha`
-  (`modificadoresPersonaje().racha`); `rachaLarga` y `reflejos` suman a
-  `rachaMaximo` y `rachaReaccion`; las dos piden también `fondoFisico`
+  (`modificadoresPersonaje().racha`); `rachaLarga` fija `rachaPaso` y `rachaCarreras` y `reflejos` suma a
+  `rachaReaccion`; las dos piden también `fondoFisico`
   (`requiere` puede ser una lista en las mejoras del personaje) y cada
   nivel de Racha larga pide su nivel de Fondo físico (`requiere: { id:
   nivel }` en el nivel, lo mira `faltaParaMejoraPersonaje()`). En el taxímetro, delante
@@ -665,7 +669,7 @@ nombra sin decir en qué archivo están: búscalas con grep.
   versión del guardado (campo nuevo opcional).
 - Tu personaje (Iván, 24-11-2026; idea 12; versión 33 del guardado):
   `estado.personaje = { xp }`. `ganarExperienciaPersonaje(estado, resumen,
-  puntos)` suma `config.personaje.experiencia` (tuCarrera 4 en
+  puntos)` suma `config.personaje.experiencia` (tuCarrera 5, antes 4, en
   `terminarCarrera()`, carreraConductor 1 en `terminarCarreraConductor()`,
   legendarioVendido 25 en `venderObjeto()`; 1 hasta el 26-11-2026) y, al subir, deja el evento
   'nivelPersonaje' (aviso y sonido 'nivel'). `nivelPersonaje()` (solo

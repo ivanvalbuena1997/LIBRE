@@ -985,6 +985,14 @@
         {
           "n": 218,
           "texto": "La racha se lee ahora en el taxímetro como «RACHA +4 %» en vez de «RACHA ×1,04»."
+        },
+        {
+          "n": 219,
+          "texto": "Racha larga, renovada: además de durar más (13, 16 o 20 carreras seguidas), cada carrera de la racha suma más (+1,5, +2 o +2,5 %), hasta un +48,5 % en el nivel III. Y en el taxímetro sale con decimales cuando hace falta («RACHA +2,5 %»)."
+        },
+        {
+          "n": 220,
+          "texto": "Tu personaje gana 5 puntos de experiencia por cada carrera tuya (antes 4)."
         }
       ]
     }

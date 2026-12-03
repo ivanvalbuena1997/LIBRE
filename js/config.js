@@ -486,7 +486,7 @@
     /*
      * Racha (idea 21, Iván 23-11-2026): cada carrera tuya que encadenas
      * (buscas la siguiente a tiempo tras cobrar: ver reaccion)
-     * cobra porCarrera más, hasta maximo. Se corta al despistarte, al
+     * cobra más (ver racha: primera, paso y carreras). Se corta al despistarte, al
      * descansar, al acabar el turno o si te pilla el pesetas. Desde el
      * 24-11-2026 es una mejora de tu personaje (personaje.mejoras: Racha,
      * Racha larga y Reflejos de taxista).
@@ -504,7 +504,8 @@
      * nivelPrestigio para reiniciar (pasos siguientes).
      */
     personaje: {
-      experiencia: { tuCarrera: 4, carreraConductor: 1, legendarioVendido: 25 },   // legendario: 25 desde el 26-11-2026 (Iván)
+      // legendario: 25 desde el 26-11-2026; tuCarrera: 5 desde el 03-12-2026 (antes 4) (Iván)
+      experiencia: { tuCarrera: 5, carreraConductor: 1, legendarioVendido: 25 },
       niveles: { base: 1000, factor: 1.6 },
       nivelPrestigio: 3,
       // Puntos de prestigio (Iván, 24-11-2026, tras medir con el bot): el
@@ -550,7 +551,8 @@
        *   requiere  otra mejora del personaje, o una lista (basta su nivel 1);
        *             un nivel puede pedir además { id: nivel } (su requiere)
        *   efecto    racha / incognitoTu: sí o no
-       *             rachaMaximo, rachaReaccion (s), dineroInicial (€): se suman
+       *             rachaReaccion (s), dineroInicial (€): se suman
+       *             rachaPaso, rachaCarreras: los de la racha (ver config.racha), el del nivel
        *             cansancio, espera, experiencia: multiplican (solo tú)
        *             cocheNuevo: tu primer coche, a 0 km
        *             candidatosMinimo: categoría mínima de los primeros candidatos
@@ -563,13 +565,14 @@
         // Racha larga y Reflejos piden también Fondo físico (Iván,
         // 25-11-2026): sin él, el descanso corta la racha antes del +10 %.
         { id: 'rachaLarga', nombre: 'Racha larga', grupo: 'volante', requiere: ['racha', 'fondoFisico'],
-          descripcion: 'Sube el tope de la racha.',
+          descripcion: 'La racha dura más y cada carrera suma más.',
           // Cada nivel pide un nivel más de Fondo físico (Iván, 25-11-2026):
           // sin aguantar más carreras seguidas, el tope más alto no se alcanza.
           niveles: [
-            { coste: 6, descripcion: 'La racha llega hasta +15 % (de serie, +10 %).', efecto: { rachaMaximo: 0.05 }, requiere: { fondoFisico: 1 } },
-            { coste: 12, descripcion: 'La racha llega hasta +20 %.', efecto: { rachaMaximo: 0.10 }, requiere: { fondoFisico: 2 } },
-            { coste: 18, descripcion: 'La racha llega hasta +25 %.', efecto: { rachaMaximo: 0.15 }, requiere: { fondoFisico: 3 } }
+            // Iván, 03-12-2026: paso y tope (antes, solo +15/+20/+25 % de tope).
+            { coste: 6, descripcion: 'Hasta 13 carreras seguidas, y desde la segunda cada una suma un 1,5 % (hasta +19 %).', efecto: { rachaPaso: 0.015, rachaCarreras: 13 }, requiere: { fondoFisico: 1 } },
+            { coste: 12, descripcion: 'Hasta 16 carreras seguidas, y desde la segunda cada una suma un 2 % (hasta +31 %).', efecto: { rachaPaso: 0.02, rachaCarreras: 16 }, requiere: { fondoFisico: 2 } },
+            { coste: 18, descripcion: 'Hasta 20 carreras seguidas, y desde la segunda cada una suma un 2,5 % (hasta +48,5 %).', efecto: { rachaPaso: 0.025, rachaCarreras: 20 }, requiere: { fondoFisico: 3 } }
           ] },
         { id: 'reflejos', nombre: 'Reflejos de taxista', grupo: 'volante', requiere: ['racha', 'fondoFisico'],
           descripcion: 'Más tiempo para encadenar la siguiente carrera.',
@@ -625,7 +628,11 @@
           niveles: [{ coste: 24, efecto: { gama: 'mercedes' } }] }
       ]
     },
-    racha: { porCarrera: 0.01, maximo: 0.10, reaccion: { inicial: 1, final: 0.5 } },
+    // Iván, 03-12-2026: la primera carrera encadenada suma `primera` y cada
+    // una más, `paso`, hasta `carreras` encadenadas (+10 % de serie). Racha
+    // larga cambia el paso y el tope (personaje.mejoras). Antes, porCarrera
+    // 0,01 y maximo 0,10, y Racha larga solo subía el tope.
+    racha: { primera: 0.01, paso: 0.01, carreras: 10, reaccion: { inicial: 1, final: 0.5 } },
 
     cansancio: {
       maximo: 100,

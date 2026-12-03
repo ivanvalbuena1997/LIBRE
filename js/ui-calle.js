@@ -199,7 +199,7 @@
         // (Iván, 03-12-2026: antes «×1,05»).
         const racha = Libre.sim.rachaActual(estado);
         // Delante, para que si no cabe se corte lo otro (móviles estrechos).
-        const textoRacha = racha.n > 0 ? 'RACHA +' + Math.round(racha.bono * 100) + ' % · ' : '';
+        const textoRacha = racha.n > 0 ? 'RACHA +' + ui.factor(Math.round(racha.bono * 1000) / 10) + ' % · ' : '';
         pintarDisplay(conPasajero ? enCurso : 0,
           textoRacha + (conPasajero ? 'IMPORTE' : ultima ? 'ÚLTIMA ' + ui.euros(ultima.importe) : 'IMPORTE'),
           estadoTexto, conPasajero ? 'ocupado' : 'libre', chipTarifa(conPasajero ? carrera.tarifa : info.tarifa));

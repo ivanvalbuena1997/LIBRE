@@ -1866,8 +1866,15 @@ prueba('racha: encadenar carreras sube el importe un 1 % cada una, hasta +10 %, 
   assert.strictEqual(primera.racha, 0, 'la primera no lleva racha');
   let ultima = primera;
   for (let i = 1; i <= 12; i++) ultima = hacerCarrera(0.2);
-  assert.strictEqual(ultima.racha, Math.round(r.maximo / r.porCarrera), 'tope en +10 %');
-  cerca(sim.rachaActual(e).bono, r.maximo, 1e-9);
+  assert.strictEqual(ultima.racha, r.carreras, 'tope en 10 carreras');
+  cerca(sim.rachaActual(e).bono, r.primera + (r.carreras - 1) * r.paso, 1e-9);
+  cerca(sim.rachaActual(e).bono, 0.10, 1e-9);
+  // Racha larga III (Iván, 03-12-2026): 20 carreras, +1 % la primera y +2,5 % cada una más (+48,5 %).
+  e.personaje.mejoras.rachaLarga = 3;
+  assert.strictEqual(sim.rachaActual(e).maximo, 20);
+  const rl = config.personaje.mejoras.find(function (m) { return m.id === 'rachaLarga'; }).niveles[2].efecto;
+  cerca(r.primera + 19 * rl.rachaPaso, 0.485, 1e-9);
+  delete e.personaje.mejoras.rachaLarga;
   // La ventana se estrecha: 1 s al empezar, 0,5 s en el tope.
   cerca(sim.segundosVentana(e, 0), r.reaccion.inicial, 1e-9);
   cerca(sim.segundosVentana(e, 10), r.reaccion.final, 1e-9);
@@ -2549,11 +2556,11 @@ prueba('personaje: mejoras por puntos (300 en total), requisitos y efectos', fun
   assert.ok(/máximo/.test(sim.faltaParaMejoraPersonaje(e, 'racha')));
   assert.strictEqual(sim.costeMejoraPersonaje(e, 'racha'), null);
   assert.strictEqual(sim.costeMejoraPersonaje(e, 'fondoFisico'), 12, 'ya tiene el nivel 1: el 2 cuesta 12');
-  // Racha larga III: tope +25 %; Reflejos II: +0,3 s de ventana.
+  // Racha larga III: tope de 20 carreras (+48,5 %; Iván, 03-12-2026); Reflejos II: +0,3 s de ventana.
   const antes = sim.segundosVentana(e, 0);
   e.personaje.mejoras.rachaLarga = 3;
   e.personaje.mejoras.reflejos = 2;
-  assert.strictEqual(sim.rachaActual(e).maximo, 25);
+  assert.strictEqual(sim.rachaActual(e).maximo, 20);
   cerca(sim.segundosVentana(e, 0), antes + 0.3, 1e-9);
   // Callejero II: tu espera, un 20 % menos; Veterano I: +25 % de experiencia.
   e.personaje.mejoras.callejero = 2;
