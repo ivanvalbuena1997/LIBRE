@@ -34,11 +34,9 @@ prestigio de la etapa 3.
   se sube directamente a `main` (Iván lo pide así). Al hacer push, GitHub
   avisa de que el repositorio se movió a `https://github.com/ivanvalbuena1997/LIBRE.git`;
   el push funciona igual.
-- **Publicado:** en GitHub Pages, tal cual, sin compilar (lo dicen
-  `CLAUDE.md` y `DISENO.md`). **La dirección exacta no está comprobada**
-  desde esta sesión (el proxy no deja consultar la configuración de Pages);
-  lo normal sería `https://ivanvalbuena1997.github.io/libre/`, pero
-  confírmalo con Iván.
+- **Publicado:** en GitHub Pages, tal cual, sin compilar:
+  **https://ivanvalbuena1997.github.io/libre/** (confirmado por Iván,
+  03-12-2026). Cada push a `main` lo actualiza.
 - **Para jugar en local:** abrir `index.html` con doble clic (sin servidor).
 - **Fuera de git:** `libre-rework/` (referencia del sistema visual) no está
   en el repositorio.
