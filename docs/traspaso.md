@@ -32,10 +32,11 @@ prestigio de la etapa 3.
 
 - **Código:** GitHub, `ivanvalbuena1997/libre`, rama **`main`**. Se trabaja y
   se sube directamente a `main` (Iván lo pide así). Al hacer push, GitHub
-  avisa de que el repositorio se movió a `https://github.com/ivanvalbuena1997/LIBRE.git`;
+  avisa de que el repositorio se movió a `https://github.com/ivanvalbuena1997/LIBRE.git`
+  (el nombre de verdad va en mayúsculas, como la dirección publicada);
   el push funciona igual.
 - **Publicado:** en GitHub Pages, tal cual, sin compilar:
-  **https://ivanvalbuena1997.github.io/libre/** (confirmado por Iván,
+  **https://ivanvalbuena1997.github.io/LIBRE/** (confirmado por Iván,
   03-12-2026). Cada push a `main` lo actualiza.
 - **Para jugar en local:** abrir `index.html` con doble clic (sin servidor).
 - **Fuera de git:** `libre-rework/` (referencia del sistema visual) no está
