@@ -172,16 +172,21 @@ prestigio de la etapa 3.
 
 ## 8. Pendiente y abierto
 
-- **Ventilador de pinza:** sigue sin rendir (bajar el cansancio no da
-  carreras); propuesto que acorte también los descansos.
-- **Racha:** con 0,7 s de reacción hace falta Reflejos de taxista;
-  propuesto que la ventana no baje de 0,6 s (sin medir).
-- **Incansable** está descompensado con Blandengue; **Búho y Madrugador**
-  siguen por debajo de sus opuestos (se dejaron así).
-- **Mejoras lentas que se quedaron como están:** Parada en IFEMA y Tarjeta
-  VIP.
-- **Sin medir:** cuánto acelera el prestigio la Reunión de los lunes
-  (`tests/prestigio.js`).
+Descartado por Iván (04-12-2026): no se van a hacer, no proponerlos otra vez.
+
+- ~~**Ventilador de pinza:** sigue sin rendir (bajar el cansancio no da
+  carreras); propuesto que acorte también los descansos.~~
+- ~~**Racha:** con 0,7 s de reacción hace falta Reflejos de taxista;
+  propuesto que la ventana no baje de 0,6 s (sin medir).~~
+- ~~**Incansable** está descompensado con Blandengue; **Búho y Madrugador**
+  siguen por debajo de sus opuestos (se dejaron así).~~
+- ~~**Mejoras lentas que se quedaron como están:** Parada en IFEMA y Tarjeta
+  VIP.~~
+- ~~**Sin medir:** cuánto acelera el prestigio la Reunión de los lunes
+  (`tests/prestigio.js`).~~
+
+Sigue abierto:
+
 - **Ideas de Iván** en `docs/ideas-futuras.md`: no se empiezan sin hablarlo.
 
 ## 9. Para empezar en un chat nuevo
