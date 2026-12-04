@@ -278,3 +278,7 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 221. Nueva mejora, «Reunión de los lunes» (12.000 €, Taller y seguros): cada carrera de tus conductores te da el doble de experiencia. Sustituye al Seguro a todo riesgo, que apenas se notaba; si lo tenías, ya tienes la Reunión.
 222. Nueva mejora, «Un contrato diferente» (70.000 €, la última de Vehículo): al cerrar la caja te pagan 0,10 € por cada km que han hecho tus conductores. Sustituye al Diagnóstico por ordenador; si lo tenías, se te devuelven los 20.000 € que pagaste.
 223. Los Asientos ergonómicos en toda la flota bajan a 25.000 € (antes 60.000) y van justo después del Climatizador. La Radio-taxi 24 horas baja a 55.000 € (antes 65.000).
+
+## 4 de diciembre de 2026 · Ajustes
+
+224. El grupo de la flota se repite mucho menos: cada jornada salen 1 o 2 conversaciones (antes de 1 a 3), contando preguntas; un suceso frecuente (un cliente que no paga, una propina, un pinchazo…) da que hablar solo un 15 % de las veces, y ninguna conversación ni pregunta vuelve hasta pasadas 30 jornadas. Además, 85 conversaciones nuevas (8 por cada suceso frecuente y 20 de charla) y 3 preguntas: el regalo de cumpleaños, la siesta y el perro en el turno.

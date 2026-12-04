@@ -1671,11 +1671,16 @@
      */
     chat: {
       maxMensajes: 80,
-      porCierre: { min: 1, max: 3 },
-      // Iván, 03-12-2026: la misma conversación no vuelve a salir hasta
-      // pasadas estas jornadas (las de los sucesos son pocas y los sucesos,
-      // casi diarios: «el clásico» salía dos días seguidos). Equilibrio.
-      enfriamiento: 20,
+      // Iván, 04-12-2026: de 1 a 2 por jornada, todo incluido (sucesos,
+      // charla, preguntas y lo que sale al momento). Antes, de 1 a 3. Equilibrio.
+      porCierre: { min: 1, max: 2 },
+      // La misma conversación o pregunta no vuelve a salir hasta pasadas estas
+      // jornadas (Iván: 20 el 03-12-2026, 30 el 04-12-2026). Equilibrio.
+      enfriamiento: 30,
+      // Un suceso frecuente (impago, propina…) da conversación solo esta parte
+      // de las veces; los de sucesosSiempre, siempre (Iván, 04-12-2026). Equilibrio.
+      probSuceso: 0.15,
+      sucesosSiempre: ['llega:', 'licencia', 'cocheNuevo', 'nuevo', 'legendario', 'record', 'rotura', 'pesetas', 'danielaCuida', 'baja:paconi'],
       primero: {
         texto: 'Equipo: hoy hemos montado {empresa} S.L. El negocio va bien gracias a vosotros. ¡A por más carreras!',
         lineas: [['c1', '¡Enhorabuena, jefe!'], ['c2', '¿Eso significa subida de sueldo?']]
@@ -1699,7 +1704,8 @@
        *   c2 de noche, para cambiarlos).
        *   opciones: [{ texto (el botón y tu mensaje), resultados: [{ prob,
        *     respuesta: [[quién, texto]], dinero (+/−), xp (a c1), xpTodos,
-       *     baja (jornadas de c1), parado (minutos de c1), objeto (al
+       *     baja (jornadas de c1), parado (minutos de c1; motivo: lo que se
+       *     ve mientras, 'lavadero' si no se dice), objeto (al
        *     almacén), equipar (el que encontró, a c1), paga (€ más a la de
        *     Daniela), cambiarTurnos }] }]
        * Bajo la respuesta sale en pequeño lo que conlleva (dinero y experiencia).
@@ -1775,6 +1781,28 @@
             opciones: [
               { texto: 'Hecho, cambiadlo.', resultados: [{ respuesta: [['c1', '¡Gracias!'], ['c2', 'Por mí bien. 👍']], cambiarTurnos: true }] },
               { texto: 'Cada uno en su turno.', resultados: [{ respuesta: [['c1', 'Vale, jefe.']] }] }
+            ] },
+          // Iván, 04-12-2026: tres preguntas más.
+          { id: 'regaloCumple', lineas: [['c1', 'Jefe, es el cumpleaños de {c2}. ¿Ponemos algo entre todos para un regalo?']],
+            opciones: [
+              { texto: 'Pongo yo 50 €.', resultados: [{ respuesta: [['c2', '¿Una camiseta con mi cara? Me encanta. 😂']], dinero: -50, xpTodos: 50 }] },
+              { texto: 'Que pongan ellos.', resultados: [{ respuesta: [['c1', 'Vale. Le regalamos un ambientador de pino de parte de todos menos de ti.']] }] }
+            ] },
+          { id: 'siesta', lineas: [['c1', 'Jefe, ¿puedo echarme una siesta de 20 minutos en la parada? Llevo despierto desde las cuatro.']],
+            opciones: [
+              { texto: 'Duerme, que conduces mejor.', resultados: [
+                { prob: 0.8, respuesta: [['c1', 'Como nuevo. 😴']], parado: 20, motivo: 'siesta', xp: 100 },
+                { prob: 0.2, respuesta: [['c1', 'Jefe… me he dormido dos horas. Me ha despertado un guardia.']], parado: 120, motivo: 'siesta' }] },
+              { texto: 'Café y a seguir.', resultados: [
+                { prob: 0.7, respuesta: [['c1', 'Vale… ☕']] },
+                { prob: 0.3, respuesta: [['c1', 'Vale… ☕'], ['c1', 'Me he quedado dormido en un semáforo. Me voy a casa, jefe.']], baja: 1 }] }
+            ] },
+          { id: 'perroTurno', lineas: [['c1', 'Jefe, ¿puedo traerme al perro en el turno? Es muy tranquilo.']],
+            opciones: [
+              { texto: 'Tráelo, que alegra.', resultados: [
+                { prob: 0.7, respuesta: [['c1', 'Los clientes le dan más propina a él que a mí. 🐶']], dinero: 30 },
+                { prob: 0.3, respuesta: [['c1', 'Se ha comido el cinturón de atrás.']], dinero: -60 }] },
+              { texto: 'Ni hablar, que hay alérgicos.', resultados: [{ respuesta: [['c1', 'Vale… le diré que el jefe no le quiere. 🥺']] }] }
             ] }
         ]
       },
@@ -1814,6 +1842,72 @@
         { id: 'pesetas', cuando: 'pesetas', lineas: [['c1', 'Me ha pillado un pesetas trabajando en libranza. Una multa como un piano.'], ['c2', 'Ay…']] },
         { id: 'record', cuando: 'record', lineas: [['tu', 'Récord de caja hoy. ¡Sois unos máquinas! 🏆'], ['c1', '¿Eso es una subida de sueldo?'], ['tu', 'Es un «sois unos máquinas».']] },
         { id: 'negativo', cuando: 'negativo', lineas: [['c1', 'Jefe, ¿todo bien? Te veo serio.'], ['tu', 'Mañana remontamos.']] },
+        // Iván, 04-12-2026: hasta 8 por suceso frecuente (sin ÚNICOS), para que no se repitan.
+        { id: 'sinPagar6', cuando: 'sinPagar', lineas: [['c1', 'Uno se ha bajado en Sol diciendo que me pagaba por Bizum. Me ha dado un número de teléfono.'], ['c2', '¿Y?'], ['c1', 'Era el de una pizzería.']] },
+        { id: 'sinPagar7', cuando: 'sinPagar', lineas: [['c1', 'Carrera a Barajas, 40 €. En la T4 me dice que vuelve en cinco minutos con el cambio.'], ['c2', '¿Cuánto hace de eso?'], ['c1', 'Su avión ya habrá aterrizado.']] },
+        { id: 'sinPagar8', cuando: 'sinPagar', lineas: [['c1', 'Hoy se me ha ido uno sin pagar. Iba disfrazado de dinosaurio.'], ['c2', 'Pues ya sabes a quién buscar.'], ['c1', 'En Madrid hay más dinosaurios de los que crees.']] },
+        { id: 'sinPagar9', cuando: 'sinPagar', lineas: [['c1', 'Jefe, otro sin pagar. Me ha dicho que se lo cobrara a su abogado.'], ['tu', '¿Y te ha dado el número del abogado?'], ['c1', 'Me ha dado una servilleta con un dibujo.']] },
+        { id: 'propina6', cuando: 'propina', lineas: [['c1', 'Una pareja de recién casados me ha dado 20 € de propina y un trozo de tarta.'], ['c2', '¿Queda tarta?'], ['c1', 'Quedaba.']] },
+        { id: 'propina7', cuando: 'propina', lineas: [['c1', 'Le he dado conversación a un señor todo el trayecto. 15 € de propina.'], ['c2', 'Yo le doy conversación a todos y nada.'], ['c1', 'Es que tú hablas de fútbol.']] },
+        { id: 'propina8', cuando: 'propina', lineas: [['c1', 'Un cliente me ha pagado con un billete de 50 y me ha dicho que me quedara el cambio.'], ['c2', '¿La carrera cuánto era?'], ['c1', 'Siete euros. Hoy invito yo a los cafés.']] },
+        { id: 'objeto2', cuando: 'objeto', lineas: [['c1', 'Me han dejado un violín en el asiento de atrás. Ya se lo he devuelto al de la orquesta.'], ['c2', '¿Te ha tocado algo?'], ['c1', 'Me ha tocado la moral, que ha tardado dos horas en venir.']] },
+        { id: 'objeto3', cuando: 'objeto', lineas: [['c1', 'Hoy he devuelto unas llaves con un llavero de una tortilla de patatas.'], ['c2', 'Eso no se pierde. Eso se abandona.']] },
+        { id: 'objeto4', cuando: 'objeto', lineas: [['c1', 'Un niño se ha dejado su peluche. Su madre ha vuelto a por él en otro taxi.'], ['c2', 'Eso es amor de verdad. Y dos carreras.']] },
+        { id: 'objeto5', cuando: 'objeto', lineas: [['c1', 'Me han dejado una cartera con 300 €. Se la he llevado a su dueño a Chamberí.'], ['tu', 'Bien hecho, {c1}. Así se hacen las cosas en {empresa}.'], ['c1', 'Ya, pero qué bien me habrían venido.']] },
+        { id: 'objeto6', cuando: 'objeto', lineas: [['c1', 'Alguien se ha dejado un currículum en el coche. Ya se lo he devuelto.'], ['c2', '¿Le has dicho que aquí contratamos?'], ['c1', 'No sabe conducir. Lo pone en el currículum.']] },
+        { id: 'objeto7', cuando: 'objeto', lineas: [['c1', 'He devuelto un portátil a un chaval que iba a una entrevista. Me ha dicho que si le cogen me invita a cenar.'], ['c2', 'Ya te puedes ir olvidando de la cena.']] },
+        { id: 'nivel2', cuando: 'nivel', lineas: [['c1', 'Hoy he hecho {zona} sin mirar el GPS ni una vez.'], ['c2', 'Porque el GPS se te ha roto.']] },
+        { id: 'nivel3', cuando: 'nivel', lineas: [['c1', 'Ya sé qué semáforos de {zona} van en ola verde.'], ['c2', 'Compártelo con el grupo, egoísta.'], ['c1', 'Eso no se comparte. Se gana.']] },
+        { id: 'nivel4', cuando: 'nivel', lineas: [['c1', 'Jefe, ¿has visto mis números? Estoy hecho un taxista de los de antes.'], ['tu', 'Los he visto, {c1}. Sigue así.'], ['c1', 'Lo apunto como un sí.']] },
+        { id: 'nivel5', cuando: 'nivel', lineas: [['c1', 'Un cliente me ha preguntado cuántos años llevo de taxista. Le he dicho que veinte.'], ['c2', 'Si empezaste el mes pasado.'], ['c1', 'Pero conduzco como si fueran veinte.']] },
+        { id: 'nivel6', cuando: 'nivel', lineas: [['c1', 'Hoy me he sabido un atajo en {zona} que no conocía ni el cliente, y vivía allí.'], ['c2', 'Eso hay que celebrarlo con un bocadillo de calamares.']] },
+        { id: 'nivel7', cuando: 'nivel', lineas: [['c1', 'Ya distingo a un cliente que va a Barajas solo por cómo lleva la maleta.'], ['c2', 'Eso es un don.'], ['c1', 'Eso son muchas horas.']] },
+        { id: 'nivel8', cuando: 'nivel', lineas: [['c1', 'Hoy no me he equivocado ni una vez de calle.'], ['c2', 'Apunta la fecha, que no se repite.']] },
+        { id: 'vomito6', cuando: 'vomito', lineas: [['c1', 'Cliente de la boda. Ha aguantado hasta la última curva.'], ['c2', 'Casi lo consigue.'], ['c1', 'Casi.']] },
+        { id: 'vomito7', cuando: 'vomito', lineas: [['c1', 'Jefe, ¿la limpieza de la tapicería la paga la empresa?'], ['tu', 'La paga la empresa, {c1}. Ánimo.'], ['c1', 'El ánimo lo perdí a las tres de la mañana.']] },
+        { id: 'vomito8', cuando: 'vomito', lineas: [['c1', 'Consejo del día: si un cliente pide que bajes la ventanilla, bájala rápido.'], ['c2', 'Lección aprendida a la mala, ¿no?'], ['c1', 'A la peor.']] },
+        { id: 'pinchazo6', cuando: 'pinchazo', lineas: [['c1', 'Pinchazo en la Puerta del Sol. Me han hecho fotos los turistas.'], ['c2', 'Ya eres famoso en Instagram.']] },
+        { id: 'pinchazo7', cuando: 'pinchazo', lineas: [['c1', 'La rueda de repuesto también estaba pinchada.'], ['c2', 'Eso es tener mala suerte.'], ['c1', 'Eso es no revisarla nunca.']] },
+        { id: 'pinchazo8', cuando: 'pinchazo', lineas: [['c1', 'He pinchado al salir del taller de cambiar las ruedas.'], ['c2', 'Pide que te devuelvan el dinero.'], ['c1', 'Dicen que eso no lo cubre la garantía.']] },
+        { id: 'lluvia2', cuando: 'lluvia', lineas: [['c1', 'Cuatro gotas y la parada de Atocha está vacía. Ni un taxi libre.'], ['c2', 'Ni uno. Están todos con clientes.']] },
+        { id: 'lluvia3', cuando: 'lluvia', lineas: [['c1', 'Llueve. Hoy todo el mundo va a dos calles de su casa.'], ['c2', 'Y te dan las gracias como si les hubieras salvado la vida.']] },
+        { id: 'lluvia4', cuando: 'lluvia', lineas: [['c1', 'Un cliente se ha subido empapado y me ha pedido que pusiera la calefacción a tope.'], ['c2', '¿Y la has puesto?'], ['c1', 'Ahora el coche es una sauna.']] },
+        { id: 'lluvia5', cuando: 'lluvia', lineas: [['c1', 'Con la lluvia, los de {zona} conducen como si fuera la primera vez.'], ['c2', 'En Madrid llueve tan poco que se olvida.']] },
+        { id: 'lluvia6', cuando: 'lluvia', lineas: [['c1', 'Jefe, he hecho más carreras hoy que en toda la semana.'], ['tu', 'Pues que llueva más, {c1}.'], ['c1', 'Ya, pero los limpiaparabrisas no dan para más.']] },
+        { id: 'lluvia7', cuando: 'lluvia', lineas: [['c1', 'Un señor ha parado el taxi con un paraguas de golf. Casi me arranca el espejo.'], ['c2', 'Eso en mi pueblo es un arma.']] },
+        { id: 'lluvia8', cuando: 'lluvia', lineas: [['c1', 'Hoy los paraguas se quedan olvidados en el asiento de atrás. Ya llevo tres.'], ['c2', 'Pon un puesto en el Rastro.']] },
+        { id: 'tormenta2', cuando: 'tormenta', lineas: [['c1', 'Ha caído un rayo cerca de {zona}. Se ha ido la luz de media calle.'], ['c2', '¿Y tú qué has hecho?'], ['c1', 'Seguir. El taxímetro va con batería.']] },
+        { id: 'tormenta3', cuando: 'tormenta', lineas: [['c1', 'El agua llegaba por los tapacubos en el paso subterráneo.'], ['c2', 'Dime que no te has metido.'], ['c1', 'Me he metido. No lo vuelvo a hacer.']] },
+        { id: 'tormenta4', cuando: 'tormenta', lineas: [['c1', 'Los clientes se suben al taxi como si fuera un refugio antiaéreo.'], ['c2', 'Hoy lo es.']] },
+        { id: 'tormenta5', cuando: 'tormenta', lineas: [['c1', 'Jefe, con esta tormenta me paro un rato en una gasolinera.'], ['tu', 'Lo primero eres tú, {c1}. Espera a que amaine.'], ['c1', 'Gracias, jefe.']] },
+        { id: 'tormenta6', cuando: 'tormenta', lineas: [['c1', 'Granizo del tamaño de garbanzos en el techo del taxi. Parecía un concierto.'], ['c2', 'Mira mañana si te ha dejado abolladuras.']] },
+        { id: 'tormenta7', cuando: 'tormenta', lineas: [['c1', 'Con la tormenta, un cliente me ha dado 20 € solo por llevarle tres calles.'], ['c2', 'Ya sabemos qué deseo pedir cada mañana.']] },
+        { id: 'tormenta8', cuando: 'tormenta', lineas: [['c1', 'El limpiaparabrisas a tope y aun así no veía nada.'], ['c2', 'Para eso está el GPS.'], ['c1', 'El GPS tampoco veía nada.']] },
+        { id: 'averia5', cuando: 'averia', lineas: [['c1', 'Se ha encendido una luz en el salpicadero que no había visto nunca.'], ['c2', '¿De qué color?'], ['c1', 'Roja. Ahora estoy en el taller.']] },
+        { id: 'averia6', cuando: 'averia', lineas: [['c1', 'El mecánico me ha preguntado cuántos km tiene el coche. Le he dicho {km}.'], ['c2', '¿Y qué ha dicho?'], ['c1', 'Nada. Se ha santiguado.']] },
+        { id: 'averia7', cuando: 'averia', lineas: [['c1', 'Jefe, el coche se ha quedado parado en un cruce. Me han pitado hasta las palomas.'], ['tu', '¿Y el coche?'], ['c1', 'En el taller, que es donde vive ahora.']] },
+        { id: 'averia8', cuando: 'averia', lineas: [['c1', 'El de la grúa ya me conoce por mi nombre.'], ['c2', 'Mala señal.'], ['c1', 'Me ha preguntado por la familia.']] },
+        { id: 'cliente2', cuando: 'cliente', lineas: [['c1', 'Hoy me ha pasado algo con un cliente que no os vais a creer.'], ['c2', 'Cuenta.'], ['c1', 'Mañana. Todavía lo estoy procesando.']] },
+        { id: 'cliente3', cuando: 'cliente', lineas: [['c1', 'Jefe, gracias por lo del cliente de hoy. No sabía qué hacer.'], ['tu', 'Para eso estamos, {c1}.']] },
+        { id: 'cliente4', cuando: 'cliente', lineas: [['c1', 'Llevo años diciendo que en este oficio lo ves todo. Hoy he visto más.'], ['c2', '¿Más que el del pato en el asiento?'], ['c1', 'Más.']] },
+        { id: 'cliente5', cuando: 'cliente', lineas: [['c1', 'Hoy he tenido un cliente que daría para una película.'], ['c2', '¿De risa o de miedo?'], ['c1', 'Depende de la parte.']] },
+        { id: 'cliente6', cuando: 'cliente', lineas: [['c1', 'Apunto en mi libreta lo de hoy: cliente número uno del año.'], ['c2', '¿El mejor o el peor?'], ['c1', 'El más raro.']] },
+        { id: 'cliente7', cuando: 'cliente', lineas: [['c1', 'En casa no se creen lo que me ha pasado hoy con un cliente.'], ['c2', 'Aquí sí, que nos pasa a todos.']] },
+        { id: 'cliente8', cuando: 'cliente', lineas: [['c1', 'Cuando me jubile escribo un libro con lo de hoy.'], ['c2', 'Capítulo uno: el cliente de {zona}.']] },
+        { id: 'baja2', cuando: 'baja', lineas: [['c1', 'Jefe, me ha dado un tirón en la espalda. Me quedo en casa.'], ['tu', 'Recupérate, {c1}. Aquí te cubrimos.']] },
+        { id: 'baja3', cuando: 'baja', lineas: [['c1', 'Me ha pillado el virus que va por ahí. Mañana no puedo.'], ['c2', 'Mucha sopa y mucha manta.']] },
+        { id: 'baja4', cuando: 'baja', lineas: [['c1', 'Hoy no he podido ir, jefe. Me ha dado una gastroenteritis.'], ['c2', 'Demasiada información, {c1}.'], ['c1', 'Os la doy para que no os acerquéis.']] },
+        { id: 'baja5', cuando: 'baja', lineas: [['c1', 'El médico me ha dado unos días de reposo. Lo siento, jefe.'], ['tu', 'Nada de sentirlo. Ponte bien.']] },
+        { id: 'baja6', cuando: 'baja', lineas: [['c1', 'Tengo la voz de un camionero. No puedo ni decir «buenas noches».'], ['c2', 'Pues así descansan tus clientes.']] },
+        { id: 'baja7', cuando: 'baja', lineas: [['c1', 'Me he torcido el tobillo bajando del taxi. Ni con el embrague puedo.'], ['c2', 'Este coche es automático.'], ['c1', 'Ni con el freno, entonces.']] },
+        { id: 'baja8', cuando: 'baja', lineas: [['c1', 'Jefe, tengo a toda la familia con fiebre y ahora me toca a mí.'], ['tu', 'Cuídate, {c1}. El taxi te espera.']] },
+        { id: 'negativo2', cuando: 'negativo', lineas: [['c1', 'Jefe, hoy he visto la caja. ¿Hacemos un bote para el café?'], ['tu', 'Mañana se recupera, tranquilo.']] },
+        { id: 'negativo3', cuando: 'negativo', lineas: [['c1', 'Un día malo lo tiene cualquiera.'], ['c2', 'Dos ya es una racha.'], ['tu', 'Ni lo mencionéis.']] },
+        { id: 'negativo4', cuando: 'negativo', lineas: [['c1', 'Jefe, si hace falta, mañana echo una hora más.'], ['tu', 'Gracias, {c1}. No hará falta, pero se agradece.']] },
+        { id: 'negativo5', cuando: 'negativo', lineas: [['tu', 'Hoy hemos perdido dinero. Mañana, todos a {zona} temprano.'], ['c1', 'A sus órdenes.'], ['c2', 'Me llevo el termo de café.']] },
+        { id: 'negativo6', cuando: 'negativo', lineas: [['c1', '¿Hoy ha sido malo o me lo parece?'], ['tu', 'Ha sido malo. No te lo parece.'], ['c1', 'Vale. Mañana lo arreglo yo solo.']] },
+        { id: 'negativo7', cuando: 'negativo', lineas: [['c1', 'He hecho números con la calculadora del móvil y no me salen.'], ['c2', 'A mí tampoco, pero a mí nunca me salen.']] },
+        { id: 'negativo8', cuando: 'negativo', lineas: [['c1', 'Jefe, ánimo. Peores días ha tenido el Atleti.'], ['tu', 'Eso no me consuela, {c1}.']] },
         { id: 'cocheNuevo', cuando: 'cocheNuevo', lineas: [['c1', 'Huele a nuevo el coche, jefe. ¡Gracias!'], ['c2', 'Yo quiero el Mercedes. 😎']] },
         { id: 'rotura', cuando: 'rotura', lineas: [['c1', 'El coche ha muerto. Descanse en paz. 🪦'], ['c2', 'Ha sido un buen coche. Cuántos kilómetros de servicio.']] },
         { id: 'licencia', cuando: 'licencia', lineas: [['c1', '¿Licencia nueva? ¡Esto crece!'], ['c2', 'Que contraten a alguien majo.']] },
@@ -1916,6 +2010,27 @@
         { id: 'taxiElectrico', lineas: [['c1', 'Hay ayudas para pasarse al eléctrico. Os paso el enlace: https://www.ayudas-taxi.example'], ['tu', 'Lo miro con calma. Si sale a cuenta, cambiamos alguno.'], ['c2', '¡Tesla para todos!']] },
         { id: 'paradaNueva', lineas: [['c1', 'Han puesto una parada nueva en la puerta del hospital.'], ['c2', 'Por fin. Ya no hay que dar vueltas como un pato.']] },
         { id: 'nocheVieja', lineas: [['c1', '¿Quién quiere la noche de Fin de Año? Doble tarifa y doble paciencia.'], ['c2', 'Yo, que el año pasado saqué para las vacaciones.'], ['c1', 'Y para el tinte, que te salieron canas.']] },
+        // Iván, 04-12-2026: veinte de charla más, con un toque gracioso.
+        { id: 'visto', lineas: [['c1', '¿Alguien me cambia el turno del sábado?'], ['c1', 'Veo los dos ticks azules, eh.'], ['c1', 'Vale. Me lo apunto.']] },
+        { id: 'audio', lineas: [['c1', '🎤 Audio de 4:37'], ['c2', '{c1}, ¿me haces un resumen? Estoy conduciendo.'], ['c1', 'Que si alguien tiene un cargador.']] },
+        { id: 'grupoEquivocado', lineas: [['c1', 'Cariño, compra pan y papel higiénico al volver.'], ['c2', 'Comprado. ¿Algo más, cariño?'], ['c1', 'Grupo equivocado. Haced como que no habéis visto nada.']] },
+        { id: 'buenosDias', lineas: [['c1', 'Buenos días, familia 🌻☀️☕ Feliz miércoles.'], ['c2', 'Es viernes.'], ['c1', 'Pues feliz viernes, que es mejor.']] },
+        { id: 'revisionSorpresa', lineas: [['tu', 'Mañana paso a revisar los coches.'], ['c1', '👍'], ['c2', '¿A qué hora, más o menos?'], ['tu', 'Sorpresa.'], ['c2', 'Voy a limpiar el mío ya.']] },
+        { id: 'corrector', lineas: [['c1', 'Estoy en la parada de Atocha con un cliente muy borracho.'], ['c1', '*muy majo. El corrector.'], ['c2', 'Ya, ya. El corrector.']] },
+        { id: 'tortilla', lineas: [['c1', 'Encuesta seria: ¿tortilla con cebolla o sin cebolla?'], ['c2', 'Con. Y no se habla más.'], ['c1', 'Acabo de perder un compañero.']] },
+        { id: 'eliminado', lineas: [['c1', 'Este mensaje se ha eliminado.'], ['c2', 'Demasiado tarde, {c1}. Lo he leído.'], ['c1', 'No has leído nada.']] },
+        { id: 'cunado', lineas: [['c1', 'Mi cuñado dice que lo del taxi es fácil, que solo hay que conducir.'], ['c2', 'Tráelo un viernes a las tres de la mañana a Huertas.'], ['c1', 'Eso le he dicho. Ahora no me habla.']] },
+        { id: 'horoscopo', lineas: [['c1', 'Mi horóscopo dice que hoy me espera un viaje largo.'], ['c2', '¿Barajas?'], ['c1', 'Leganés. Casi.']] },
+        { id: 'spotifyLluvia', lineas: [['c1', 'Un cliente me ha pedido que quitara la radio y pusiera su lista de Spotify.'], ['c2', '¿Y qué era?'], ['c1', 'Ruido de lluvia. Cuarenta minutos de lluvia. Con un sol que rajaba las piedras.']] },
+        { id: 'dieta', lineas: [['c1', 'Desde hoy, a dieta. Nada de bollería en la parada.'], ['c2', 'Te doy hasta las once.'], ['c1', 'Napolitana de chocolate en la mano. No me juzguéis.']] },
+        { id: 'cadena', lineas: [['c1', 'Reenviado muchas veces: «Si compartes esto con 10 taxistas, mañana todo serán carreras a Barajas».'], ['c2', 'Compartido. Por si acaso.'], ['tu', 'Compartido también.']] },
+        { id: 'gpsPirata', lineas: [['c1', 'He puesto la voz del GPS en modo pirata.'], ['c2', '¿Y qué tal?'], ['c1', '«En la rotonda, toma la tercera salida, grumete». Los clientes, encantados.']] },
+        { id: 'fotoGrupo', lineas: [['tu', 'He cambiado la foto del grupo. ¿Os gusta?'], ['c1', '¿Eso es un taxi o una tostadora?'], ['tu', 'Es nuestro logo.'], ['c1', 'Ah. Pues muy bonito.']] },
+        { id: 'cumple', lineas: [['c2', '¡Felicidades, {c1}! 🎉'], ['c1', 'Gracias, pero es mañana.'], ['c2', 'Pues ya te lo he dicho, que mañana se me olvida.']] },
+        { id: 'contarte', lineas: [['c1', 'Jefe, tengo que contarte una cosa.'], ['tu', 'Dime.'], ['c1', 'Nada, ya lo he solucionado.'], ['tu', '¿El qué?'], ['c1', '👍']] },
+        { id: 'primo', lineas: [['c1', 'Un cliente me ha preguntado si conozco a un primo suyo que es taxista en Madrid.'], ['c2', '¿Y?'], ['c1', 'Lo conozco. Me debe 20 €.']] },
+        { id: 'duolingo', lineas: [['c1', 'Llevo 200 días seguidos en Duolingo.'], ['c2', '¿Y qué sabes decir?'], ['c1', '«El niño come una manzana». En cuatro idiomas.']] },
+        { id: 'gafas', lineas: [['c1', '¿Alguien ha visto mis gafas de sol?'], ['c2', 'En tu cabeza.'], ['c1', '… Gracias.']] },
         // Paconi.
         { id: 'paconiM30', requiere: ['paconi'], lineas: [['paconi', 'Buenos días, mis tigres. Recuerden que hoy cortan la M-30 por obras.'], ['paconi', 'No pasen por allá, es una trampa.'], ['c1', 'Ok.'], ['c2', '¡Gracias, Paconi!']] },
         { id: 'paconiAnfibio', requiere: ['paconi'], lineas: [['paconi', 'Buen día, grupo. ¿Saben si el coche es anfibio?… Tuve un pequeño problema, jefe.']] },

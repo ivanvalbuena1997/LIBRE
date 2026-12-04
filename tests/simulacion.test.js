@@ -3237,7 +3237,7 @@ prueba('Daniela: no conduce, dirige (espera, porcentaje, bajas, Paconi), cobra s
   assert.ok(sim.eventoPosible(e, ev, 'dia'));
 });
 
-prueba('El grupo de la flota: se abre con la SL, tu primer mensaje y 1–3 conversaciones por cierre', function () {
+prueba('El grupo de la flota: se abre con la SL, tu primer mensaje y 1–2 conversaciones por cierre', function () {
   const e = sim.crearEstadoInicial(0);
   e.azar = 21;
   e.dinero = 1e7;
@@ -3398,6 +3398,7 @@ prueba('Grupo: los km del coche de El Pelado y Daniela solo cuando de verdad cui
   assert.ok(!e.chat.mensajes.slice(n0).some(function (m) { return m.texto.indexOf(suya.slice(0, 20)) === 0; }));
   solo('danielaAlvaro');
   caja.chat = [{ tipo: 'danielaCuida', quien: null }];
+  caja.dia = 7;   // el tope de 1–2 cuenta lo ya escrito ese día
   sim.chatAlCierre(e, caja);
   assert.ok(e.chat.mensajes.some(function (m) { return m.texto.indexOf(suya.slice(0, 20)) === 0; }));
   // Paconi: su baja escribe al momento y no deja la pista de la fiebre.
@@ -3457,6 +3458,7 @@ prueba('Grupo: una conversación no se repite hasta que han salido todas las de 
   const salidas = [];
   for (let i = 0; i < 200 && salidas.length < 40; i++) {
     const antes = e.chat.recientes.slice();
+    caja.dia = 3 + i;   // el tope de 1–2 cuenta lo ya escrito ese día
     sim.chatAlCierre(e, caja);
     e.chat.recientes.forEach(function (id) { if (antes.indexOf(id) === -1 && charla.indexOf(id) !== -1) salidas.push(id); });
   }
@@ -3464,7 +3466,10 @@ prueba('Grupo: una conversación no se repite hasta que han salido todas las de 
   assert.strictEqual(new Set(salidas.slice(0, 40)).size, 40, 'las 40 primeras, todas distintas');
 });
 
-prueba('Grupo: la misma conversación de un suceso no sale dos veces en 20 jornadas', function () {
+prueba('Grupo: la misma conversación de un suceso no sale dos veces en 30 jornadas', function () {
+  const prob = config.chat.probSuceso;
+  config.chat.probSuceso = 1;   // aquí, todo impago da que hablar
+  try {
   const e = sim.crearEstadoInicial(0);
   e.dinero = 1e7;
   sim.comprarLicencia(e); sim.comprarLicencia(e);
@@ -3477,7 +3482,7 @@ prueba('Grupo: la misma conversación de un suceso no sale dos veces en 20 jorna
   const quien = sim.todosLosConductores(e)[0].t.id;
   const deImpago = config.chat.conversaciones.filter(function (c) { return c.cuando === 'sinPagar'; }).map(function (c) { return c.id; });
   const cuando = {};
-  for (let dia = 1; dia <= 40; dia++) {
+  for (let dia = 1; dia <= 60; dia++) {
     // Un impago cada día: antes, sus 2–3 conversaciones salían en bucle.
     const caja = { dia, chat: [{ tipo: 'sinPagar', quien }], carreras: 0, ingresos: 0, extras: 0, combustible: 0, conductores: 0, fijos: 0, otros: 0, incidencias: {} };
     sim.chatAlCierre(e, caja);
@@ -3489,6 +3494,39 @@ prueba('Grupo: la misma conversación de un suceso no sale dos veces en 20 jorna
   }
   assert.ok(Object.keys(cuando).length >= 1, 'sale la de impagos');
   assert.ok(Object.keys(cuando).every(function (id) { return cuando[id] > config.chat.enfriamiento; }), 'y vuelve a salir pasado el enfriamiento');
+  } finally {
+    config.chat.probSuceso = prob;
+  }
+});
+
+prueba('Grupo: un suceso frecuente da que hablar solo a veces; los raros, siempre', function () {
+  const e = sim.crearEstadoInicial(0);
+  e.azar = 77;
+  e.dinero = 1e7;
+  sim.comprarLicencia(e); sim.comprarLicencia(e);
+  e.licencias.forEach(function (l) {
+    if (!l.vehiculo) sim.comprarVehiculo(e, l.id);
+    ['dia', 'noche'].forEach(function (tn) { if (!l.turnos[tn]) sim.contratarConductor(e, l.id, tn, 0); });
+  });
+  assert.ok(sim.montarSociedad(e, 'Prueba').ok);
+  assert.ok(sim.enviarPrimerMensaje(e, 'Hola').ok);
+  const quien = sim.todosLosConductores(e)[0].t.id;
+  const deTipo = function (tipo) { return config.chat.conversaciones.filter(function (c) { return c.cuando === tipo; }).map(function (c) { return c.id; }); };
+  const propinas = deTipo('propina');
+  let conPropina = 0, porDia = [];
+  for (let dia = 1; dia <= 400; dia++) {
+    e.chat.ultimaVez = {}; e.chat.recientes = [];   // que siempre haya alguna libre
+    sim.chatAlCierre(e, { dia, chat: [{ tipo: 'propina', quien }], carreras: 0, ingresos: 0, extras: 0, combustible: 0, conductores: 0, fijos: 0, otros: 0, incidencias: {} });
+    if (propinas.some(function (id) { return e.chat.ultimaVez[id] === dia; })) conPropina++;
+    porDia.push(Object.keys(e.chat.ultimaVez).length);
+  }
+  const p = conPropina / 400;
+  assert.ok(Math.abs(p - config.chat.probSuceso) < 0.06, 'propina en el ' + Math.round(p * 100) + ' % de los cierres');
+  assert.ok(porDia.every(function (k) { return k >= config.chat.porCierre.min && k <= config.chat.porCierre.max; }), 'de 1 a 2 por cierre');
+  // Una licencia nueva sale siempre.
+  e.chat.ultimaVez = {}; e.chat.recientes = [];
+  sim.chatAlCierre(e, { dia: 500, chat: [{ tipo: 'licencia', quien: null }], carreras: 0, ingresos: 0, extras: 0, combustible: 0, conductores: 0, fijos: 0, otros: 0, incidencias: {} });
+  assert.strictEqual(e.chat.ultimaVez.licencia, 500);
 });
 
 prueba('Grupo: con Paconi y 3 Pacos o Franciscos, le corean tres tocayos distintos', function () {
@@ -3512,7 +3550,7 @@ prueba('Grupo: con Paconi y 3 Pacos o Franciscos, le corean tres tocayos distint
   const probar = function () {
     e.chat.recientes = todas.filter(function (x) { return coro.indexOf(x) === -1; });
     const n = e.chat.mensajes.length;
-    for (let i = 0; i < 20 && e.chat.mensajes.length === n; i++) sim.chatAlCierre(e, caja);
+    for (let i = 0; i < 20 && e.chat.mensajes.length === n; i++) { caja.dia++; sim.chatAlCierre(e, caja); }
     return e.chat.mensajes.slice(n);
   };
   otros[0].nombre = 'Paco'; otros[1].nombre = 'Francisco';
@@ -3524,7 +3562,9 @@ prueba('Grupo: con Paconi y 3 Pacos o Franciscos, le corean tres tocayos distint
   assert.ok(probar().every(function (m) { return textosCoro.indexOf(m.texto) === -1; }), 'con dos tocayos no sale');
   otros[2].nombre = 'Paco';
   const nuevos = probar();
-  assert.strictEqual(nuevos.length, 5, 'una sola de las tres por cierre');
+  const primeras = config.chat.conversaciones.filter(function (c) { return coro.indexOf(c.id) !== -1; }).map(function (c) { return c.lineas[0][1]; });
+  assert.strictEqual(nuevos[0].de, 'paconi', 'sale el coro');
+  assert.strictEqual(nuevos.filter(function (m) { return primeras.indexOf(m.texto) !== -1; }).length, 1, 'una sola de las tres por cierre');
   const corean = nuevos.slice(1, 4).map(function (m) { return m.de; });
   assert.strictEqual(new Set(corean).size, 3, 'tres distintos');
   assert.ok(nuevos.slice(1, 4).every(function (m) { return /^(Paco|Francisco)$/.test(m.nombre); }));
@@ -3549,7 +3589,8 @@ prueba('Grupo: si llega El Pelado con Paconi en la flota (o al revés), se pican
   const caja = Object.assign({}, e.caja.hoy, { dia: 1 });
   e.chat.recientes = [];
   const n = e.chat.mensajes.length;
-  for (let i = 0; i < 10 && !e.chat.mensajes.slice(n).some(function (m) { return m.de === 'pelado'; }); i++) sim.chatAlCierre(e, caja);
+  sim.chatAlCierre(e, caja);
+  // A la primera, aunque solo haya hueco para una: el pique va antes que «conductor nuevo».
   const suyos = e.chat.mensajes.slice(n).filter(function (m) { return m.de === 'paconi' || m.de === 'pelado'; });
   assert.ok(suyos.length >= 4, 'el pique, entre los dos');
 });

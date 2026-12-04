@@ -866,6 +866,23 @@ nombra sin decir en qué archivo están: búscalas con grep.
   (id → jornada en que salió) y `enfriandose()`: ninguna vuelve a salir
   hasta pasadas `config.chat.enfriamiento` jornadas (20), ni al cierre ni
   con `chatAlInstante()`.
+  Menos y más variado (Iván, 04-12-2026; sin cambio del guardado):
+  `porCierre` de 1 a 2 y `enfriamiento` 30, que valen también para las
+  preguntas (`abrirPregunta()` apunta `chat.ultimaVez[id]`). En
+  `chatAlCierre()`: lo ya escrito ese día (ids de `ultimaVez` con la
+  jornada de la caja: la baja de Paconi de `chatAlInstante()`) cuenta para
+  el tope; `elegirPregunta()` sortea antes la pregunta y, si sale, le guarda
+  un hueco (si no, la charla los llenaba todos y no salía ninguna);
+  `caducarPregunta()` caduca la abierta y `abrirPregunta(estado, caja,
+  pistas, q)` escribe la elegida (sin `q`, caduca y elige: así la llaman las
+  pruebas). Las pistas van por `prioridad`: 'llega:…', luego las de
+  `chat.sucesosSiempre` (`sucesoSiempre()`; 'llega:' vale para todos los
+  ÚNICOS) y luego el resto, que solo dan conversación con
+  `chat.probSuceso` (0,15). Ojo en las pruebas: dos `chatAlCierre()` con
+  la misma `caja.dia` no escriben la segunda vez (el tope ya está lleno).
+  Un resultado de pregunta con `parado` puede llevar `motivo` (la siesta:
+  'siesta', «Echando la siesta» en `MOTIVO_PARADA` de ui-calle.js; si no,
+  'lavadero').
   `enviarPrimerMensaje()` (el texto propuesto, `primerMensajeChat()`) lo
   estrena; antes no se escribe nada. `leerChat()`. Daniela no hace de c1
   ni c2 (`conductoresDelChat()`): habla con sus frases. Pantalla:
