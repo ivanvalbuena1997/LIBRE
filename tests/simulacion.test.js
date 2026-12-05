@@ -3595,6 +3595,33 @@ prueba('Grupo: si llega El Pelado con Paconi en la flota (o al revés), se pican
   assert.ok(suyos.length >= 4, 'el pique, entre los dos');
 });
 
+prueba('Grupo: la foto puede ir en otra línea (fotoEn): el selfie de Paconi va con su respuesta', function () {
+  const e = sim.crearEstadoInicial(0);
+  e.azar = 9;
+  e.dinero = 1e7;
+  sim.comprarLicencia(e); sim.comprarLicencia(e);
+  e.licencias.forEach(function (l) {
+    if (!l.vehiculo) sim.comprarVehiculo(e, l.id);
+    ['dia', 'noche'].forEach(function (tn) { if (!l.turnos[tn]) sim.contratarConductor(e, l.id, tn, 0); });
+  });
+  assert.ok(sim.montarSociedad(e, 'Prueba').ok);
+  assert.ok(sim.enviarPrimerMensaje(e, 'Hola').ok);
+  sim.ofrecerUnico(e, 'paconi');
+  e.licencias[1].turnos.dia = null;
+  assert.ok(sim.contratarConductor(e, e.licencias[1].id, 'dia', e.candidatos.findIndex(function (c) { return c.unico === 'paconi'; })).ok);
+  const conv = config.chat.conversaciones.find(function (c) { return c.id === 'paconiRiego'; });
+  assert.ok(config.chat.fotos[conv.foto], 'su foto está en la lista');
+  e.chat.recientes = config.chat.conversaciones.filter(function (c) { return !c.cuando && c.id !== 'paconiRiego'; }).map(function (c) { return c.id; });
+  const n = e.chat.mensajes.length;
+  sim.chatAlCierre(e, { dia: 2, chat: [], carreras: 0, ingresos: 0, extras: 0, combustible: 0, conductores: 0, fijos: 0, otros: 0, incidencias: {} });
+  const nuevos = e.chat.mensajes.slice(n);
+  const i = nuevos.findIndex(function (m) { return m.texto === 'Ya sabe, hermano.'; });
+  assert.ok(i >= 2, 'sale la conversación');
+  assert.strictEqual(nuevos[i].de, 'paconi');
+  assert.strictEqual(nuevos[i].foto, 'paconiSelfie', 'la foto, con la respuesta de Paconi');
+  assert.ok(!nuevos[i - 2].foto && !nuevos[i - 1].foto, 'y no con las preguntas');
+});
+
 prueba('Caras: Mamadou y Mei con caras que encajan, Bogdan sin las de hombres negros; se corrigen al cargar', function () {
   const c = config.conductores;
   const idx = function (n) { return c.personajes.findIndex(function (p) { return p.nombre === n; }); };

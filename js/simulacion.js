@@ -995,8 +995,8 @@
     conv.lineas.forEach(function (l, i) {
       const a = autores[i];
       const m = { dia, texto: textoChat(estado, l[1], papeles), de: a.de, nombre: a.nombre, cara: a.cara };
-      // La foto va con el primer mensaje.
-      if (i === 0 && conv.foto) m.foto = conv.foto;
+      // La foto va con el primer mensaje, o con el de `fotoEn` (Iván, 05-12-2026).
+      if (i === (conv.fotoEn || 0) && conv.foto) m.foto = conv.foto;
       // Enfado: el primer mensaje de c1 lleva el botón de despedirle gratis.
       if (i === 0 && conv.enfado) m.despedir = { id: papeles.c1.id, hecho: false };
       chat.mensajes.push(m);

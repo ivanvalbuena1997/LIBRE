@@ -282,3 +282,7 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 ## 4 de diciembre de 2026 · Ajustes
 
 224. El grupo de la flota se repite mucho menos: cada jornada salen 1 o 2 conversaciones (antes de 1 a 3), contando preguntas; un suceso frecuente (un cliente que no paga, una propina, un pinchazo…) da que hablar solo un 15 % de las veces, y ninguna conversación ni pregunta vuelve hasta pasadas 30 jornadas. Además, 85 conversaciones nuevas (8 por cada suceso frecuente y 20 de charla) y 3 preguntas: el regalo de cumpleaños, la siesta y el perro en el turno.
+
+## 5 de diciembre de 2026 · Ajustes
+
+225. Nueva conversación en el grupo de la flota, con foto: alguien confiesa que se olvidó de regar la planta de Paconi y él contesta con un selfie desde su taxi, mirando por encima de las gafas: «Ya sabe, hermano.»

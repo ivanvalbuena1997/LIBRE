@@ -90,7 +90,10 @@ la tapa el texto.
   `chat-dibujo.webp` (el de Daniela). Del 27-11-2026:
   `chat-vomito.webp`, `chat-tormenta.webp`, `chat-flores.webp`,
   `chat-llaves.webp`, `chat-billete.webp`, `chat-barajas.webp` (estas dos,
-  sin su marco crema) y `chat-reserva.webp`. Prompts en
+  sin su marco crema) y `chat-reserva.webp`. Del 05-12-2026:
+  `chat-paconi-selfie.webp` (Paconi en su taxi mirando por encima de las
+  gafas; hecha por Iván a partir de `unico-paconi.webp`, en tres pasos:
+  las gafas bajadas, el selfie en el taxi y la barbilla bajada). Prompts en
   `docs/propuesta-novedades.md`, 6. Si falta una, la burbuja enseña un
   hueco «Foto».
 - `nube-1.webp`, `nube-2.webp` y `nube-3.webp`: las nubes de la calle de

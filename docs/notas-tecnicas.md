@@ -883,6 +883,9 @@ nombra sin decir en qué archivo están: búscalas con grep.
   Un resultado de pregunta con `parado` puede llevar `motivo` (la siesta:
   'siesta', «Echando la siesta» en `MOTIVO_PARADA` de ui-calle.js; si no,
   'lavadero').
+  `fotoEn` (Iván, 05-12-2026): en una conversación con `foto`, el índice
+  de la línea que la lleva (si no, la primera). Lo usa `paconiRiego`, con
+  la foto `paconiSelfie` en la respuesta de Paconi.
   `enviarPrimerMensaje()` (el texto propuesto, `primerMensajeChat()`) lo
   estrena; antes no se escribe nada. `leerChat()`. Daniela no hace de c1
   ni c2 (`conductoresDelChat()`): habla con sus frases. Pantalla:
