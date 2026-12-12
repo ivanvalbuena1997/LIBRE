@@ -48,13 +48,15 @@
    * Rellena el display. etiqueta: qué marca (IMPORTE, RECAUDACIÓN HOY…);
    * estado: la segunda línea (qué pasa ahora). piloto: 'libre', 'ocupado'
    * o 'flota'. chip: el texto del cuadro de debajo del piloto (la tarifa, o
-   * en modo flota la hora de tu turno).
+   * en modo flota la hora de tu turno). valor puede ser un texto (SKIP), y
+   * entonces va sin €.
    */
   function pintarDisplay(valor, etiqueta, estadoTexto, piloto, chip) {
-    const texto = textoLed(valor);
+    const texto = typeof valor === 'string' ? valor : textoLed(valor);
     const v = ui.$('tx-valor');
     if (v.textContent !== texto) {
       v.textContent = texto;
+      v.parentNode.classList.toggle('display-cifras--texto', typeof valor === 'string');
       // Con cifras de más se encoge para que no se salga: en 375 px de ancho
       // caben unas 3,8 cifras de 48 px junto al €.
       const cifras = texto.replace('.', '').length;
@@ -106,6 +108,11 @@
     const motivo = lic && !Libre.sim.libra(estado, lic) ? Libre.sim.motivoSinCoche(estado, lic) : null;
     if (motivo === 'sinCoche') return { etiqueta: 'SIN COCHE', aria: 'Tu licencia no tiene coche: saltar al cierre de caja' };
     if (motivo === 'taller') return { etiqueta: 'COCHE EN EL TALLER', aria: 'Tu coche está en el taller: saltar al cierre de caja' };
+    // Tu turno de día ya acabó (fuera de él, en la jornada, es de noche) y
+    // de noche no factura nadie.
+    if (lic && !Libre.sim.libra(estado, lic) && u.turno === 'dia' && !Libre.sim.jugadorEnTurno(estado)) {
+      return { etiqueta: 'TU TURNO HA TERMINADO', aria: 'Tu turno ha terminado y no trabaja nadie: saltar al cierre de caja' };
+    }
     return { etiqueta: 'HOY LIBRAS', aria: 'Hoy libras: saltar al cierre de caja' };
   }
 
@@ -144,7 +151,7 @@
       const info = Libre.sim.infoReloj(estado.reloj.minutos);
 
       if (modoTaximetro(estado) === 'libranza') {
-        pintarDisplay(0, textoSalto(estado).etiqueta, 'Toca para saltar al cierre ›', 'libre', chipTarifa(info.tarifa));
+        pintarDisplay('SKIP', textoSalto(estado).etiqueta, 'Toca para saltar al cierre ›', 'libre', chipTarifa(info.tarifa));
         ui.$('tx-estado').classList.remove('latido');
         ui.$('carrera-barra').style.width = '0%';
         return;

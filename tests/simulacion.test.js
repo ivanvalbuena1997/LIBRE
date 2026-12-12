@@ -1306,6 +1306,29 @@ prueba('saltar al cierre: cuenta solo quien puede facturar hoy (Daniela, la fran
     assert.strictEqual(sim.ubicacionJugador(e), null);
     assert.ok(sim.puedeSaltarDia(e), 'sin volante y todo libra');
     assert.ok(sim.saltarAlCierre(e).ok);
+    // Tu turno de día ya acabó y de noche no trabaja nadie: también se salta.
+    e = flota([false]);
+    assert.strictEqual(sim.ubicacionJugador(e).turno, 'dia');
+    assert.ok(!sim.puedeSaltarDia(e), 'en tu turno trabajas tú');
+    e.reloj.minutos = minutoDe(0, 21);
+    assert.ok(sim.puedeSaltarDia(e), 'tu turno acabó y nadie hace la noche');
+    e.reloj.minutos = minutoDe(0, 3);
+    assert.ok(sim.puedeSaltarDia(e), 'de madrugada, igual');
+    e.mejoras.oficina = 1;
+    assert.ok(!sim.puedeSaltarDia(e), 'con la Oficina puedes pasarte a tu turno de noche');
+    e.mejoras.oficina = 0;
+    contratar(e, e.licencias[0], 'noche');
+    assert.ok(!sim.puedeSaltarDia(e), 'el de noche trabaja');
+    e.licencias[0].turnos.noche.baja = { hasta: 2 };
+    assert.ok(sim.puedeSaltarDia(e), 'el de noche, de baja');
+    assert.ok(sim.saltarAlCierre(e).ok);
+    // Si tu turno es el de noche, a las 21:00 trabajas tú.
+    e = flota([false]);
+    const yo = e.licencias[0].turnos.dia;
+    e.licencias[0].turnos.dia = null; e.licencias[0].turnos.noche = yo;
+    assert.ok(!sim.puedeSaltarDia(e), 'tu noche aún no ha llegado');
+    e.reloj.minutos = minutoDe(0, 21);
+    assert.ok(!sim.puedeSaltarDia(e), 'de noche conduces tú');
   } finally {
     config.licencias.libranza = false;
   }

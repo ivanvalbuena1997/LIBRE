@@ -4830,7 +4830,10 @@
     const suya = u ? buscarLicencia(estado, u.licenciaId) : null;
     // Tú: si tu licencia trabaja hoy, el día corre (sin turno, porque
     // dejaste el volante, no trabajas; Iván, 12-12-2026).
-    if (u) {
+    // Tu turno de día ya acabó (de noche no vuelve hasta mañana): tampoco
+    // facturas tú lo que queda de jornada (Iván, 12-12-2026).
+    const tuTurnoPaso = !!u && u.turno === 'dia' && turnoDeHora(infoReloj(ahora).hora) === 'noche';
+    if (u && !tuTurnoPaso) {
       const librasDeVerdad = libra(estado, suya, ahora) && !trabajaIncognito(estado, suya, u.datos, ahora);
       if (!librasDeVerdad && !motivoSinCoche(estado, suya)) return false;
     }
@@ -4851,7 +4854,7 @@
     // Con la Oficina puedes pasarte a otra licencia: una con coche (no en
     // el taller), que no libre y con un turno vacío que aún no haya pasado.
     return !estado.licencias.some(function (lic) {
-      return lic !== suya && lic.vehiculo && !motivoSinCoche(estado, lic) && !libra(estado, lic, ahora) &&
+      return (lic !== suya || tuTurnoPaso) && lic.vehiculo && !motivoSinCoche(estado, lic) && !libra(estado, lic, ahora) &&
         quedan.some(function (t) { return !lic.turnos[t]; });
     });
   }

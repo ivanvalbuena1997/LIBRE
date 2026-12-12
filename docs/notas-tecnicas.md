@@ -473,7 +473,13 @@ nombra sin decir en qué archivo están: búscalas con grep.
   no cuenta) y `puedeTrabajar()` sin mirar `paradoHasta`; la licencia a la que
   pasarte tampoco cuenta si está en el taller (`motivoSinCoche()`). Sin
   volante (`ubicacionJugador()` nulo) también se puede saltar si no trabaja
-  nadie, y el taxímetro dice «NADIE TRABAJA HOY». `saltarAlCierre()` llama
+  nadie, y el taxímetro dice «NADIE TRABAJA HOY». Actualización 229: con tu
+  turno de día ya pasado (`tuTurnoPaso`: `u.turno === 'dia'` y hora de
+  noche) no hace falta que libres; con la Oficina cuenta también el turno de
+  noche libre de tu propia licencia. El taxímetro dice «TU TURNO HA
+  TERMINADO» (`textoSalto()`) y en el LED, «SKIP» en vez del importe
+  (`pintarDisplay()` acepta un texto: sin €, clase `display-cifras--texto`).
+  `saltarAlCierre()` llama
   a `avanzar()` con el tiempo hasta las 7:00 (no es otra forma de mover el
   reloj). El taxímetro tiene entonces un tercer modo, **libranza**, que es el
   botón: «HOY LIBRAS · Toca para saltar al cierre ›».

@@ -1043,6 +1043,10 @@
         {
           "n": 228,
           "texto": "Saltar al cierre cuando no factura nadie: ya no cuenta a Daniela dirigiendo (si su conductor de noche está de baja y el resto libra, se puede saltar), ni a un conductor de día pasadas las 19:00, ni la licencia a la que pasarte si su coche está en el taller o su turno libre ya pasó; y si dejaste el volante y no trabaja nadie, el taxímetro también deja saltar («NADIE TRABAJA HOY»)."
+        },
+        {
+          "n": 229,
+          "texto": "Saltar al cierre también cuando tu turno de día ya ha terminado y nadie factura de noche («TU TURNO HA TERMINADO»), aunque tu licencia no libre. Y cuando se puede saltar, el taxímetro dice «SKIP» en vez del importe."
         }
       ]
     }

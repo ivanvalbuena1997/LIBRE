@@ -1152,6 +1152,8 @@ body[data-vista="calle"] main { padding-top: var(--esp-1); }
   line-height: 1.1;
 }
 .display-euro { font-weight: 800; font-size: 20px; }
+/* SKIP (saltar al cierre): letras en el LED, sin €. */
+.display-cifras--texto .display-euro { display: none; }
 /* Avance de tu carrera: una raya fina al pie del display */
 .progreso {
   position: absolute;
