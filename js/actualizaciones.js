@@ -1027,6 +1027,16 @@
           "texto": "Nueva conversación en el grupo de la flota, con foto: alguien confiesa que se olvidó de regar la planta de Paconi y él contesta con un selfie desde su taxi, mirando por encima de las gafas: «Ya sabe, hermano.»"
         }
       ]
+    },
+    {
+      "fecha": "2026-12-12",
+      "titulo": "Ajustes",
+      "cambios": [
+        {
+          "n": 226,
+          "texto": "Cuatro conversaciones nuevas de Paconi en el grupo de la flota: preguntas absurdas que nadie contesta (si el semáforo de Cibeles nos ve, si las palomas de Sol pagan suplemento, a qué hora abre la M-30) o que se contesta él (si el GPS sabe que es GPS)."
+        }
+      ]
     }
   ];
 })(globalThis);

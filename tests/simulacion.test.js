@@ -3622,6 +3622,43 @@ prueba('Grupo: la foto puede ir en otra línea (fotoEn): el selfie de Paconi va 
   assert.ok(!nuevos[i - 2].foto && !nuevos[i - 1].foto, 'y no con las preguntas');
 });
 
+prueba('Grupo: las preguntas absurdas de Paconi las escribe solo él, y solo si tiene turno', function () {
+  const ids = ['paconiSemaforo', 'paconiPalomas', 'paconiAbreM30', 'paconiGps'];
+  const e = sim.crearEstadoInicial(0);
+  e.azar = 12;
+  e.dinero = 1e7;
+  sim.comprarLicencia(e); sim.comprarLicencia(e);
+  e.licencias.forEach(function (l) {
+    if (!l.vehiculo) sim.comprarVehiculo(e, l.id);
+    ['dia', 'noche'].forEach(function (tn) { if (!l.turnos[tn]) sim.contratarConductor(e, l.id, tn, 0); });
+  });
+  assert.ok(sim.montarSociedad(e, 'Prueba').ok);
+  assert.ok(sim.enviarPrimerMensaje(e, 'Hola').ok);
+  const soloEsas = function () { e.chat.recientes = config.chat.conversaciones.filter(function (c) { return ids.indexOf(c.id) === -1; }).map(function (c) { return c.id; }); };
+  const caja = { dia: 2, chat: [], carreras: 0, ingresos: 0, extras: 0, combustible: 0, conductores: 0, fijos: 0, otros: 0, incidencias: {} };
+  // Sin Paconi no salen (sale charla de otro ciclo).
+  soloEsas();
+  sim.chatAlCierre(e, caja);
+  assert.ok(ids.every(function (id) { return e.chat.ultimaVez[id] === undefined; }), 'sin Paconi, no');
+  sim.ofrecerUnico(e, 'paconi');
+  e.licencias[1].turnos.dia = null;
+  assert.ok(sim.contratarConductor(e, e.licencias[1].id, 'dia', e.candidatos.findIndex(function (c) { return c.unico === 'paconi'; })).ok);
+  for (let dia = 3; dia < 40 && ids.some(function (id) { return e.chat.ultimaVez[id] === undefined; }); dia++) {
+    soloEsas();
+    ids.forEach(function (id) { if (e.chat.ultimaVez[id] !== undefined) e.chat.recientes.push(id); });
+    const n = e.chat.mensajes.length;
+    caja.dia = dia;
+    sim.chatAlCierre(e, caja);
+    const suya = ids.find(function (id) { return e.chat.ultimaVez[id] === dia; });
+    if (!suya) continue;
+    const lineas = config.chat.conversaciones.find(function (c) { return c.id === suya; }).lineas;
+    const escritos = e.chat.mensajes.slice(n).filter(function (m) { return lineas.some(function (l) { return l[1] === m.texto; }); });
+    assert.strictEqual(escritos.length, lineas.length, suya);
+    assert.ok(escritos.every(function (m) { return m.de === 'paconi'; }), suya + ': solo él');
+  }
+  assert.ok(ids.every(function (id) { return e.chat.ultimaVez[id] !== undefined; }), 'salen las cuatro');
+});
+
 prueba('Caras: Mamadou y Mei con caras que encajan, Bogdan sin las de hombres negros; se corrigen al cargar', function () {
   const c = config.conductores;
   const idx = function (n) { return c.personajes.findIndex(function (p) { return p.nombre === n; }); };

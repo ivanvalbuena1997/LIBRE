@@ -2041,6 +2041,11 @@
         { id: 'paconiPlanta', requiere: ['paconi'], foto: 'planta', lineas: [['paconi', 'Espero que me la rieguen, muchachos, no me hagan enfadar. 🌱']] },
         // Iván, 05-12-2026: la foto va con la respuesta de Paconi (fotoEn: el índice de la línea).
         { id: 'paconiRiego', requiere: ['paconi'], foto: 'paconiSelfie', fotoEn: 2, lineas: [['c1', 'Paconi, una cosa… se me olvidó regarte la planta ayer.'], ['c2', 'Uy.'], ['paconi', 'Ya sabe, hermano.']] },
+        // Iván, 12-12-2026: preguntas absurdas de Paconi que nadie contesta (o se contesta él).
+        { id: 'paconiSemaforo', requiere: ['paconi'], lineas: [['paconi', 'Buenos días, mis tigres. Pregunta seria: ¿ustedes creen que el semáforo de Cibeles nos ve?'], ['paconi', '…'], ['paconi', 'Ok. Ya veo que nadie quiere hablar del tema. Es una trampa, muchachos.']] },
+        { id: 'paconiPalomas', requiere: ['paconi'], lineas: [['paconi', 'Muchachos, ¿alguien sabe si las palomas de Sol pagan suplemento? Una se me metió en el carro en el semáforo y se bajó en Callao.'], ['paconi', 'Hermano, ni el visto me dan. Qué ladilla.']] },
+        { id: 'paconiAbreM30', requiere: ['paconi'], lineas: [['paconi', '¿A qué hora abre la M-30?'], ['paconi', 'Ah, no, ya, que no cierra. Olvídenlo, muchachos.']] },
+        { id: 'paconiGps', requiere: ['paconi'], lineas: [['paconi', '¿Ustedes creen que el GPS sabe que es GPS?'], ['paconi', 'Yo creo que sí. Por eso me manda por donde le da la gana. Engañoso.']] },
         { id: 'paconiShit', requiere: ['paconi'], foto: 'arbol', lineas: [['paconi', 'Como dirían los yankees: sheet happens.'], ['c2', '¿Qué ha pasado?'], ['paconi', 'El árbol lo colocaron bien engañoso.']] },
         { id: 'paconiTocayo', requiere: ['paconi', 'tocayo'], lineas: [['paconi', 'Jefe, creo que debería adelantarnos el sueldo de este mes… vamos bien jodidos.'], ['c1', '¡Ese es nuestro Paconi!'], ['c2', '¡Paconi boss!']] },
         { id: 'paconiEspuma', requiere: ['paconi'], lineas: [['paconi', 'Jefe, la espuma del asiento está jodida…'], ['tu', '??'], ['paconi', 'Nada, jefe, olvídelo.']] },

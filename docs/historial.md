@@ -286,3 +286,7 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 ## 5 de diciembre de 2026 · Ajustes
 
 225. Nueva conversación en el grupo de la flota, con foto: alguien confiesa que se olvidó de regar la planta de Paconi y él contesta con un selfie desde su taxi, mirando por encima de las gafas: «Ya sabe, hermano.»
+
+## 12 de diciembre de 2026 · Ajustes
+
+226. Cuatro conversaciones nuevas de Paconi en el grupo de la flota: preguntas absurdas que nadie contesta (si el semáforo de Cibeles nos ve, si las palomas de Sol pagan suplemento, a qué hora abre la M-30) o que se contesta él (si el GPS sabe que es GPS).
