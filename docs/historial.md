@@ -290,3 +290,4 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 ## 12 de diciembre de 2026 · Ajustes
 
 226. Cuatro conversaciones nuevas de Paconi en el grupo de la flota: preguntas absurdas que nadie contesta (si el semáforo de Cibeles nos ve, si las palomas de Sol pagan suplemento, a qué hora abre la M-30) o que se contesta él (si el GPS sabe que es GPS).
+227. Siete conversaciones nuevas de El Pelado en el grupo de la flota: cuando alguien cuenta un problema (la pantalla del coche, el aire, un atasco, la revisión, un pinchazo, un cliente que no paga, una fiebre), él contesta con recochineo y se ríe solo.

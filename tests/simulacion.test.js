@@ -3659,6 +3659,49 @@ prueba('Grupo: las preguntas absurdas de Paconi las escribe solo él, y solo si 
   assert.ok(ids.every(function (id) { return e.chat.ultimaVez[id] !== undefined; }), 'salen las cuatro');
 });
 
+prueba('Grupo: el recochineo de El Pelado, con él en turno y contestando a otro (también en sus sucesos)', function () {
+  const prob = config.chat.probSuceso;
+  config.chat.probSuceso = 1;
+  try {
+    const e = sim.crearEstadoInicial(0);
+    e.azar = 31;
+    e.dinero = 1e7;
+    sim.comprarLicencia(e); sim.comprarLicencia(e);
+    e.licencias.forEach(function (l) {
+      if (!l.vehiculo) sim.comprarVehiculo(e, l.id);
+      ['dia', 'noche'].forEach(function (tn) { if (!l.turnos[tn]) sim.contratarConductor(e, l.id, tn, 0); });
+    });
+    assert.ok(sim.montarSociedad(e, 'Prueba').ok);
+    assert.ok(sim.enviarPrimerMensaje(e, 'Hola').ok);
+    sim.ofrecerUnico(e, 'pelado');
+    e.licencias[1].turnos.noche = null;
+    assert.ok(sim.contratarConductor(e, e.licencias[1].id, 'noche', e.candidatos.findIndex(function (c) { return c.unico === 'pelado'; })).ok);
+    const otro = sim.todosLosConductores(e).find(function (x) { return !x.t.unico; }).t;
+    const pruebas = [['peladoPantalla', null], ['peladoRevision', null], ['peladoPinchazo', 'pinchazo'], ['peladoSinPagar', 'sinPagar'], ['peladoBaja', 'baja']];
+    pruebas.forEach(function (p, k) {
+      const id = p[0], tipo = p[1];
+      const conv = config.chat.conversaciones.find(function (c) { return c.id === id; });
+      // Solo queda libre esta en su grupo.
+      e.chat.recientes = config.chat.conversaciones.filter(function (c) { return c.id !== id && (c.cuando || null) === tipo; }).map(function (c) { return c.id; });
+      e.chat.ultimaVez = {};
+      const n = e.chat.mensajes.length;
+      sim.chatAlCierre(e, { dia: 10 + k, chat: tipo ? [{ tipo, quien: otro.id }] : [], carreras: 0, ingresos: 0, extras: 0, combustible: 0, conductores: 0, fijos: 0, otros: 0, incidencias: {} });
+      assert.strictEqual(e.chat.ultimaVez[id], 10 + k, id + ' sale');
+      const suyo = e.chat.mensajes.slice(n).find(function (m) { return m.de === 'pelado'; });
+      assert.ok(suyo && /JAJA/.test(suyo.texto), id + ': se ríe él');
+      assert.ok(!/[{}]/.test(suyo.texto), suyo.texto);
+      if (tipo) assert.strictEqual(e.chat.mensajes[n].de, otro.id, id + ': empieza quien lo vivió');
+      assert.strictEqual(conv.requiere.indexOf('pelado') !== -1, true);
+    });
+    // «¿Verdad, jefe?» y parecidas, solo en dos (Iván: que no canse).
+    const nuevas = ['peladoPantalla', 'peladoAire', 'peladoAtasco', 'peladoRevision', 'peladoPinchazo', 'peladoSinPagar', 'peladoBaja'];
+    const conColetilla = config.chat.conversaciones.filter(function (c) { return nuevas.indexOf(c.id) !== -1 && c.lineas.some(function (l) { return /¿(Verdad|No es cierto|O no), jefe\?/.test(l[1]); }); });
+    assert.strictEqual(conColetilla.length, 2);
+  } finally {
+    config.chat.probSuceso = prob;
+  }
+});
+
 prueba('Caras: Mamadou y Mei con caras que encajan, Bogdan sin las de hombres negros; se corrigen al cargar', function () {
   const c = config.conductores;
   const idx = function (n) { return c.personajes.findIndex(function (p) { return p.nombre === n; }); };

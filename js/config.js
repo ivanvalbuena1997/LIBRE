@@ -1910,6 +1910,10 @@
         { id: 'negativo6', cuando: 'negativo', lineas: [['c1', '¿Hoy ha sido malo o me lo parece?'], ['tu', 'Ha sido malo. No te lo parece.'], ['c1', 'Vale. Mañana lo arreglo yo solo.']] },
         { id: 'negativo7', cuando: 'negativo', lineas: [['c1', 'He hecho números con la calculadora del móvil y no me salen.'], ['c2', 'A mí tampoco, pero a mí nunca me salen.']] },
         { id: 'negativo8', cuando: 'negativo', lineas: [['c1', 'Jefe, ánimo. Peores días ha tenido el Atleti.'], ['tu', 'Eso no me consuela, {c1}.']] },
+        // Iván, 12-12-2026: El Pelado, con recochineo, cuando le pasa algo a otro.
+        { id: 'peladoPinchazo', cuando: 'pinchazo', requiere: ['pelado'], lineas: [['c1', 'Pinchazo en la M-30. Esperando a la grúa.'], ['pelado', '¿Grúa? Yo la rueda la cambiaba con los dientes, hermano. JAJAJA ¿Verdad, jefe?']] },
+        { id: 'peladoSinPagar', cuando: 'sinPagar', requiere: ['pelado'], lineas: [['c1', 'Se me ha ido otro sin pagar.'], ['pelado', 'Eso te pasa por tener cara de bueno, {c1}. A mí me ven y pagan antes de subir. JAJAJA']] },
+        { id: 'peladoBaja', cuando: 'baja', requiere: ['pelado'], lineas: [['c1', 'Jefe, mañana no puedo ir, tengo fiebre.'], ['pelado', 'Fiebre tenía yo en el 2002 y laburaba igual. Un mate y a la calle. JAJA Bueno, cuidate, eh.']] },
         { id: 'cocheNuevo', cuando: 'cocheNuevo', lineas: [['c1', 'Huele a nuevo el coche, jefe. ¡Gracias!'], ['c2', 'Yo quiero el Mercedes. 😎']] },
         { id: 'rotura', cuando: 'rotura', lineas: [['c1', 'El coche ha muerto. Descanse en paz. 🪦'], ['c2', 'Ha sido un buen coche. Cuántos kilómetros de servicio.']] },
         { id: 'licencia', cuando: 'licencia', lineas: [['c1', '¿Licencia nueva? ¡Esto crece!'], ['c2', 'Que contraten a alguien majo.']] },
@@ -2076,6 +2080,11 @@
         { id: 'peladoEfectivo', requiere: ['pelado'], lineas: [['pelado', 'Che, cómo está tirando el efectivo, no se lo digan al jefe.'], ['c1', 'El jefe está en el grupo.'], ['c2', '¡Estás fenicio, Pelado!']] },
         { id: 'peladoReserva', requiere: ['pelado'], foto: 'reserva', lineas: [['pelado', 'Un kilometrito más y paro, lo juro.'], ['c1', 'Mentira.']] },
         { id: 'peladoBocadillo', requiere: ['pelado'], foto: 'bocadillo', lineas: [['pelado', 'Desayuno de campeones.']] },
+        // Iván, 12-12-2026: comentarios de El Pelado fuera de lugar, con recochineo.
+        { id: 'peladoPantalla', requiere: ['pelado'], lineas: [['c1', 'Jefe, no me funciona la pantalla del coche. Me he quedado sin GPS.'], ['pelado', 'Arreglate con el celular como se hizo toda la vida, pibe. JAJA ¿No es cierto, jefe?']] },
+        { id: 'peladoAire', requiere: ['pelado'], lineas: [['c1', 'Jefe, el aire acondicionado no enfría nada.'], ['pelado', 'Bajá la ventanilla, che, que el aire de Madrid es gratis. JAJAJA Y encima ahorrás gasoil.']] },
+        { id: 'peladoAtasco', requiere: ['pelado'], lineas: [['c1', 'Llevo cuarenta minutos parado en la Castellana.'], ['pelado', 'Aprovechá y echate una siesta, que el taxímetro corre igual. JAJAJA']] },
+        { id: 'peladoRevision', requiere: ['pelado'], lineas: [['tu', 'Equipo, esta semana pasan los coches por el taller.'], ['pelado', 'Empezá por el de {c1}, jefe, que hace un ruido que parece un tango. JAJAJA']] },
         // Daniela.
         { id: 'danielaFiniquito', requiere: ['daniela', 'paconi'], lineas: [['daniela', 'Paconi, tengo el finiquito listo. No me hagas mandártelo.'], ['paconi', 'Sí, jefa, descuide, este mes voy loco.']] },
         { id: 'danielaATrabajar', requiere: ['daniela', 'paconi'], lineas: [['daniela', '¡Paconi, a trabajar!'], ['paconi', 'Si estoy trabajando, muchacha.'], ['daniela', 'Pues más.']] },
