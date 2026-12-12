@@ -1039,6 +1039,10 @@
         {
           "n": 227,
           "texto": "Siete conversaciones nuevas de El Pelado en el grupo de la flota: cuando alguien cuenta un problema (la pantalla del coche, el aire, un atasco, la revisión, un pinchazo, un cliente que no paga, una fiebre), él contesta con recochineo y se ríe solo."
+        },
+        {
+          "n": 228,
+          "texto": "Saltar al cierre cuando no factura nadie: ya no cuenta a Daniela dirigiendo (si su conductor de noche está de baja y el resto libra, se puede saltar), ni a un conductor de día pasadas las 19:00, ni la licencia a la que pasarte si su coche está en el taller o su turno libre ya pasó; y si dejaste el volante y no trabaja nadie, el taxímetro también deja saltar («NADIE TRABAJA HOY»)."
         }
       ]
     }

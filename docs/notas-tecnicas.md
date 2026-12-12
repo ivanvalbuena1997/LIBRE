@@ -466,7 +466,14 @@ nombra sin decir en qué archivo están: búscalas con grep.
 - Saltar al cierre (Iván, 17-11-2026): `puedeSaltarDia()` es cierto si libra
   tu licencia, ningún conductor puede trabajar esa jornada (`puedeTrabajar()`)
   y no tienes otra licencia a la que pasarte (con coche, que no libre y con
-  un turno libre, y solo si tienes `dejarVolante`). `saltarAlCierre()` llama
+  un turno libre, y solo si tienes `dejarVolante`). Desde el 12-12-2026
+  (actualización 228) solo cuentan los turnos que quedan (`dia` y `noche`
+  antes de las 19:00, solo `noche` después) y, en cada uno, quien conduce de
+  verdad (`enTurno()` con `quien === 'conductor'`, así que Daniela dirigiendo
+  no cuenta) y `puedeTrabajar()` sin mirar `paradoHasta`; la licencia a la que
+  pasarte tampoco cuenta si está en el taller (`motivoSinCoche()`). Sin
+  volante (`ubicacionJugador()` nulo) también se puede saltar si no trabaja
+  nadie, y el taxímetro dice «NADIE TRABAJA HOY». `saltarAlCierre()` llama
   a `avanzar()` con el tiempo hasta las 7:00 (no es otra forma de mover el
   reloj). El taxímetro tiene entonces un tercer modo, **libranza**, que es el
   botón: «HOY LIBRAS · Toca para saltar al cierre ›».

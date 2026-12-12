@@ -97,10 +97,12 @@
   }
   ui.modoAnterior = null;
 
-  /* Por qué no trabajas hoy, en el modo libranza: libras, sin coche o en el taller. */
+  /* Por qué no trabajas hoy, en el modo libranza: libras, sin coche, en el taller o sin volante. */
   function textoSalto(estado) {
     const u = Libre.sim.ubicacionJugador(estado);
     const lic = u && estado.licencias.find(function (l) { return l.id === u.licenciaId; });
+    // Sin volante (lo dejaste con la Oficina): hoy no factura nadie.
+    if (!u) return { etiqueta: 'NADIE TRABAJA HOY', aria: 'Hoy no trabaja nadie: saltar al cierre de caja' };
     const motivo = lic && !Libre.sim.libra(estado, lic) ? Libre.sim.motivoSinCoche(estado, lic) : null;
     if (motivo === 'sinCoche') return { etiqueta: 'SIN COCHE', aria: 'Tu licencia no tiene coche: saltar al cierre de caja' };
     if (motivo === 'taller') return { etiqueta: 'COCHE EN EL TALLER', aria: 'Tu coche está en el taller: saltar al cierre de caja' };

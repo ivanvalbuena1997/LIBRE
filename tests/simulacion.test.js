@@ -1242,6 +1242,75 @@ prueba('libranza sin nadie que trabaje: saltas al cierre y sale el ticket', func
   }
 });
 
+prueba('saltar al cierre: cuenta solo quien puede facturar hoy (Daniela, la franja, el taller, sin volante)', function () {
+  config.licencias.libranza = true;
+  try {
+    const minutoDe = function (jornada, hora) { return config.reloj.minutoCierreCaja + jornada * sim.MIN_DIA + ((hora - 7 + 24) % 24) * 60; };
+    // Placas que libran o no el lunes (jornada 0).
+    const usados = [];
+    const placa = function (librar) {
+      for (let n = 1; n < 15000; n++) {
+        if (usados.indexOf(n) === -1 && sim.libra({ reloj: { minutos: minutoDe(0, 8) } }, { numero: n }, minutoDe(0, 8)) === librar) { usados.push(n); return n; }
+      }
+    };
+    const flota = function (libran) {
+      const e = sim.crearEstadoInicial(0, function () { return 0.5; });
+      e.dinero = 1e8;
+      for (let i = 1; i < libran.length; i++) sim.comprarLicencia(e);
+      e.licencias.forEach(function (l, i) { if (!l.vehiculo) sim.comprarVehiculo(e, l.id); l.numero = placa(libran[i]); });
+      e.reloj.minutos = minutoDe(0, 8);
+      return e;
+    };
+    const contratar = function (e, lic, tn) { lic.turnos[tn] = null; assert.ok(sim.contratarConductor(e, lic.id, tn, 0).ok); return lic.turnos[tn]; };
+    const unico = function (e, id, lic, tn) {
+      sim.ofrecerUnico(e, id);
+      lic.turnos[tn] = null;
+      assert.ok(sim.contratarConductor(e, lic.id, tn, e.candidatos.findIndex(function (c) { return c.unico === id; })).ok);
+      return lic.turnos[tn];
+    };
+    // Daniela no conduce: con su conductor de noche de baja, no factura nadie.
+    let e = flota([true, false]);
+    unico(e, 'daniela', e.licencias[1], 'dia');
+    const noche = contratar(e, e.licencias[1], 'noche');
+    assert.ok(!sim.puedeSaltarDia(e), 'el de noche trabajará esta noche');
+    noche.baja = { hasta: 2 };
+    assert.ok(sim.puedeSaltarDia(e), 'Daniela sola no factura');
+    // La franja: a las 21:00 el de día ya acabó; El Pelado a doble turno, no.
+    e = flota([true, false]);
+    contratar(e, e.licencias[1], 'dia');
+    assert.ok(!sim.puedeSaltarDia(e), 'por la mañana trabaja el de día');
+    e.reloj.minutos = minutoDe(0, 21);
+    assert.ok(sim.puedeSaltarDia(e), 'de noche ya no trabaja nadie');
+    e.licencias[1].turnos.dia = null;
+    unico(e, 'pelado', e.licencias[1], 'dia');
+    assert.ok(!sim.puedeSaltarDia(e), 'El Pelado, solo en su coche, hace también la noche');
+    // Con la Oficina: la licencia con un turno vacío no cuenta si su coche
+    // está en el taller o si ese turno ya ha pasado.
+    e = flota([true, false]);
+    e.mejoras.oficina = 1;
+    contratar(e, e.licencias[1], 'noche').baja = { hasta: 2 };
+    assert.ok(!sim.puedeSaltarDia(e), 'puedes pasarte a su turno de día');
+    e.licencias[1].averia = { hasta: 2 };
+    assert.ok(sim.puedeSaltarDia(e), 'con el coche en el taller, no');
+    e.licencias[1].averia = null;
+    e.licencias[1].turnos.noche = null;
+    contratar(e, e.licencias[1], 'dia');
+    e.licencias[1].turnos.dia.baja = { hasta: 2 };
+    e.reloj.minutos = minutoDe(0, 21);
+    assert.ok(!sim.puedeSaltarDia(e), 'su turno de noche está libre y aún no ha pasado');
+    // Sin volante (lo dejaste con la Oficina): si todo libra, se salta.
+    e = flota([true, true]);
+    e.mejoras.oficina = 1;
+    contratar(e, e.licencias[0], 'dia'); contratar(e, e.licencias[0], 'noche');
+    contratar(e, e.licencias[1], 'dia'); contratar(e, e.licencias[1], 'noche');
+    assert.strictEqual(sim.ubicacionJugador(e), null);
+    assert.ok(sim.puedeSaltarDia(e), 'sin volante y todo libra');
+    assert.ok(sim.saltarAlCierre(e).ok);
+  } finally {
+    config.licencias.libranza = false;
+  }
+});
+
 prueba('stats de la ficha: los mismos números que usa la simulación', function () {
   const e = conConductor();
   e.reloj.minutos = 22 * 60;                     // noche: trabaja su turno

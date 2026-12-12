@@ -4825,24 +4825,34 @@
    */
   function puedeSaltarDia(estado) {
     if (enPausa(estado) || estado.jugador.carrera) return false;
-    const u = ubicacionJugador(estado);
-    if (!u) return false;
     const ahora = estado.reloj.minutos;
-    const suya = buscarLicencia(estado, u.licenciaId);
-    const librasDeVerdad = libra(estado, suya, ahora) && !trabajaIncognito(estado, suya, u.datos, ahora);
-    if (!librasDeVerdad && !motivoSinCoche(estado, suya)) return false;
+    const u = ubicacionJugador(estado);
+    const suya = u ? buscarLicencia(estado, u.licenciaId) : null;
+    // Tú: si tu licencia trabaja hoy, el día corre (sin turno, porque
+    // dejaste el volante, no trabajas; Iván, 12-12-2026).
+    if (u) {
+      const librasDeVerdad = libra(estado, suya, ahora) && !trabajaIncognito(estado, suya, u.datos, ahora);
+      if (!librasDeVerdad && !motivoSinCoche(estado, suya)) return false;
+    }
     if (turnosConCarrera(estado).length > 0) return false;
+    // Las franjas que aún quedan en esta jornada (de noche, el día ya pasó).
+    const quedan = turnoDeHora(infoReloj(ahora).hora) === 'dia' ? TURNOS : ['noche'];
+    // ¿Algún conductor puede facturar antes del cierre? Quien conduce de
+    // verdad en cada franja (enTurno(): Daniela no, El Pelado a doble
+    // turno sí), sin libranza, avería ni baja; una parada corta no cuenta.
     const alguienTrabaja = estado.licencias.some(function (lic) {
-      return lic.vehiculo && TURNOS.some(function (t) {
-        const x = lic.turnos[t];
+      return lic.vehiculo && quedan.some(function (t) {
+        const x = enTurno(lic, t);
         return x && x.quien === 'conductor' && puedeTrabajar(estado, lic, Object.assign({}, x, { paradoHasta: 0 }), ahora);
       });
     });
     if (alguienTrabaja) return false;
     if (!modificadores(estado).dejarVolante) return true;
+    // Con la Oficina puedes pasarte a otra licencia: una con coche (no en
+    // el taller), que no libre y con un turno vacío que aún no haya pasado.
     return !estado.licencias.some(function (lic) {
-      return lic !== suya && lic.vehiculo && !libra(estado, lic, ahora) &&
-        TURNOS.some(function (t) { return !lic.turnos[t]; });
+      return lic !== suya && lic.vehiculo && !motivoSinCoche(estado, lic) && !libra(estado, lic, ahora) &&
+        quedan.some(function (t) { return !lic.turnos[t]; });
     });
   }
 
