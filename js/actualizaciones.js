@@ -1049,6 +1049,16 @@
           "texto": "Saltar al cierre también cuando tu turno de día ya ha terminado y nadie factura de noche («TU TURNO HA TERMINADO»), aunque tu licencia no libre. Y cuando se puede saltar, el taxímetro dice «SKIP» en vez del importe."
         }
       ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "titulo": "Ajustes",
+      "cambios": [
+        {
+          "n": 230,
+          "texto": "Cuando se puede saltar al cierre, el taxímetro enseña unas flechas ▶▶| hechas de segmentos, como los números, en vez de «SKIP», que con la letra del LED no se leía bien."
+        }
+      ]
     }
   ];
 })(globalThis);

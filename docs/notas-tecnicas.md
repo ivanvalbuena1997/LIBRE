@@ -477,8 +477,11 @@ nombra sin decir en qué archivo están: búscalas con grep.
   turno de día ya pasado (`tuTurnoPaso`: `u.turno === 'dia'` y hora de
   noche) no hace falta que libres; con la Oficina cuenta también el turno de
   noche libre de tu propia licencia. El taxímetro dice «TU TURNO HA
-  TERMINADO» (`textoSalto()`) y en el LED, «SKIP» en vez del importe
-  (`pintarDisplay()` acepta un texto: sin €, clase `display-cifras--texto`).
+  TERMINADO» (`textoSalto()`). En el LED, en vez del importe, unas flechas
+  ▶▶| hechas de segmentos como los números, todos del mismo grosor
+  (actualización 230; `pintarDisplay()` con valor `'avanzar'` pinta
+  `LED_AVANZAR`, un SVG, sin €: clases `display-cifras--icono` y
+  `.led-icono`, de 1,1 em de alto).
   `saltarAlCierre()` llama
   a `avanzar()` con el tiempo hasta las 7:00 (no es otra forma de mover el
   reloj). El taxímetro tiene entonces un tercer modo, **libranza**, que es el

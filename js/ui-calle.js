@@ -48,15 +48,21 @@
    * Rellena el display. etiqueta: qué marca (IMPORTE, RECAUDACIÓN HOY…);
    * estado: la segunda línea (qué pasa ahora). piloto: 'libre', 'ocupado'
    * o 'flota'. chip: el texto del cuadro de debajo del piloto (la tarifa, o
-   * en modo flota la hora de tu turno). valor puede ser un texto (SKIP), y
-   * entonces va sin €.
+   * en modo flota la hora de tu turno). valor 'avanzar' pinta las flechas
+   * de saltar al cierre (▶▶|) en vez de un importe, sin €.
    */
   function pintarDisplay(valor, etiqueta, estadoTexto, piloto, chip) {
-    const texto = typeof valor === 'string' ? valor : textoLed(valor);
     const v = ui.$('tx-valor');
-    if (v.textContent !== texto) {
+    const icono = valor === 'avanzar';
+    if (icono !== (v.dataset.icono === '1')) {
+      v.dataset.icono = icono ? '1' : '';
+      v.parentNode.classList.toggle('display-cifras--icono', icono);
+      v.innerHTML = icono ? LED_AVANZAR : '';
+      if (icono) v.parentNode.style.setProperty('--escala', 1);
+    }
+    const texto = icono ? '' : textoLed(valor);
+    if (!icono && v.textContent !== texto) {
       v.textContent = texto;
-      v.parentNode.classList.toggle('display-cifras--texto', typeof valor === 'string');
       // Con cifras de más se encoge para que no se salga: en 375 px de ancho
       // caben unas 3,8 cifras de 48 px junto al €.
       const cifras = texto.replace('.', '').length;
@@ -74,6 +80,20 @@
       p.textContent = piloto === 'flota' ? 'FLOTA' : piloto === 'libre' ? 'LIBRE' : 'OCUPADO';
     }
   }
+
+  /* ▶▶| hecho de segmentos como los del LED, todos del mismo grosor (Iván, 13-12-2026). */
+  const LED_AVANZAR = '<svg class="led-icono" viewBox="0 4 89 48" aria-hidden="true">' +
+    '<polygon points="3.5,4.7 0,8.2 0,23.3 3.5,26.8 7,23.3 7,8.2"/>' +
+    '<polygon points="3.5,29.2 0,32.7 0,47.8 3.5,51.3 7,47.8 7,32.7"/>' +
+    '<polygon points="7.6,6.4 8.3,11.3 31.2,27.7 36,26.9 35.2,22.1 12.4,5.6"/>' +
+    '<polygon points="7.6,49.6 12.4,50.4 35.2,33.9 36,29.1 31.2,28.3 8.3,44.7"/>' +
+    '<polygon points="44,4.7 40.5,8.2 40.5,23.3 44,26.8 47.5,23.3 47.5,8.2"/>' +
+    '<polygon points="44,29.2 40.5,32.7 40.5,47.8 44,51.3 47.5,47.8 47.5,32.7"/>' +
+    '<polygon points="48.1,6.4 48.8,11.3 71.7,27.7 76.5,26.9 75.7,22.1 52.9,5.6"/>' +
+    '<polygon points="48.1,49.6 52.9,50.4 75.7,33.9 76.5,29.1 71.7,28.3 48.8,44.7"/>' +
+    '<polygon points="85.5,4.7 82,8.2 82,23.3 85.5,26.8 89,23.3 89,8.2"/>' +
+    '<polygon points="85.5,29.2 82,32.7 82,47.8 85.5,51.3 89,47.8 89,32.7"/>' +
+    '</svg>';
 
   const ICONO_OJO = '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';
   // Para avisar cuando el pesetas se va (la vigilancia pasa de activa a no).
@@ -151,7 +171,7 @@
       const info = Libre.sim.infoReloj(estado.reloj.minutos);
 
       if (modoTaximetro(estado) === 'libranza') {
-        pintarDisplay('SKIP', textoSalto(estado).etiqueta, 'Toca para saltar al cierre ›', 'libre', chipTarifa(info.tarifa));
+        pintarDisplay('avanzar', textoSalto(estado).etiqueta, 'Toca para saltar al cierre ›', 'libre', chipTarifa(info.tarifa));
         ui.$('tx-estado').classList.remove('latido');
         ui.$('carrera-barra').style.width = '0%';
         return;

@@ -293,3 +293,7 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 227. Siete conversaciones nuevas de El Pelado en el grupo de la flota: cuando alguien cuenta un problema (la pantalla del coche, el aire, un atasco, la revisión, un pinchazo, un cliente que no paga, una fiebre), él contesta con recochineo y se ríe solo.
 228. Saltar al cierre cuando no factura nadie: ya no cuenta a Daniela dirigiendo (si su conductor de noche está de baja y el resto libra, se puede saltar), ni a un conductor de día pasadas las 19:00, ni la licencia a la que pasarte si su coche está en el taller o su turno libre ya pasó; y si dejaste el volante y no trabaja nadie, el taxímetro también deja saltar («NADIE TRABAJA HOY»).
 229. Saltar al cierre también cuando tu turno de día ya ha terminado y nadie factura de noche («TU TURNO HA TERMINADO»), aunque tu licencia no libre. Y cuando se puede saltar, el taxímetro dice «SKIP» en vez del importe.
+
+## 13 de diciembre de 2026 · Ajustes
+
+230. Cuando se puede saltar al cierre, el taxímetro enseña unas flechas ▶▶| hechas de segmentos, como los números, en vez de «SKIP», que con la letra del LED no se leía bien.
