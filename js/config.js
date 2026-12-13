@@ -1001,7 +1001,8 @@
           dirige: {
             efecto: { espera: 0.8, baja: 0.7 },
             porcentaje: 0.07,
-            sobre: { paconi: { baja: 0.5, ajuste: 0.5 } }
+            // Iván, 13-12-2026: ya no le recorta el ajuste a Paconi (era ajuste: 0.5).
+            sobre: { paconi: { baja: 0.5 } }
           },
           paga: 25,
           // Con este objeto equipado no cobra la paga (Iván, 13-12-2026).

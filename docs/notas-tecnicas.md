@@ -825,8 +825,8 @@ nombra sin decir en qué archivo están: búscalas con grep.
   turno en una licencia y no están de baja; `aportesConductor(t, estado)`
   (con `estado`) añade su `efecto` a los demás (tipo 'unico', también en
   `statsConductor()`) y lo de `sobre` a Paconi (baja);
-  `porcentajeConductor()` resta `porcentaje`; `ajustesUnicos()` recorta el
-  ajuste de Paconi y cobra `paga` (incidencia 'paga'). Su baja (cuidar de
+  `porcentajeConductor()` resta `porcentaje`; `ajustesUnicos()` recortaría el
+  ajuste de Paconi con `sobre.paconi.ajuste` (quitado el 13-12-2026) y cobra `paga` (incidencia 'paga'). Su baja (cuidar de
   Álvaro) se sortea aparte al empezar su turno en
   `sortearInicioDeTurnos()`, sin factores. En «Tus taxis hoy»,
   `taxisDeLaFlota()` la enseña con `icono` 'dirigiendo'. Su evento lleva

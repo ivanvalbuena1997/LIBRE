@@ -1069,6 +1069,10 @@
         {
           "n": 233,
           "texto": "Daniela, más fuerte: los demás conductores esperan un 20 % menos (antes un 15 %), se quedan 7 puntos menos de cada carrera (antes 6) y, si le equipas los Caramelos para clientes, no cobra su paga y sus chuches."
+        },
+        {
+          "n": 234,
+          "texto": "Daniela ya no le baja a la mitad el ajuste de periodos anteriores a Paconi; sigue haciendo que se ponga malo la mitad."
         }
       ]
     }

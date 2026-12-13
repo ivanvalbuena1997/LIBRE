@@ -300,3 +300,4 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 231. Una conversación del grupo de la flota que no se entendía bien («me cojo la noche libre del corazón»), reescrita: hay derbi, tiene turno, y «el cuerpo hace el turno; la cabeza se va al Metropolitano».
 232. Tu taxista gana cualidades: cada vez que empiezas de cero eliges una entre tres al azar (las de los conductores, menos De hierro y Urraca), hasta tres; con tres, la nueva entra por una que eliges. Y una mejora nueva del personaje, Tarifa de la casa: cobras un 10, 25 o 50 % más en tus carreras (3, 6 y 10 puntos).
 233. Daniela, más fuerte: los demás conductores esperan un 20 % menos (antes un 15 %), se quedan 7 puntos menos de cada carrera (antes 6) y, si le equipas los Caramelos para clientes, no cobra su paga y sus chuches.
+234. Daniela ya no le baja a la mitad el ajuste de periodos anteriores a Paconi; sigue haciendo que se ponga malo la mitad.
