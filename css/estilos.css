@@ -520,6 +520,13 @@ body:not([data-vista="calle"]) .cabecera-marca { flex-direction: row; align-item
 .pj-prestigio { margin: 0 0 var(--esp-5); padding: var(--esp-4); border-radius: var(--r-tarjeta); background: var(--tinte-azul); }
 .pj-prestigio p { margin: 0 0 var(--esp-2); }
 .pj-puntos { margin: 0 0 var(--esp-4); }
+/* Tus cualidades (Iván, 13-12-2026): en la hoja y al elegirlas en el reinicio. */
+.pj-cualidades-tu { margin-bottom: var(--esp-2); }
+.pj-cualidades { display: flex; flex-direction: column; gap: var(--esp-3); margin: 0 0 var(--esp-4); padding: 0; list-style: none; }
+.pj-cualidad { display: flex; width: 100%; min-height: 44px; padding: var(--esp-4); border: 1.5px solid var(--linea);
+  border-radius: var(--r-tarjeta); background: var(--tarjeta); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.pj-cualidad.elegida { border-color: var(--marca); background: var(--tinte-azul); box-shadow: 0 0 0 1.5px var(--marca); }
+.pj-ninguna { font-weight: 800; color: var(--tinta-suave); }
 .pj-aviso { padding: var(--esp-4); border-radius: var(--r-tarjeta); background: var(--tinte-rojo); color: var(--peligro); }
 /* Pie fijo de la hoja del reinicio: siempre a mano. */
 .pj-prestigio-pie {

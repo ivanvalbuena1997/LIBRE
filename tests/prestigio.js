@@ -26,9 +26,27 @@ const TOPE_MINUTOS = 1500;       // por reinicio, por si no llega
 const MAX_REINICIOS = 60;
 
 // Lo que compra primero: lo que acelera el arranque y tu turno; al final, las gamas.
-const PRIORIDAD = ['racha', 'ahorros', 'cocheNuevo', 'veterano', 'agenda', 'fondoFisico', 'callejero', 'ahorros',
-  'rachaLarga', 'reflejos', 'veterano', 'fondoFisico', 'callejero', 'ahorros', 'rachaLarga', 'reflejos', 'incognitoTu',
-  'fondoFisico', 'rachaLarga', 'fondoFisico', 'tesla', 'fondoFisico', 'mercedes'];
+// Tarifa de la casa (ingresos) desde el 13-12-2026; SIN_INGRESOS=1 la deja fuera.
+const PRIORIDAD = ['racha', 'ahorros', 'cocheNuevo', 'ingresos', 'veterano', 'agenda', 'fondoFisico', 'callejero', 'ahorros',
+  'ingresos', 'rachaLarga', 'reflejos', 'veterano', 'fondoFisico', 'callejero', 'ahorros', 'ingresos', 'rachaLarga', 'reflejos', 'incognitoTu',
+  'fondoFisico', 'rachaLarga', 'fondoFisico', 'tesla', 'fondoFisico', 'mercedes'].filter(function (id) {
+  return !(process.env.SIN_INGRESOS && id === 'ingresos') && c.personaje.mejoras.some(function (m) { return m.id === id; });
+});
+// Tus cualidades (13-12-2026), de la que más deja en tu turno a la que menos
+// (medido); SIN_CUALIDADES=1 no coge ninguna.
+const CUALIDADES = ['siestaExpres', 'ojoAvizor', 'cuidadoso', 'incansable', 'madrugador', 'anfibio', 'conoceCiudad',
+  'honrado', 'simpatico', 'pulcro', 'buho'];
+function elegirCualidad(e) {
+  if (process.env.SIN_CUALIDADES || !sim.ofrecerCualidades) return null;
+  const ofrecidas = sim.ofrecerCualidades(e).ofrecidas;
+  const rango = function (id) { return CUALIDADES.indexOf(id); };
+  const entra = ofrecidas.slice().sort(function (a, b) { return rango(a) - rango(b); })[0];
+  const tienes = sim.cualidadesPersonaje(e);
+  if (!entra) return null;
+  if (tienes.length < c.personaje.cualidades.maximo) return { entra };
+  const peor = tienes.slice().sort(function (a, b) { return rango(b) - rango(a); })[0];
+  return rango(entra) < rango(peor) ? { entra, sale: peor } : null;
+}
 const TOTAL = c.personaje.mejoras.reduce(function (s, m) {
   return s + m.niveles.reduce(function (a, n) { return a + n.coste; }, 0);
 }, 0);
@@ -63,7 +81,7 @@ NIVELES.forEach(function (objetivo) {
       total += r.minutos;
       if (sim.nivelPersonaje(e).nivel < objetivo) { ciclos.push({ falla: true, min: r.minutos }); break; }
       const puntos = sim.puntosPrestigio(e) - (personaje.puntos || 0);
-      const nuevo = sim.empezarDeCero(e, elegir(e), 0);
+      const nuevo = sim.empezarDeCero(e, elegir(e), 0, undefined, elegirCualidad(e));
       if (!nuevo.ok) { ciclos.push({ falla: true, min: r.minutos, mensaje: nuevo.mensaje }); break; }
       personaje = nuevo.nuevo.personaje;
       ciclos.push({ min: r.minutos, lic: e.licencias.length, puntos, gastado: gastado(personaje) });

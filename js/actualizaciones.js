@@ -1061,6 +1061,10 @@
         {
           "n": 231,
           "texto": "Una conversación del grupo de la flota que no se entendía bien («me cojo la noche libre del corazón»), reescrita: hay derbi, tiene turno, y «el cuerpo hace el turno; la cabeza se va al Metropolitano»."
+        },
+        {
+          "n": 232,
+          "texto": "Tu taxista gana cualidades: cada vez que empiezas de cero eliges una entre tres al azar (las de los conductores, menos De hierro y Urraca), hasta tres; con tres, la nueva entra por una que eliges. Y una mejora nueva del personaje, Tarifa de la casa: cobras un 10, 25 o 50 % más en tus carreras (3, 6 y 10 puntos)."
         }
       ]
     }

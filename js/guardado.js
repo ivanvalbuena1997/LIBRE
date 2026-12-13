@@ -257,6 +257,10 @@
     23: function (estado) {
       if (estado.lluvia && !estado.lluvia.tipo) estado.lluvia.tipo = 'chubasco';
     },
+    // 49 → 50: tus cualidades (Iván, 13-12-2026): de momento, ninguna.
+    49: function (estado) {
+      if (estado.personaje && !Array.isArray(estado.personaje.cualidades)) estado.personaje.cualidades = [];
+    },
     // 48 → 49: Un contrato diferente sustituye al Diagnóstico por ordenador
     // (Iván, 03-12-2026): a quien lo tenía se le devuelve lo que pagó.
     48: function (estado) {

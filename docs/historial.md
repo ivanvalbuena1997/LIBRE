@@ -298,3 +298,4 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 
 230. Cuando se puede saltar al cierre, el taxímetro enseña unas flechas ▶▶| hechas de segmentos, como los números, en vez de «SKIP», que con la letra del LED no se leía bien.
 231. Una conversación del grupo de la flota que no se entendía bien («me cojo la noche libre del corazón»), reescrita: hay derbi, tiene turno, y «el cuerpo hace el turno; la cabeza se va al Metropolitano».
+232. Tu taxista gana cualidades: cada vez que empiezas de cero eliges una entre tres al azar (las de los conductores, menos De hierro y Urraca), hasta tres; con tres, la nueva entra por una que eliges. Y una mejora nueva del personaje, Tarifa de la casa: cobras un 10, 25 o 50 % más en tus carreras (3, 6 y 10 puntos).

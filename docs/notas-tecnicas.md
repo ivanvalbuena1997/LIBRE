@@ -49,7 +49,8 @@ nombra sin decir en qué archivo están: búscalas con grep.
   `config.conductores.topes` con el lado bueno abierto según
   `aperturaTopes()` (`aperturaTope` de su categoría + `topesAbiertos.porNivel`
   por nivel; con 1 llega a `topesAbiertos.extremo`). Pasa siempre el turno
-  `t`: sin él, salen los topes de un B de nivel 1. Tu turno no tiene rasgos.
+  `t`: sin él, salen los topes de un B de nivel 1. Tu turno solo tiene
+  las cualidades de tu personaje (ver «Tus cualidades»).
 - Categoría del conductor (`turno.categoria`, de `config.categorias`):
   sale al azar en cada candidato con los mismos pesos que los objetos
   (salvo con la mejora «Departamento de RRHH»: `pesosCandidatos()`) y
@@ -711,7 +712,7 @@ nombra sin decir en qué archivo están: búscalas con grep.
   el fondo o Escape; barra y cifra al día en `actualizar`). La marca de la
   cabecera deja 124 px a la derecha para los dos botones. Mejoras del
   personaje (paso 3; versión 34): `config.personaje.mejoras` (grupo,
-  requiere y `niveles` con `coste` en puntos y efecto total; 300 puntos
+  requiere y `niveles` con `coste` en puntos y efecto total; 319 puntos
   entre todas, hay una prueba) y `estado.personaje = { xp, puntos,
   mejoras: { id: nivel } }`. `modificadoresPersonaje()` las suma (racha,
   incognitoTu, rachaPaso y rachaCarreras (el del nivel), rachaReaccion, cansancio y espera solo tuyos en
@@ -750,6 +751,31 @@ nombra sin decir en qué archivo están: búscalas con grep.
   editor `htmlHojaAspecto()` (`editandoAspecto`, `data-pj-aspecto`; el
   nombre se escribe en `nombreEditado` y se guarda al cerrar: guardarlo al
   salir del campo redibujaba la hoja bajo el dedo).
+- Tus cualidades (Iván, 13-12-2026; versión 50 del guardado):
+  `estado.personaje.cualidades` (ids de `config.conductores.cualidades`) y
+  `ofertaCualidades` (las 3 de este reinicio). `config.personaje.cualidades`:
+  `maximo` 3, `ofrecidas` 3, `excluidas` (deHierro, urraca) y `textos` (lo
+  que hacen, dicho a ti). `cualidadesParaTi()`, `cualidadesPersonaje()`,
+  `ofrecerCualidades()` (las sortea con `azar()` la primera vez y las guarda;
+  la interfaz la llama al tocar «Empezar de cero») y
+  `probarCualidadPersonaje(estado, entra, sale)`. `empezarDeCero(estado,
+  compras, ahoraMs, rng, cualidad)` con `cualidad = { entra, sale }` (sin
+  ella, te quedas como estás); la partida nueva no lleva oferta.
+  `factoresConductor()` reconoce tu turno (`{ quien: 'jugador' }`, tu
+  `turno` o `estado.jugador`) y suma `aportesTu()` (sin refuerzo de
+  categoría); `topeConductor()` te pone los topes de un B de nivel 1. Cuentan
+  en `eventosDeCarrera()` (propina, sin pagar, objeto, vómito), en
+  `factoresCansancio()` (cansancio y descanso), en `buscarCliente()` (espera,
+  `importeLluvia` si el cliente sube con lluvia) y en tu pinchazo y avería
+  (`sortearInicioDeTurnos()`). Mejora Tarifa de la casa (`ingresos`,
+  efecto `ingresosTu`, multiplica en `modificadoresPersonaje()`): en
+  `buscarCliente()`, el importe de tu carrera. Interfaz: `htmlCualidadesTu()`
+  en la hoja; en el reinicio, `ui.prestigio.paso` ('mejoras', 'cualidad',
+  'confirmar'), `entra`, `sale` y `ninguna` (`htmlPasoCualidad()`,
+  `data-pj-entra`/`sale`/`ninguna`; «Seguir» desactivado hasta elegir) y
+  `htmlConfirmarCualidades()`. `tests/prestigio.js` elige la cualidad que
+  más deja (`SIN_CUALIDADES=1`, ninguna; `SIN_INGRESOS=1`, sin Tarifa de la
+  casa).
 - Gamas de coche (idea 23, Iván 24-11-2026): `config.vehiculos.modelos`
   (turismo = Toyota Corolla, tesla, mercedes) con `precio`, consumo
   (`consumoLitros100Km`, o `electrico` + `kwh100Km` × `combustible.precioKwh`)

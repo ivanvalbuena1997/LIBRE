@@ -647,7 +647,23 @@
       if (ev.target.closest('[data-pj-cerrar-aspecto]')) { cerrarAspecto(); return; }
       // Prestigio: elegir mejoras, confirmar y empezar de cero.
       if (ev.target.closest('[data-pj-prestigio]')) {
-        ui.prestigio = { compras: [], confirmar: false };
+        // Las cualidades que te ofrece este reinicio (se sortean una vez).
+        Libre.sim.ofrecerCualidades(ui.estadoActual);
+        ui.prestigio = { compras: [], paso: 'mejoras', entra: null, sale: null, ninguna: false };
+        opciones.redibujar();
+        return;
+      }
+      const pjEntra = ev.target.closest('[data-pj-entra]');
+      if (pjEntra && ui.prestigio) {
+        ui.prestigio.entra = pjEntra.dataset.pjEntra;
+        ui.prestigio.ninguna = false;
+        opciones.redibujar();
+        return;
+      }
+      const pjSale = ev.target.closest('[data-pj-sale]');
+      if (pjSale && ui.prestigio) { ui.prestigio.sale = pjSale.dataset.pjSale; opciones.redibujar(); return; }
+      if (ev.target.closest('[data-pj-ninguna]') && ui.prestigio) {
+        Object.assign(ui.prestigio, { entra: null, sale: null, ninguna: true });
         opciones.redibujar();
         return;
       }
@@ -672,12 +688,22 @@
         return;
       }
       if (ev.target.closest('[data-pj-cancelar]')) { ui.prestigio = null; opciones.redibujar(); return; }
-      if (ev.target.closest('[data-pj-seguir]')) { ui.prestigio.confirmar = true; opciones.redibujar(); return; }
-      if (ev.target.closest('[data-pj-volver]')) { ui.prestigio.confirmar = false; opciones.redibujar(); return; }
+      const pjSeguir = ev.target.closest('[data-pj-seguir]');
+      if (pjSeguir && ui.prestigio && !pjSeguir.disabled) {
+        ui.prestigio.paso = ui.prestigio.paso === 'mejoras' ? 'cualidad' : 'confirmar';
+        opciones.redibujar();
+        return;
+      }
+      if (ev.target.closest('[data-pj-volver]') && ui.prestigio) {
+        ui.prestigio.paso = ui.prestigio.paso === 'confirmar' ? 'cualidad' : 'mejoras';
+        opciones.redibujar();
+        return;
+      }
       if (ev.target.closest('[data-pj-reiniciar]') && ui.prestigio) {
-        const compras = ui.prestigio.compras;
+        const pr = ui.prestigio;
         ui.prestigio = null;
-        if (opciones.partida.empezarDeCero(compras)) ui.sonar('nivel');
+        const cualidad = pr.ninguna ? null : { entra: pr.entra, sale: pr.sale };
+        if (opciones.partida.empezarDeCero(pr.compras, cualidad)) ui.sonar('nivel');
         else opciones.redibujar();
         return;
       }

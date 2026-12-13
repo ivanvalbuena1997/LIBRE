@@ -71,7 +71,7 @@
       jugador: { carrera: null, ultimaCarrera: null, zona: c.zonaInicial, vigilancia: null },
       // Tu personaje: experiencia de esta partida (el nivel sale de ella),
       // puntos de prestigio sin gastar y sus mejoras (nivel de cada una).
-      personaje: { xp: 0, puntos: 0, mejoras: {}, nombre: null, aspecto: Object.assign({}, c.personaje.aspecto.inicial) },
+      personaje: { xp: 0, puntos: 0, mejoras: {}, cualidades: [], nombre: null, aspecto: Object.assign({}, c.personaje.aspecto.inicial) },
       // Historia: si ya viste la introducción (sale una vez, al empezar).
       historia: { introVista: false, eventos: { proximo: null, pendiente: null, resultado: null, vistos: {}, ultimo: null, forzado: null }, agenda: [] },
       conductoresContratados: 0,
@@ -2628,7 +2628,7 @@
     const m = {
       racha: false, incognitoTu: false, cocheNuevo: false, candidatosMinimo: null,
       rachaPaso: null, rachaCarreras: null, rachaReaccion: 0, dineroInicial: 0,
-      cansancio: 1, espera: 1, experiencia: 1, gamas: []
+      cansancio: 1, espera: 1, experiencia: 1, ingresosTu: 1, gamas: []
     };
     cfg().personaje.mejoras.forEach(function (mej) {
       const n = nivelMejoraPersonaje(estado, mej.id);
@@ -2712,23 +2712,87 @@
     return { ok: true, mensaje: '', mejoras, gastados };
   }
   /*
+   * Cualidades de tu personaje (Iván, 13-12-2026): las de los conductores
+   * menos las que no te harían nada (config.personaje.cualidades.excluidas),
+   * con su fuerza de serie (la de un B) y los topes de un B de nivel 1.
+   * Se gana una en cada reinicio, eligiendo entre `ofrecidas` al azar; con
+   * `maximo`, la nueva sustituye a una que eliges.
+   */
+  function cualidadesParaTi() {
+    const excluidas = cfg().personaje.cualidades.excluidas;
+    return cfg().conductores.cualidades.filter(function (r) { return excluidas.indexOf(r.id) === -1; });
+  }
+  /* Solo lectura: tus cualidades (ids). */
+  function cualidadesPersonaje(estado) {
+    return (estado.personaje && estado.personaje.cualidades) || [];
+  }
+  /*
+   * Las cualidades que te ofrece este reinicio: se sortean la primera vez
+   * (con el azar de la partida) y se guardan en la partida, para que no
+   * cambien al cerrar y abrir la hoja. Devuelve { ok, mensaje, ofrecidas }.
+   */
+  function ofrecerCualidades(estado) {
+    const p = estado.personaje;
+    if (!p.ofertaCualidades) {
+      const tienes = cualidadesPersonaje(estado);
+      const bolsa = cualidadesParaTi().map(function (r) { return r.id; }).filter(function (id) { return tienes.indexOf(id) === -1; });
+      const ofrecidas = [];
+      while (ofrecidas.length < cfg().personaje.cualidades.ofrecidas && bolsa.length) {
+        ofrecidas.push(bolsa.splice(Math.floor(azar(estado) * bolsa.length), 1)[0]);
+      }
+      p.ofertaCualidades = ofrecidas;
+    }
+    const r = exito('');
+    r.ofrecidas = p.ofertaCualidades.slice();
+    return r;
+  }
+  /*
+   * Comprueba la cualidad elegida al reiniciar (entra: una de las ofrecidas,
+   * o nada para quedarte como estás; sale: la que quitas si ya tienes el
+   * máximo). Devuelve { ok, mensaje, cualidades } con la lista resultante.
+   */
+  function probarCualidadPersonaje(estado, entra, sale) {
+    const tienes = cualidadesPersonaje(estado).slice();
+    const r = { ok: true, mensaje: '', cualidades: tienes };
+    if (!entra) return r;
+    if ((estado.personaje.ofertaCualidades || []).indexOf(entra) === -1) return fallo('Esa cualidad no te la ofrecen.');
+    if (tienes.length >= cfg().personaje.cualidades.maximo) {
+      const i = tienes.indexOf(sale);
+      if (i === -1) return fallo('Elige qué cualidad dejas.');
+      tienes.splice(i, 1);
+    }
+    tienes.push(entra);
+    return r;
+  }
+  /* Tus cualidades como aportes (los mismos que los de un conductor). */
+  function aportesTu(estado) {
+    return cualidadesPersonaje(estado).map(function (id) {
+      const r = buscarRasgo(id);
+      return r && { tipo: 'cualidad', id, nombre: r.nombre, efecto: r.efecto };
+    }).filter(Boolean);
+  }
+
+  /*
    * Empezar de cero: desde el nivel nivelPrestigio, gasta los puntos en
    * `compras` y devuelve { ok, mensaje, nuevo }: una partida nueva donde solo
    * quedan las mejoras del personaje, los puntos sin gastar y los ajustes;
    * el nivel vuelve a 0. Quien la llama cambia la partida por `nuevo`.
    */
-  function empezarDeCero(estado, compras, ahoraMs, rng) {
+  function empezarDeCero(estado, compras, ahoraMs, rng, cualidad) {
     const falta = faltaParaReiniciar(estado);
     if (falta) return fallo(falta);
     const lista = typeof compras === 'string' ? compras.split(',').filter(Boolean) : (compras || []);
     const p = probarComprasPersonaje(estado, lista);
     if (!p.ok) return fallo(p.mensaje);
+    const q = probarCualidadPersonaje(estado, cualidad && cualidad.entra, cualidad && cualidad.sale);
+    if (!q.ok) return fallo(q.mensaje);
     const nuevo = crearEstadoInicial(ahoraMs, rng);
     nuevo.ajustes = JSON.parse(JSON.stringify(estado.ajustes || nuevo.ajustes));
     nuevo.personaje = {
       xp: 0,
       puntos: puntosPrestigio(estado) - p.gastados,
       mejoras: p.mejoras,
+      cualidades: q.cualidades,
       reinicios: ((estado.personaje && estado.personaje.reinicios) || 0) + 1,
       // Tu cara y tu nombre se quedan.
       nombre: (estado.personaje && estado.personaje.nombre) || null,
@@ -3247,14 +3311,16 @@
    * Factores de un conductor sobre cada valor (1 = sin efecto): producto de
    * sus aportes (aportesConductor()). Lo que depende del turno (esperaDia,
    * esperaNoche) mira el turno de la hora actual, que es el suyo mientras
-   * trabaja. Para tu turno, todo 1. Sin tope: lo pone topeConductor().
+   * trabaja. Para tu turno, tus cualidades (aportesTu(); t es tu turno,
+   * { quien: 'jugador' } o estado.jugador). Sin tope: lo pone topeConductor().
    */
   function factoresConductor(estado, t) {
     const f = {};
     VALORES_CONDUCTOR.forEach(function (k) { f[k] = 1; });
-    if (!t || t.quien !== 'conductor') return f;
+    const esTu = !!t && (t === estado.jugador || t.quien === 'jugador');
+    if (!t || (t.quien !== 'conductor' && !esTu)) return f;
     const turno = turnoDeHora(infoReloj(estado.reloj.minutos).hora);
-    aportesConductor(t, estado).forEach(function (a) {
+    (esTu ? aportesTu(estado) : aportesConductor(t, estado)).forEach(function (a) {
       Object.keys(a.efecto || {}).forEach(function (k) {
         const v = a.efecto[k];
         if (k === 'esperaDia') { if (turno === 'dia') f.espera *= v; }
@@ -3717,8 +3783,15 @@
     // Con mucha demanda esperas lo normal; con poca, hasta que aparece alguien.
     const porCoche = Math.min(demanda, 60 / minutosPorCarrera(estado, turno.zona, info.tarifa));
     const lic = buscarLicencia(estado, ubicacionJugador(estado).licenciaId);
+    // Tus cualidades (con los topes de un B) y tus mejoras: Callejero e Ingresos.
+    const f = factoresConductor(estado, turno);
+    const mp = modificadoresPersonaje(estado);
     estado.jugador.carrera = planearCarrera(estado, turno.zona, lic.vehiculo, porCoche, rnd, 'media',
-      modificadoresPersonaje(estado).espera);
+      mp.espera * topeConductor('espera', f.espera, turno));
+    estado.jugador.carrera.importe *= mp.ingresosTu;
+    if (lloviendo(estado, estado.jugador.carrera.finEspera)) {
+      estado.jugador.carrera.importe *= topeConductor('importeLluvia', f.importeLluvia, turno);
+    }
     // Racha: si encadenas, esta carrera cobra un poco más.
     const r = encadenarRacha(estado);
     estado.jugador.carrera.importe *= 1 + r.bono;
@@ -4289,10 +4362,11 @@
           t.pendiente = { tipo: 'pesetas', minuto: entre(estado, ahora, fin) };
           return;
         }
-        // Tu coche: pinchazo, avería definitiva y avería normal (sin rasgos).
-        if (azar(estado) < ev.pinchazo.probTurno * modificadores(estado).pinchazo) t.pendiente = { tipo: 'pinchazo', minuto: entre(estado, ahora, fin) };
+        // Tu coche: pinchazo, avería definitiva y avería normal (con tus cualidades: Cuidadoso).
+        const ft = factoresConductor(estado, t);
+        if (azar(estado) < ev.pinchazo.probTurno * modificadores(estado).pinchazo * topeConductor('pinchazo', ft.pinchazo, t)) t.pendiente = { tipo: 'pinchazo', minuto: entre(estado, ahora, fin) };
         else if (tocaRotura(estado, lic)) t.pendiente = { tipo: 'rotura', minuto: entre(estado, ahora, fin) };
-        else if (averiaPosible(estado, lic) && azar(estado) < ev.averia.probTurno * factorAveriaKm(lic) * (efectoCoche(lic).averia || 1)) {
+        else if (averiaPosible(estado, lic) && azar(estado) < ev.averia.probTurno * factorAveriaKm(lic) * (efectoCoche(lic).averia || 1) * topeConductor('averia', ft.averia, t)) {
           t.pendiente = { tipo: 'averia', minuto: entre(estado, ahora, fin) };
         }
         return;
@@ -4988,6 +5062,10 @@
     puntosDeNivel,
     faltaParaReiniciar,
     probarComprasPersonaje,
+    cualidadesParaTi,
+    cualidadesPersonaje,
+    ofrecerCualidades,
+    probarCualidadPersonaje,
     empezarDeCero,
     nivelPersonaje,
     experienciaParaNivel,

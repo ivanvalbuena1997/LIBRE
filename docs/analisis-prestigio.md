@@ -47,3 +47,20 @@ Iván eligió esta opción. Una partida que llega al nivel N junta
 - Los reinicios se acortan un 30–35 % del primero al último (Ahorros,
   Veterano, Racha…).
 - El bot no se despista nunca: una persona irá más lenta.
+
+## Tus cualidades y la Tarifa de la casa (13-12-2026)
+
+`node tests/prestigio.js 4 7` (el bot elige la cualidad que más deja en tu
+turno; `SIN_CUALIDADES=1` y `SIN_INGRESOS=1` para quitarlas), con la Tarifa
+de la casa a 9 / 18 / 30 puntos (luego Iván la dejó en 3 / 6 / 10, sin volver
+a medir):
+
+| | Reinicios | Para tenerlo todo | Hasta 300 puntos gastados |
+| --- | --- | --- | --- |
+| Antes | 11 | ~48 h | ~48 h |
+| Cualidades y Tarifa de la casa | 13 | ~55 h | ~49 h |
+| Solo cualidades | — | — | ~46,5 h |
+
+La Tarifa de la casa no acorta los reinicios (la experiencia sale de las
+carreras, no del dinero), pero cada partida rinde más: se reinicia con 11–12
+licencias en vez de 8. Las cualidades ahorran cerca de una hora.

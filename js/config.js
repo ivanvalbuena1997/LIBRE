@@ -17,7 +17,7 @@
   Libre.config = {
     // Sube este número cuando cambie la forma del estado guardado y añade
     // una migración en guardado.js.
-    versionGuardado: 49,
+    versionGuardado: 50,
 
     reloj: {
       // Decisión de diseño: un día de juego dura 2 minutos reales al principio.
@@ -515,6 +515,31 @@
       // rendía era reiniciar en cuanto se llegaba al 3.
       puntosPorNivel: 1,
       /*
+       * Tus cualidades (Iván, 13-12-2026): en cada reinicio eliges una entre
+       * `ofrecidas` al azar (de las de los conductores, menos las
+       * `excluidas`, que en tu turno no harían nada: no te pones de baja ni
+       * encuentras objetos). Como mucho `maximo`; con ellas, la nueva entra
+       * por una que eliges.
+       */
+      cualidades: {
+        maximo: 3, ofrecidas: 3, excluidas: ['deHierro', 'urraca'],
+        // Lo que hace cada una en tu turno, dicho a ti (las de los
+        // conductores hablan de él). Los mismos efectos y números.
+        textos: {
+          simpatico: 'Caes bien a los clientes: el doble de propinas.',
+          cuidadoso: 'Tratas bien el coche: un 75 % menos de pinchazos y averías, y limpiar un vómito te cuesta un 38 % menos.',
+          conoceCiudad: 'Sabes dónde están los clientes: un 12 % menos de espera entre carreras.',
+          ojoAvizor: 'Ves antes que nadie a los clientes: un 80 % menos de clientes sin pagar y un 10 % menos de espera.',
+          honrado: 'Devuelves todo y los clientes lo saben: el doble de objetos devueltos y un 35 % más de propinas.',
+          buho: 'Rindes de noche: un 15 % menos de espera en el turno de noche.',
+          madrugador: 'Rindes de día: un 15 % menos de espera en el turno de día.',
+          pulcro: 'Taxi siempre impecable: limpiar un vómito te cuesta la mitad y un 45 % más de propinas.',
+          anfibio: 'Bajo la lluvia estás en tu salsa: cobras 3,1 veces más en las carreras que empiezan lloviendo.',
+          incansable: 'No hay quien te pare: te cansas un 25 % menos.',
+          siestaExpres: 'Cierras los ojos y como nuevo: tus descansos duran la mitad.'
+        }
+      },
+      /*
        * Tu aspecto (Iván, 24-11-2026): las mismas piezas que los retratos de
        * los conductores (js/retratos.js). inicial: el de una partida nueva;
        * opciones: lo que se puede elegir en cada pieza. nombreMax: letras
@@ -545,7 +570,8 @@
        * Mejoras de tu personaje (Iván, 24-11-2026): no se compran con euros
        * sino con puntos de prestigio (uno por nivel), al reiniciar, y son lo
        * único que se conserva. Cada nivel lleva su coste y su efecto total.
-       * Equilibrio: entre todas, 300 puntos (costes ×3 el 24-11-2026, con los
+       * Equilibrio: entre todas, 319 puntos (300 hasta que entró la Tarifa de
+       * la casa, 13-12-2026; costes ×3 el 24-11-2026, con los
        * puntos crecientes por nivel; ver tests/prestigio.js).
        *   grupo     'volante' (tu turno), 'arranque' (cada partida nueva) o
        *             'gamas' (coches que se pueden comprar; sin efecto todavía)
@@ -598,6 +624,18 @@
           niveles: [
             { coste: 9, descripcion: 'Encuentras cliente un 10 % antes.', efecto: { espera: 0.9 } },
             { coste: 15, descripcion: 'Encuentras cliente un 20 % antes.', efecto: { espera: 0.8 } }
+          ] },
+        // Iván, 13-12-2026: solo lo que cobras tú en tus carreras (y con ello
+        // tus propinas), no la flota. Costes de Iván (3 / 6 / 10), baratos a
+        // propósito: tras varios reinicios tu taxista se tiene que notar más
+        // fuerte. No acelera los reinicios (la experiencia sale de las
+        // carreras, no del dinero): hace que cada partida rinda más.
+        { id: 'ingresos', nombre: 'Tarifa de la casa', grupo: 'volante',
+          descripcion: 'Cobras más en tus carreras.',
+          niveles: [
+            { coste: 3, descripcion: 'Cobras un 10 % más en tus carreras.', efecto: { ingresosTu: 1.1 } },
+            { coste: 6, descripcion: 'Cobras un 25 % más en tus carreras.', efecto: { ingresosTu: 1.25 } },
+            { coste: 10, descripcion: 'Cobras un 50 % más en tus carreras.', efecto: { ingresosTu: 1.5 } }
           ] },
         { id: 'ahorros', nombre: 'Ahorros', grupo: 'arranque',
           descripcion: 'Empiezas cada partida con dinero de más.',
@@ -669,7 +707,8 @@
        *   limpieza     coste de limpiar un vómito y tiempo parado
        *   hallazgo     probabilidad de encontrar un objeto al terminar una carrera
        *   suerte       lo encontrado sube una categoría con probabilidad suerte − 1
-       * Solo afectan a los conductores contratados, nunca a tu turno.
+       * Afectan a los conductores contratados; a tu turno, solo las cualidades
+       * que eliges al empezar de cero (personaje.cualidades, 13-12-2026).
        */
       // Equilibrio (Iván, 17-11-2026): cada cualidad vale cerca de un +5 % de
       // lo que deja un conductor B, y cada defecto un −5 % (medido con un bot,

@@ -55,8 +55,8 @@
       return true;
     },
     // Prestigio (paso 4): la partida nueva sustituye a esta.
-    empezarDeCero: function (compras) {
-      const r = sim.empezarDeCero(estado, compras, Date.now());
+    empezarDeCero: function (compras, cualidad) {
+      const r = sim.empezarDeCero(estado, compras, Date.now(), undefined, cualidad);
       if (!r.ok) { ui.mostrarMensaje(r.mensaje); return false; }
       estado = r.nuevo;
       anterior = Date.now();

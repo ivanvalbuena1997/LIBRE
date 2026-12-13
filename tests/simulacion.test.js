@@ -2667,11 +2667,12 @@ prueba('personaje: cada carrera terminada de un conductor da su punto de experie
 });
 
 
-prueba('personaje: mejoras por puntos (300 en total), requisitos y efectos', function () {
+prueba('personaje: mejoras por puntos (319 en total), requisitos y efectos', function () {
   require('../js/guardado.js');
   const lista = config.personaje.mejoras;
   const total = lista.reduce(function (s, m) { return s + m.niveles.reduce(function (a, n) { return a + n.coste; }, 0); }, 0);
-  assert.strictEqual(total, 300, 'entre todas, 300 puntos');
+  // 300 hasta el 13-12-2026; Tarifa de la casa suma 19.
+  assert.strictEqual(total, 319, 'entre todas, 319 puntos');
   const e = sim.crearEstadoInicial(0);
   // Sin mejoras, ni racha ni incógnito.
   const m0 = sim.modificadoresPersonaje(e);
@@ -2813,6 +2814,71 @@ prueba('prestigio: desde el nivel 3, empezar de cero gasta los puntos y solo con
   assert.ok(d.ok);
   assert.strictEqual(d.gastados, 12);
   assert.strictEqual(d.mejoras.ahorros, 2);
+});
+
+prueba('tus cualidades: se eligen al empezar de cero entre tres al azar, hasta tres, y cuentan en tu turno', function () {
+  const p = config.personaje.cualidades;
+  const e = sim.crearEstadoInicial(0);
+  e.azar = 11;
+  e.personaje.xp = sim.experienciaParaNivel(3);
+  assert.deepStrictEqual(sim.cualidadesPersonaje(e), []);
+  // Las que no te harían nada no salen nunca.
+  const ids = sim.cualidadesParaTi().map(function (r) { return r.id; });
+  p.excluidas.forEach(function (id) { assert.ok(ids.indexOf(id) === -1, id); });
+  assert.ok(ids.indexOf('buho') !== -1 && ids.indexOf('madrugador') !== -1);
+  ids.forEach(function (id) { assert.ok(p.textos[id], 'texto para ti: ' + id); });
+  // Tres distintas, y las mismas al volver a pedirlas.
+  const o = sim.ofrecerCualidades(e).ofrecidas;
+  assert.strictEqual(o.length, p.ofrecidas);
+  assert.strictEqual(new Set(o).size, o.length);
+  assert.deepStrictEqual(sim.ofrecerCualidades(e).ofrecidas, o);
+  // Una que no te ofrecen, no; sin elegir, te quedas como estás.
+  const otra = ids.find(function (id) { return o.indexOf(id) === -1; });
+  assert.strictEqual(sim.empezarDeCero(e, [], 0, undefined, { entra: otra }).ok, false);
+  assert.deepStrictEqual(sim.empezarDeCero(e, [], 0).nuevo.personaje.cualidades, []);
+  let n = sim.empezarDeCero(e, [], 0, undefined, { entra: o[0] }).nuevo;
+  assert.deepStrictEqual(n.personaje.cualidades, [o[0]]);
+  assert.strictEqual(n.personaje.ofertaCualidades, undefined, 'la partida nueva sortea otras');
+  // Con el máximo, la nueva entra por una que eliges.
+  n.personaje.cualidades = ['cuidadoso', 'honrado', 'pulcro'];
+  n.personaje.xp = sim.experienciaParaNivel(3);
+  const o2 = sim.ofrecerCualidades(n).ofrecidas;
+  o2.forEach(function (id) { assert.ok(n.personaje.cualidades.indexOf(id) === -1, 'no te ofrece las que tienes'); });
+  assert.ok(/dejas/.test(sim.empezarDeCero(n, [], 0, undefined, { entra: o2[0] }).mensaje));
+  const n2 = sim.empezarDeCero(n, [], 0, undefined, { entra: o2[0], sale: 'honrado' }).nuevo;
+  assert.deepStrictEqual(n2.personaje.cualidades, ['cuidadoso', 'pulcro', o2[0]]);
+  // En tu turno: los factores de tus cualidades, con los topes de un B.
+  const tu = { quien: 'jugador' };
+  n2.personaje.cualidades = ['simpatico'];
+  assert.strictEqual(sim.factoresConductor(n2, tu).propina, 2);
+  n2.personaje.cualidades = ['simpatico', 'honrado', 'pulcro'];
+  assert.strictEqual(sim.topeConductor('propina', sim.factoresConductor(n2, tu).propina, tu), config.conductores.topes.propina[1]);
+  n2.personaje.cualidades = ['incansable', 'siestaExpres'];
+  assert.strictEqual(sim.factoresCansancio(n2, n2.jugador).cansancio, 0.75);
+  assert.strictEqual(sim.factoresCansancio(n2, n2.jugador).descanso, 0.5);
+  // Una partida de antes (versión 49) empieza sin ninguna.
+  require('../js/guardado.js');
+  const viejo = JSON.parse(JSON.stringify(sim.crearEstadoInicial(0)));
+  viejo.version = 49;
+  delete viejo.personaje.cualidades;
+  assert.deepStrictEqual(globalThis.Libre.guardado.migrar(viejo).personaje.cualidades, []);
+});
+
+prueba('Tarifa de la casa: cobras más en tus carreras, no en las de tus conductores', function () {
+  const hacer = function (nivel) {
+    const e = sim.crearEstadoInicial(0, function () { return 0.5; });
+    sim.terminarIntro(e);
+    e.azar = 5;
+    e.reloj.minutos += 60;
+    if (nivel) e.personaje.mejoras.ingresos = nivel;
+    assert.ok(sim.buscarCliente(e, function () { return 0.5; }).ok);
+    return e.jugador.carrera.importe;
+  };
+  const base = hacer(0);
+  [1.1, 1.25, 1.5].forEach(function (f, i) {
+    assert.ok(Math.abs(hacer(i + 1) - base * f) < 1e-9, 'nivel ' + (i + 1));
+    assert.strictEqual(config.personaje.mejoras.find(function (m) { return m.id === 'ingresos'; }).niveles[i].efecto.ingresosTu, f);
+  });
 });
 
 prueba('gamas de coche: el Tesla y el Mercedes se desbloquean con tu personaje y cuestan su precio con la misma subida', function () {

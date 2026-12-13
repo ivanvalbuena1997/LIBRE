@@ -30,12 +30,15 @@
     agenda: '<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 16.5c.8-1.8 2-2.5 3.5-2.5s2.7.7 3.5 2.5M3 7.5h2M3 12h2M3 16.5h2"/>',
     veterano: '<circle cx="12" cy="14.5" r="6"/><path d="M12 11.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"/><path d="M8 3l2 5.2M16 3l-2 5.2"/>',
     tesla: '<path d="M9 2.5v4.5M15 2.5v4.5"/><path d="M6 7h12v3.5a6 6 0 0 1-12 0z"/><path d="M12 16.5v5"/>',
-    mercedes: '<path d="M6 3.5h12l4 5.5-10 12L2 9z"/><path d="M2 9h20M12 21L8.5 9 12 3.5 15.5 9z"/>'
+    mercedes: '<path d="M6 3.5h12l4 5.5-10 12L2 9z"/><path d="M2 9h20M12 21L8.5 9 12 3.5 15.5 9z"/>',
+    ingresos: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.6a4 4 0 1 0 0 6.8M7 10.8h6M7 13.4h5.5"/>'
   };
   /*
-   * Prestigio (paso 4): null o { compras: [ids], confirmar }. compras es la
-   * lista de niveles que vas añadiendo (un id repetido, otro nivel); la
-   * simulación la comprueba con probarComprasPersonaje().
+   * Prestigio (paso 4): null o { compras: [ids], paso, entra, sale, ninguna }.
+   * compras es la lista de niveles que vas añadiendo (un id repetido, otro
+   * nivel); la simulación la comprueba con probarComprasPersonaje(). paso:
+   * 'mejoras', 'cualidad' (Iván, 13-12-2026: eliges la cualidad nueva, y cuál
+   * dejas si ya tienes el máximo, o ninguna) y 'confirmar'.
    */
   ui.prestigio = null;
   function textoPuntos(n) { return n + ' punto' + (n === 1 ? '' : 's'); }
@@ -99,6 +102,52 @@
     return pestañas + '<ul class="pj-mejoras">' + filas + '</ul>';
   }
 
+  /* Una cualidad tuya: su icono, su nombre y lo que hace en tu turno. */
+  function htmlCualidadTu(id) {
+    const r = Libre.sim.buscarRasgo(id);
+    if (!r) return '';
+    const texto = Libre.config.personaje.cualidades.textos[id] || r.descripcion;
+    return '<span class="ficha-rasgo cualidad"><span class="ficha-rasgo-icono">' + ui.icono(id) + '</span>' +
+      '<span><strong>' + ui.esc(r.nombre) + '</strong><small>' + ui.esc(texto) + '</small></span></span>';
+  }
+  /* Tus cualidades, en la hoja normal. */
+  function htmlCualidadesTu(estado) {
+    const tienes = Libre.sim.cualidadesPersonaje(estado);
+    const max = Libre.config.personaje.cualidades.maximo;
+    return '<h3 class="pj-subtitulo">Tus cualidades <small>' + tienes.length + '/' + max + '</small></h3>' +
+      (tienes.length ? '<div class="ficha-rasgos pj-cualidades-tu">' + tienes.map(htmlCualidadTu).join('') + '</div>' : '') +
+      '<p class="ayuda">' + (tienes.length < max ? 'Cada vez que empiezas de cero eliges una nueva, hasta ' + max + '.'
+        : 'Cada vez que empiezas de cero puedes cambiar una por otra.') + '</p>';
+  }
+  /* Paso de la cualidad en el reinicio: una de las ofrecidas (y cuál dejas) o ninguna. */
+  function htmlPasoCualidad(estado) {
+    const pr = ui.prestigio;
+    const tienes = Libre.sim.cualidadesPersonaje(estado);
+    const max = Libre.config.personaje.cualidades.maximo;
+    const lleno = tienes.length >= max;
+    const ofrecidas = estado.personaje.ofertaCualidades || [];
+    const opcion = function (atributo, id, elegida, contenido) {
+      return '<li><button type="button" class="pj-cualidad' + (elegida ? ' elegida' : '') + '" ' + atributo + '="' + id +
+        '" aria-pressed="' + elegida + '">' + contenido + '</button></li>';
+    };
+    let html = '<p class="pj-puntos">' + (lleno ? 'Ya tienes ' + max + ' cualidades: si coges una nueva, deja otra.'
+      : 'Elige una cualidad para tu taxista (tienes ' + tienes.length + ' de ' + max + ').') + '</p>' +
+      '<ul class="pj-cualidades">' + ofrecidas.map(function (id) { return opcion('data-pj-entra', id, pr.entra === id, htmlCualidadTu(id)); }).join('') +
+      opcion('data-pj-ninguna', '1', pr.ninguna, '<span class="pj-ninguna">Quedarme como estoy</span>') + '</ul>';
+    if (lleno && pr.entra) {
+      html += '<h3>¿Cuál dejas?</h3><ul class="pj-cualidades">' +
+        tienes.map(function (id) { return opcion('data-pj-sale', id, pr.sale === id, htmlCualidadTu(id)); }).join('') + '</ul>';
+    }
+    return html;
+  }
+  /* Ya has elegido lo que pide el paso de la cualidad. */
+  function cualidadElegida(estado) {
+    const pr = ui.prestigio;
+    if (pr.ninguna) return true;
+    if (!pr.entra) return false;
+    return Libre.sim.cualidadesPersonaje(estado).length < Libre.config.personaje.cualidades.maximo || !!pr.sale;
+  }
+
   /* Cabecera de la hoja: tu cara (con el lápiz para cambiarla), nombre, nivel y experiencia. */
   function htmlCabeceraPersonaje(estado) {
     const n = Libre.sim.nivelPersonaje(estado);
@@ -143,7 +192,18 @@
       '</div>';
   }
 
-  /* Hoja del reinicio: elegir mejoras y, después, confirmar. */
+  /* Tus cualidades al confirmar: con cuál entra y cuál sale. */
+  function htmlConfirmarCualidades(estado) {
+    const pr = ui.prestigio;
+    const q = Libre.sim.probarCualidadPersonaje(estado, pr.ninguna ? null : pr.entra, pr.sale);
+    if (!q.ok || !q.cualidades.length) return '';
+    const nombre = function (id) { return ui.esc(Libre.sim.buscarRasgo(id).nombre); };
+    return '<h3>Tus cualidades</h3><ul class="pj-lista">' + q.cualidades.map(function (id) {
+      return '<li>' + nombre(id) + (id === pr.entra && !pr.ninguna ? ' <strong>(nueva)</strong>' : '') + '</li>';
+    }).join('') + '</ul>' + (pr.sale && !pr.ninguna ? '<p class="ayuda">Dejas ' + nombre(pr.sale) + '.</p>' : '');
+  }
+
+  /* Hoja del reinicio: elegir mejoras, la cualidad y, después, confirmar. */
   function htmlHojaPrestigio(estado) {
     const sim = Libre.sim;
     const total = sim.puntosPrestigio(estado);
@@ -153,7 +213,13 @@
       '<div class="hoja hoja-personaje hoja-prestigio" role="dialog" aria-modal="true" aria-labelledby="personaje-titulo">' +
       '<button type="button" class="hoja-cerrar" data-cerrar-personaje aria-label="Cerrar">×</button>' +
       '<h2 id="personaje-titulo">Empezar de cero</h2>';
-    if (ui.prestigio.confirmar) {
+    if (ui.prestigio.paso === 'cualidad') {
+      return cab + htmlPasoCualidad(estado) +
+        '<div class="pj-prestigio-pie">' +
+        '<button type="button" class="ui-boton ui-boton--secundario" data-pj-volver>Volver</button>' +
+        '<button type="button" class="ui-boton ui-boton--principal" data-pj-seguir' + (cualidadElegida(estado) ? '' : ' disabled') + '>Seguir</button></div></div>';
+    }
+    if (ui.prestigio.paso === 'confirmar') {
       const nuevas = {};
       ui.prestigio.compras.forEach(function (id) { nuevas[id] = (nuevas[id] || 0) + 1; });
       const quedan = Libre.config.personaje.mejoras.filter(function (m) { return pr.mejoras[m.id]; }).map(function (m) {
@@ -164,6 +230,7 @@
         '<p class="pj-aviso"><strong>Se pierde toda la partida:</strong> el dinero, las licencias, los coches, los conductores, los objetos y las mejoras del árbol. Tu nivel vuelve a 0.</p>' +
         '<h3>Te quedas con</h3>' + (quedan ? '<ul class="pj-lista">' + quedan + '</ul>' : '<p class="ayuda">Ninguna mejora.</p>') +
         (restantes ? '<p>Y te guardas <strong>' + textoPuntos(restantes) + '</strong> para el próximo reinicio.</p>' : '') +
+        htmlConfirmarCualidades(estado) +
         '<div class="pj-prestigio-pie">' +
         '<button type="button" class="ui-boton ui-boton--secundario" data-pj-volver>Volver</button>' +
         '<button type="button" class="ui-boton ui-boton--peligro" data-pj-reiniciar>Empezar de cero</button></div></div>';
@@ -182,6 +249,7 @@
     firma: function (estado) {
       return 'personaje:' + ui.personajeAbierto + ':' + Libre.sim.nivelPersonaje(estado).nivel + ':' +
         JSON.stringify(estado.personaje.mejoras || {}) + ':' + (estado.personaje.puntos || 0) + ':' + JSON.stringify(ui.prestigio) + ':' +
+        JSON.stringify(estado.personaje.cualidades || []) + ':' + JSON.stringify(estado.personaje.ofertaCualidades || []) + ':' +
         ui.pjGrupo + ':' + ui.editandoAspecto + ':' + estado.personaje.nombre + ':' + JSON.stringify(estado.personaje.aspecto);
     },
     html: function (estado) {
@@ -199,6 +267,7 @@
         '<span class="ui-chip">Carrera de un conductor +' + e.carreraConductor + '</span>' +
         '<span class="ui-chip">Legendario vendido +' + e.legendarioVendido + '</span></div>' +
         htmlBloquePrestigio(estado) +
+        htmlCualidadesTu(estado) +
         '<h3 class="pj-subtitulo">Mejoras de tu taxista</h3>' +
         htmlMejorasPersonaje(estado) + '</div>';
     },
