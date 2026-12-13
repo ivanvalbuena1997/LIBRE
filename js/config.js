@@ -1981,7 +1981,7 @@
         { id: 'clienta90', lineas: [['c1', 'Una señora de 90 años me ha contado cómo era Madrid con tranvía. Una hora de carrera y no he puesto la radio.'], ['c2', 'Esas son las mejores.']] },
         { id: 'llavesDentro', lineas: [['c1', 'Me he dejado las llaves dentro del coche con el motor en marcha.'], ['c2', '¿En serio?'], ['c1', 'Un cliente me ha abierto con una percha. No he preguntado de qué sabía hacerlo.']] },
         { id: 'navidad', lineas: [['c1', 'Ya han puesto las luces de Navidad en Serrano. Y es noviembre.'], ['c2', 'El año que viene las ponen en agosto.']] },
-        { id: 'futbolDerbi', lineas: [['c1', 'Hay derbi esta noche. Me cojo la noche libre del corazón.'], ['c2', 'Tú tienes turno.'], ['c1', 'Por eso digo «del corazón».']] },
+        { id: 'futbolDerbi', lineas: [['c1', 'Hay derbi esta noche.'], ['c2', 'Tú tienes turno.'], ['c1', 'El cuerpo hace el turno. La cabeza se va al Metropolitano.']] },
         { id: 'pizza', lineas: [['c1', 'Un cliente se ha comido una pizza entera en el asiento de atrás.'], ['c2', '¿Te ha dado un trozo?'], ['c1', 'Me ha dado la caja. Vacía.']] },
         { id: 'cancion', lineas: [['c1', 'Un cliente ha cantado «Mediterráneo» de Serrat entera. Dos veces.'], ['c2', '¿Bien?'], ['c1', 'La primera, sí.']] },
         { id: 'aeropuertoT4', lineas: [['c1', 'Me ha tocado un cliente que iba a la T4 y su vuelo salía de la T1.'], ['c2', 'Clásico.'], ['c1', 'Le he hecho dos carreras. Un día redondo. 💶']] },
