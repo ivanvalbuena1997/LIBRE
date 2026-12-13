@@ -983,7 +983,8 @@
         },
         // Iván, 26-11-2026 (docs/propuesta-novedades.md, 4). Equilibrio: tras
         // medirla con el bot, −15 % de espera y 6 puntos (antes −6 % y 3;
-        // docs/analisis-unicos.md).
+        // docs/analisis-unicos.md); el 13-12-2026 (Iván, floja para ser
+        // ÚNICA), −20 % y 7 puntos, y con los caramelos no cobra la paga.
         daniela: {
           nombre: 'Daniela', categoriaBase: 'L', imagen: 'imagenes/unico-daniela.webp',
           descripcion: 'Seis años y las cosas muy claras. Su padre, Daniel, es su representante; lleva las cuentas de casa, negocia su propia paga y tiene tarjetas de visita. Le tiene manía a Paconi.',
@@ -998,11 +999,13 @@
           sinIncognito: true,
           noConduce: true,
           dirige: {
-            efecto: { espera: 0.85, baja: 0.7 },
-            porcentaje: 0.06,
+            efecto: { espera: 0.8, baja: 0.7 },
+            porcentaje: 0.07,
             sobre: { paconi: { baja: 0.5, ajuste: 0.5 } }
           },
           paga: 25,
+          // Con este objeto equipado no cobra la paga (Iván, 13-12-2026).
+          pagaGratisCon: 'caramelos',
           // Cuida de su hermano Álvaro: ese día no viene y no dirige.
           baja: { prob: 0.08, jornadasMin: 1, jornadasMax: 1, texto: 'Hoy no puedo, cuido de Álvaro.' }
         },

@@ -2384,8 +2384,9 @@
         }
         // Después del ajuste, para que el ajuste no cuente el plus.
         if (u.plusKm) plusKmUnico(estado, resumen, l, t, u);
-        // Paga y chuches (Daniela): cada jornada en que tiene turno.
-        if (u.paga) incidencia(estado, resumen, 'paga', u.nombre + ' cobra su paga y sus chuches.', -(u.paga + (t.pagaExtra || 0)), 'otros', t);
+        // Paga y chuches (Daniela): cada jornada en que tiene turno; con sus
+        // caramelos equipados, nada.
+        if (u.paga && !(u.pagaGratisCon && (t.objetos || []).indexOf(u.pagaGratisCon) !== -1)) incidencia(estado, resumen, 'paga', u.nombre + ' cobra su paga y sus chuches.', -(u.paga + (t.pagaExtra || 0)), 'otros', t);
       });
     });
   }

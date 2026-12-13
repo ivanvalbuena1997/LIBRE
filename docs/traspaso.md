@@ -18,7 +18,7 @@ Cifras de hoy:
 | --- | --- |
 | Versión del guardado (`config.versionGuardado`) | 50 |
 | Pruebas (`node tests/simulacion.test.js`) | 175, todas pasan |
-| Actualizaciones numeradas (`js/actualizaciones.js`, `docs/historial.md`) | 232 |
+| Actualizaciones numeradas (`js/actualizaciones.js`, `docs/historial.md`) | 233 |
 | Mejoras del árbol | 51 (5 ramas de 10 y la final) |
 | Objetos | 47 |
 | Conversaciones del grupo | 252, y 15 preguntas (1–2 por jornada, 30 jornadas sin repetir) |

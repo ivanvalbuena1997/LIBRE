@@ -58,6 +58,9 @@ const PRUEBAS = [
   { id: 'dan', nombre: 'Daniela (3 licencias)', t: DAN },
   { id: 'leg6', nombre: 'LEGENDARIO (6 licencias)', t: LEG, licencias: 6 },
   { id: 'dan6', nombre: 'Daniela (6 licencias)', t: DAN, licencias: 6 },
+  // Con sus caramelos no cobra la paga (13-12-2026).
+  { id: 'danCaramelos', nombre: 'Daniela + caramelos (3 licencias)', t: DAN, objetos: ['caramelos'] },
+  { id: 'dan6Caramelos', nombre: 'Daniela + caramelos (6 licencias)', t: DAN, licencias: 6, objetos: ['caramelos'] },
   { id: 'ram', nombre: 'Don Ramón (3 licencias)', t: RAM },
   { id: 'ram6', nombre: 'Don Ramón (6 licencias)', t: RAM, licencias: 6 },
   { id: 'dan6Pac', nombre: 'Daniela (6 licencias) con Paconi de día en la 3.ª', t: DAN, licencias: 6, paconi: true }

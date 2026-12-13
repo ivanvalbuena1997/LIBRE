@@ -3386,6 +3386,13 @@ prueba('Daniela: no conduce, dirige (espera, porcentaje, bajas, Paconi), cobra s
   const paga = e.caja.ayer.incidencias.paga;
   assert.ok(paga, 'paga y chuches en el ticket');
   assert.strictEqual(paga.importe, -config.conductores.unicos.daniela.paga);
+  // Con sus caramelos equipados no cobra la paga (Iván, 13-12-2026).
+  const bajaDan = config.conductores.unicos.daniela.baja.prob;
+  config.conductores.unicos.daniela.baja.prob = 0;
+  daniela.objetos = [config.conductores.unicos.daniela.pagaGratisCon];
+  sim.avanzar(e, config.reloj.segundosPorDia);
+  assert.ok(!e.caja.ayer.incidencias.paga, 'con caramelos, sin paga');
+  config.conductores.unicos.daniela.baja.prob = bajaDan;
   // Su evento, solo con la SL.
   const ev = config.historia.eventos.lista.find(function (x) { return x.id === 'daniela'; });
   e.reserva = [];

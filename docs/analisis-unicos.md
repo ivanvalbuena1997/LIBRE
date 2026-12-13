@@ -96,6 +96,22 @@ más licencias lo pasaría (cuantos más conductores, más rinde).
 
 **Decisión de Iván (26-11-2026):** −15 % de espera y 6 puntos.
 
+**Revisión (13-12-2026).** Iván la ve floja para ser ÚNICA y propone −20 %
+de espera, 7 puntos y que con los Caramelos para clientes no cobre la paga.
+`SOLO=dan,dan6,danCaramelos,dan6Caramelos,leg6 node tests/unicos.js 12 60`:
+
+| En el turno de día | Antes (pronto / tarde) | Ahora (pronto / tarde) |
+| --- | --- | --- |
+| Daniela (3 licencias) | −41 / −45 | −10 / −31 |
+| Daniela + caramelos (3 licencias) | — | +15 / −6 |
+| Daniela (6 licencias) | +70 / +63 | +90 / +100 |
+| Daniela + caramelos (6 licencias) | — | +115 / +125 |
+| LEGENDARIO (6 licencias) | +20 / +46 | igual |
+
+(Errores de ±7–13 €.) Los caramelos suman justo la paga (25 €). Con 6
+licencias queda a la altura de Don Ramón. **Decisión de Iván (13-12-2026):
+así.**
+
 ## Don Ramón (29-11-2026)
 
 `SOLO=leg,ram,leg6,ram6 node tests/unicos.js 6 30` (pocas semillas: ruido).

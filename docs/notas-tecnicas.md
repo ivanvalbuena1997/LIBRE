@@ -817,7 +817,8 @@ nombra sin decir en qué archivo están: búscalas con grep.
   `terminarIntro()`). Siguen los conductores ÚNICOS y los eventos de
   clientes (DISENO.md, 5.10).
 - Daniela (ÚNICA #03, Iván 26-11-2026): `noConduce`, `dirige`
-  (`efecto`, `porcentaje`, `sobre`), `paga` y `baja.texto` en su config.
+  (`efecto`, `porcentaje`, `sobre`), `paga`, `pagaGratisCon` (13-12-2026:
+  con ese objeto equipado, `ajustesUnicos()` no cobra la paga) y `baja.texto` en su config.
   `noConduce(t)`; `enTurno()` da null en su turno, así que nada la cuenta
   como coche que trabaja (reparto, zonas, inicio de turno, eventos) y el
   coche se queda parado. `quienesDirigen(estado, minutos)`: las que tienen
