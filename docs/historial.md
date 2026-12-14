@@ -303,3 +303,4 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 234. Daniela ya no le baja a la mitad el ajuste de periodos anteriores a Paconi; sigue haciendo que se ponga malo la mitad.
 235. Las mejoras de tu personaje cuestan menos de la mitad: entre todas, 140 puntos de prestigio en vez de 319, así que llegando al nivel 7 las tienes todas en 5 reinicios (unas 22 horas en vez de unas 49).
 236. Más baratas: Enchufe en los hoteles cuesta 900 € (antes 1.200) y Sacudir esterillas, 400 / 640 / 880 / 1.200 / 1.600 € (antes 450 / 720 / 990 / 1.350 / 1.800).
+237. Más baratas: Emisora de radio-taxi, 1.400 € (antes 1.800); Parada en Atocha y Chamartín, 1.900 € (antes 2.200); Acreditación de Barajas, 2.300 € (antes 2.600), y Parada junto a las salas de fiesta, 2.600 € (antes 2.700).

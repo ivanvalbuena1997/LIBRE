@@ -449,10 +449,10 @@ Cinco ramas, y cada una es una cadena (Iván, 18-11-2026): solo la primera no pi
 | Mejora | Precio | Efecto |
 | --- | --- | --- |
 | Enchufe en los hoteles | 900 € (1.200 hasta el 14-12-2026) | En el Centro, −25 % de tiempo buscando: los conserjes de los hoteles te llaman |
-| Emisora de radio-taxi | 1.800 € | −30 % de tiempo buscando; cuota de 3 € por coche y día |
-| Parada en Atocha y Chamartín | 2.200 € | Abre Estaciones |
-| Acreditación de Barajas | 2.600 € | Abre el Aeropuerto |
-| Parada junto a las salas de fiesta | 2.700 € | En Ocio: la mitad de tiempo buscando y +30 % de demanda (19-11-2026: antes 3.000 € y +15 %). Brilla con el Curso de zonas (se paga en ~210 jornadas con 4 conductores); sin él casi nadie va a Ocio y apenas rinde |
+| Emisora de radio-taxi | 1.400 € (1.800 hasta el 14-12-2026) | −30 % de tiempo buscando; cuota de 3 € por coche y día |
+| Parada en Atocha y Chamartín | 1.900 € (2.200 hasta el 14-12-2026) | Abre Estaciones |
+| Acreditación de Barajas | 2.300 € (2.600 hasta el 14-12-2026) | Abre el Aeropuerto |
+| Parada junto a las salas de fiesta | 2.600 € | En Ocio: la mitad de tiempo buscando y +30 % de demanda (19-11-2026: antes 3.000 € y +15 %; 2.700 € hasta el 14-12-2026). Brilla con el Curso de zonas (se paga en ~210 jornadas con 4 conductores); sin él casi nadie va a Ocio y apenas rinde |
 | Turnos coordinados en Barajas | 3.500 € | La cola del aeropuerto, a la mitad (30–60 min) |
 | App de pedidos | 4.050 € | Otro −30 % de tiempo buscando |
 

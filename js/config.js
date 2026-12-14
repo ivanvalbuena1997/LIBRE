@@ -2236,17 +2236,17 @@
         efecto: { busqueda: 0.75, soloZona: 'centro' }
       },
       {
-        id: 'emisora', nombre: 'Emisora de radio-taxi', rama: 'ciudad', requiere: 'hoteles', precio: 1800,
+        id: 'emisora', nombre: 'Emisora de radio-taxi', rama: 'ciudad', requiere: 'hoteles', precio: 1400 /* 1.800 € hasta el 14-12-2026 (Iván) */,
         descripcion: 'Te pasan clientes por radio: un 30 % menos de tiempo buscando. Tiene cuota diaria por coche.',
         efecto: { busqueda: 0.7, cuotaEmisora: true }
       },
       {
-        id: 'estaciones', nombre: 'Parada en Atocha y Chamartín', rama: 'ciudad', requiere: 'emisora', precio: 2200,
+        id: 'estaciones', nombre: 'Parada en Atocha y Chamartín', rama: 'ciudad', requiere: 'emisora', precio: 1900 /* 2.200 € hasta el 14-12-2026 (Iván) */,
         descripcion: 'Abre la zona de estaciones, con picos al llegar los trenes.',
         efecto: { desbloqueaZona: 'estaciones' }
       },
       {
-        id: 'aeropuerto', nombre: 'Acreditación de Barajas', rama: 'ciudad', requiere: 'estaciones', precio: 2600,
+        id: 'aeropuerto', nombre: 'Acreditación de Barajas', rama: 'ciudad', requiere: 'estaciones', precio: 2300 /* 2.600 € hasta el 14-12-2026 (Iván) */,
         descripcion: 'Abre la zona del aeropuerto, con tarifas fijas de 22 € y 33 €.',
         efecto: { desbloqueaZona: 'aeropuerto' }
       },
@@ -2254,7 +2254,7 @@
         // Iván, 19-11-2026: −10 % de precio y +30 % de demanda (antes 3.000 € y
         // +15 %). Medido: con el Curso de zonas se paga en ~210 jornadas (4
         // conductores); sin él apenas rinde, porque casi nadie va a Ocio.
-        id: 'paradaOcio', nombre: 'Parada junto a las salas de fiesta', rama: 'ciudad', requiere: 'aeropuerto', precio: 2700,
+        id: 'paradaOcio', nombre: 'Parada junto a las salas de fiesta', rama: 'ciudad', requiere: 'aeropuerto', precio: 2600 /* 2.700 € hasta el 14-12-2026 (Iván) */,
         descripcion: 'En ocio nocturno: la mitad de tiempo buscando y un 30 % más de demanda.',
         efecto: { busqueda: 0.5, demanda: 1.3, soloZona: 'ocio' }
       },
