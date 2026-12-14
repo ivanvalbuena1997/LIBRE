@@ -2667,12 +2667,14 @@ prueba('personaje: cada carrera terminada de un conductor da su punto de experie
 });
 
 
-prueba('personaje: mejoras por puntos (319 en total), requisitos y efectos', function () {
+prueba('personaje: mejoras por puntos (140 en total), requisitos y efectos', function () {
   require('../js/guardado.js');
   const lista = config.personaje.mejoras;
   const total = lista.reduce(function (s, m) { return s + m.niveles.reduce(function (a, n) { return a + n.coste; }, 0); }, 0);
-  // 300 hasta el 13-12-2026; Tarifa de la casa suma 19.
-  assert.strictEqual(total, 319, 'entre todas, 319 puntos');
+  // 300 hasta el 13-12-2026; 319 con Tarifa de la casa; 140 desde el
+  // 14-12-2026 (Iván: todo en 5 reinicios en el nivel 7, 5 × 28).
+  assert.strictEqual(total, 140, 'entre todas, 140 puntos');
+  assert.strictEqual(total, 5 * sim.puntosDeNivel(7));
   const e = sim.crearEstadoInicial(0);
   // Sin mejoras, ni racha ni incógnito.
   const m0 = sim.modificadoresPersonaje(e);
@@ -2681,7 +2683,7 @@ prueba('personaje: mejoras por puntos (319 en total), requisitos y efectos', fun
   assert.strictEqual(sim.rachaActual(e).maximo, 10);
   // Requisitos y costes.
   assert.ok(/Racha/.test(sim.faltaParaMejoraPersonaje(e, 'rachaLarga')));
-  assert.strictEqual(sim.costeMejoraPersonaje(e, 'racha'), 9);
+  assert.strictEqual(sim.costeMejoraPersonaje(e, 'racha'), 4);
   e.personaje.mejoras.racha = 1;
   // Racha larga pide también Fondo físico (Iván, 25-11-2026).
   assert.ok(/Fondo físico/.test(sim.faltaParaMejoraPersonaje(e, 'rachaLarga')));
@@ -2700,7 +2702,7 @@ prueba('personaje: mejoras por puntos (319 en total), requisitos y efectos', fun
   e.personaje.mejoras.fondoFisico = 1;
   assert.ok(/máximo/.test(sim.faltaParaMejoraPersonaje(e, 'racha')));
   assert.strictEqual(sim.costeMejoraPersonaje(e, 'racha'), null);
-  assert.strictEqual(sim.costeMejoraPersonaje(e, 'fondoFisico'), 12, 'ya tiene el nivel 1: el 2 cuesta 12');
+  assert.strictEqual(sim.costeMejoraPersonaje(e, 'fondoFisico'), 5, 'ya tiene el nivel 1: el 2 cuesta 5');
   // Racha larga III: tope de 20 carreras (+48,5 %; Iván, 03-12-2026); Reflejos II: +0,3 s de ventana.
   const antes = sim.segundosVentana(e, 0);
   e.personaje.mejoras.rachaLarga = 3;
@@ -2790,13 +2792,13 @@ prueba('prestigio: desde el nivel 3, empezar de cero gasta los puntos y solo con
   assert.strictEqual(sim.puntosDeNivel(3), 6);
   // Compras que no valen: sin requisito o sin puntos.
   assert.ok(/Racha/.test(sim.empezarDeCero(e, ['reflejos'], 0).mensaje));
-  assert.ok(/puntos/.test(sim.empezarDeCero(e, ['racha', 'tesla'], 0).mensaje));
-  // Racha (9) + Ahorros I (3) + Coche a estrenar (3) = 15; sobra 1.
+  assert.ok(/puntos/.test(sim.empezarDeCero(e, ['racha', 'tesla', 'mercedes'], 0).mensaje));
+  // Racha (4) + Ahorros I (1) + Coche a estrenar (1) = 6; sobran 10.
   const r = sim.empezarDeCero(e, 'racha,ahorros,cocheNuevo', 0);
   assert.ok(r.ok, r.mensaje);
   const n = r.nuevo;
   assert.deepStrictEqual(n.personaje.mejoras, { incognitoTu: 1, racha: 1, ahorros: 1, cocheNuevo: 1 });
-  assert.strictEqual(n.personaje.puntos, 1);
+  assert.strictEqual(n.personaje.puntos, 10);
   assert.strictEqual(n.personaje.xp, 0);
   assert.strictEqual(n.personaje.reinicios, 1);
   assert.strictEqual(sim.nivelPersonaje(n).nivel, 0);
@@ -2812,7 +2814,7 @@ prueba('prestigio: desde el nivel 3, empezar de cero gasta los puntos y solo con
   // Dos niveles de la misma mejora en un reinicio.
   const d = sim.probarComprasPersonaje(e, ['ahorros', 'ahorros']);
   assert.ok(d.ok);
-  assert.strictEqual(d.gastados, 12);
+  assert.strictEqual(d.gastados, 5);
   assert.strictEqual(d.mejoras.ahorros, 2);
 });
 

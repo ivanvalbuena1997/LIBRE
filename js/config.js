@@ -570,7 +570,9 @@
        * Mejoras de tu personaje (Iván, 24-11-2026): no se compran con euros
        * sino con puntos de prestigio (uno por nivel), al reiniciar, y son lo
        * único que se conserva. Cada nivel lleva su coste y su efecto total.
-       * Equilibrio: entre todas, 319 puntos (300 hasta que entró la Tarifa de
+       * Equilibrio: entre todas, 140 puntos (Iván, 14-12-2026: todo en 5
+       * reinicios llegando al nivel 7, 5 × 28; los costes de antes × 0,44).
+       * Antes 319 (300 hasta que entró la Tarifa de
        * la casa, 13-12-2026; costes ×3 el 24-11-2026, con los
        * puntos crecientes por nivel; ver tests/prestigio.js).
        *   grupo     'volante' (tu turno), 'arranque' (cada partida nueva) o
@@ -588,7 +590,7 @@
       mejoras: [
         { id: 'racha', nombre: 'Racha', grupo: 'volante',
           descripcion: 'Encadena carreras sin despistarte y cada una cobra un 1 % más, hasta un 10 %.',
-          niveles: [{ coste: 9, efecto: { racha: true } }] },
+          niveles: [{ coste: 4, efecto: { racha: true } }] },
         // Racha larga y Reflejos piden también Fondo físico (Iván,
         // 25-11-2026): sin él, el descanso corta la racha antes del +10 %.
         { id: 'rachaLarga', nombre: 'Racha larga', grupo: 'volante', requiere: ['racha', 'fondoFisico'],
@@ -597,74 +599,74 @@
           // sin aguantar más carreras seguidas, el tope más alto no se alcanza.
           niveles: [
             // Iván, 03-12-2026: paso y tope (antes, solo +15/+20/+25 % de tope).
-            { coste: 6, descripcion: 'Hasta 13 carreras seguidas, y desde la segunda cada una suma un 1,5 % (hasta +19 %).', efecto: { rachaPaso: 0.015, rachaCarreras: 13 }, requiere: { fondoFisico: 1 } },
-            { coste: 12, descripcion: 'Hasta 16 carreras seguidas, y desde la segunda cada una suma un 2 % (hasta +31 %).', efecto: { rachaPaso: 0.02, rachaCarreras: 16 }, requiere: { fondoFisico: 2 } },
-            { coste: 18, descripcion: 'Hasta 20 carreras seguidas, y desde la segunda cada una suma un 2,5 % (hasta +48,5 %).', efecto: { rachaPaso: 0.025, rachaCarreras: 20 }, requiere: { fondoFisico: 3 } }
+            { coste: 3, descripcion: 'Hasta 13 carreras seguidas, y desde la segunda cada una suma un 1,5 % (hasta +19 %).', efecto: { rachaPaso: 0.015, rachaCarreras: 13 }, requiere: { fondoFisico: 1 } },
+            { coste: 5, descripcion: 'Hasta 16 carreras seguidas, y desde la segunda cada una suma un 2 % (hasta +31 %).', efecto: { rachaPaso: 0.02, rachaCarreras: 16 }, requiere: { fondoFisico: 2 } },
+            { coste: 8, descripcion: 'Hasta 20 carreras seguidas, y desde la segunda cada una suma un 2,5 % (hasta +48,5 %).', efecto: { rachaPaso: 0.025, rachaCarreras: 20 }, requiere: { fondoFisico: 3 } }
           ] },
         { id: 'reflejos', nombre: 'Reflejos de taxista', grupo: 'volante', requiere: ['racha', 'fondoFisico'],
           descripcion: 'Más tiempo para encadenar la siguiente carrera.',
           niveles: [
-            { coste: 9, descripcion: '0,15 s más para encadenar la siguiente carrera.', efecto: { rachaReaccion: 0.15 } },
-            { coste: 15, descripcion: '0,3 s más para encadenar la siguiente carrera.', efecto: { rachaReaccion: 0.3 } }
+            { coste: 4, descripcion: '0,15 s más para encadenar la siguiente carrera.', efecto: { rachaReaccion: 0.15 } },
+            { coste: 7, descripcion: '0,3 s más para encadenar la siguiente carrera.', efecto: { rachaReaccion: 0.3 } }
           ] },
         { id: 'incognitoTu', nombre: 'Incógnito al volante', grupo: 'volante',
           descripcion: 'Puedes conducir también los días que libra tu licencia. Ojo con los pesetas: si uno te está mirando y cargas, 2.000 € de multa.',
-          niveles: [{ coste: 6, efecto: { incognitoTu: true } }] },
+          niveles: [{ coste: 3, efecto: { incognitoTu: true } }] },
         { id: 'fondoFisico', nombre: 'Fondo físico', grupo: 'volante',
           descripcion: 'Te cansas menos.',
           niveles: [
-            { coste: 6, descripcion: 'Te cansas un 15 % menos.', efecto: { cansancio: 0.85 } },
-            { coste: 12, descripcion: 'Te cansas un 30 % menos.', efecto: { cansancio: 0.7 } },
-            { coste: 18, descripcion: 'Te cansas un 50 % menos.', efecto: { cansancio: 0.5 } },
-            { coste: 24, descripcion: 'Te cansas un 75 % menos.', efecto: { cansancio: 0.25 } },
-            { coste: 30, descripcion: 'Incansable: nunca necesitas descansar.', efecto: { cansancio: 0 } }
+            { coste: 3, descripcion: 'Te cansas un 15 % menos.', efecto: { cansancio: 0.85 } },
+            { coste: 5, descripcion: 'Te cansas un 30 % menos.', efecto: { cansancio: 0.7 } },
+            { coste: 8, descripcion: 'Te cansas un 50 % menos.', efecto: { cansancio: 0.5 } },
+            { coste: 11, descripcion: 'Te cansas un 75 % menos.', efecto: { cansancio: 0.25 } },
+            { coste: 12, descripcion: 'Incansable: nunca necesitas descansar.', efecto: { cansancio: 0 } }
           ] },
         { id: 'callejero', nombre: 'Callejero de memoria', grupo: 'volante',
           descripcion: 'Encuentras cliente antes.',
           niveles: [
-            { coste: 9, descripcion: 'Encuentras cliente un 10 % antes.', efecto: { espera: 0.9 } },
-            { coste: 15, descripcion: 'Encuentras cliente un 20 % antes.', efecto: { espera: 0.8 } }
+            { coste: 4, descripcion: 'Encuentras cliente un 10 % antes.', efecto: { espera: 0.9 } },
+            { coste: 7, descripcion: 'Encuentras cliente un 20 % antes.', efecto: { espera: 0.8 } }
           ] },
         // Iván, 13-12-2026: solo lo que cobras tú en tus carreras (y con ello
-        // tus propinas), no la flota. Costes de Iván (3 / 6 / 10), baratos a
+        // tus propinas), no la flota. Costes de Iván (3 / 6 / 10; 1 / 3 / 4 desde el 14-12-2026), baratos a
         // propósito: tras varios reinicios tu taxista se tiene que notar más
         // fuerte. No acelera los reinicios (la experiencia sale de las
         // carreras, no del dinero): hace que cada partida rinda más.
         { id: 'ingresos', nombre: 'Tarifa de la casa', grupo: 'volante',
           descripcion: 'Cobras más en tus carreras.',
           niveles: [
-            { coste: 3, descripcion: 'Cobras un 10 % más en tus carreras.', efecto: { ingresosTu: 1.1 } },
-            { coste: 6, descripcion: 'Cobras un 25 % más en tus carreras.', efecto: { ingresosTu: 1.25 } },
-            { coste: 10, descripcion: 'Cobras un 50 % más en tus carreras.', efecto: { ingresosTu: 1.5 } }
+            { coste: 1, descripcion: 'Cobras un 10 % más en tus carreras.', efecto: { ingresosTu: 1.1 } },
+            { coste: 3, descripcion: 'Cobras un 25 % más en tus carreras.', efecto: { ingresosTu: 1.25 } },
+            { coste: 4, descripcion: 'Cobras un 50 % más en tus carreras.', efecto: { ingresosTu: 1.5 } }
           ] },
         { id: 'ahorros', nombre: 'Ahorros', grupo: 'arranque',
           descripcion: 'Empiezas cada partida con dinero de más.',
           niveles: [
             // Iván, 02-12-2026: 3.000 / 6.000 / 9.000 € (antes 1.000 / 3.000 / 6.000).
-            { coste: 3, descripcion: 'Empiezas con 3.000 € más.', efecto: { dineroInicial: 3000 } },
-            { coste: 9, descripcion: 'Empiezas con 6.000 € más.', efecto: { dineroInicial: 6000 } },
-            { coste: 15, descripcion: 'Empiezas con 9.000 € más.', efecto: { dineroInicial: 9000 } }
+            { coste: 1, descripcion: 'Empiezas con 3.000 € más.', efecto: { dineroInicial: 3000 } },
+            { coste: 4, descripcion: 'Empiezas con 6.000 € más.', efecto: { dineroInicial: 6000 } },
+            { coste: 7, descripcion: 'Empiezas con 9.000 € más.', efecto: { dineroInicial: 9000 } }
           ] },
         { id: 'cocheNuevo', nombre: 'Coche a estrenar', grupo: 'arranque',
           descripcion: 'Tu primer coche sale de fábrica, a 0 km, en vez de usado.',
-          niveles: [{ coste: 3, efecto: { cocheNuevo: true } }] },
+          niveles: [{ coste: 1, efecto: { cocheNuevo: true } }] },
         { id: 'agenda', nombre: 'Agenda de contactos', grupo: 'arranque',
           // Iván, 02-12-2026: siempre, no solo los primeros. Con RRHH, sus
           // porcentajes sin los B (se reparten entre las demás).
           descripcion: 'Conoces a los mejores taxistas de Madrid: tus candidatos son siempre de categoría A o mejor, nunca B.',
-          niveles: [{ coste: 12, efecto: { candidatosMinimo: 'A' } }] },
+          niveles: [{ coste: 5, efecto: { candidatosMinimo: 'A' } }] },
         { id: 'veterano', nombre: 'Veterano', grupo: 'arranque',
           descripcion: 'Ganas más experiencia y llegas antes al siguiente reinicio.',
           niveles: [
-            { coste: 12, descripcion: 'Tu taxista gana un 25 % más de experiencia.', efecto: { experiencia: 1.25 } },
-            { coste: 18, descripcion: 'Tu taxista gana un 50 % más de experiencia.', efecto: { experiencia: 1.5 } }
+            { coste: 5, descripcion: 'Tu taxista gana un 25 % más de experiencia.', efecto: { experiencia: 1.25 } },
+            { coste: 8, descripcion: 'Tu taxista gana un 50 % más de experiencia.', efecto: { experiencia: 1.5 } }
           ] },
         { id: 'tesla', nombre: 'Tesla Model 3', grupo: 'gamas',
           descripcion: 'Podrás comprar Teslas (3.500 €) para tus licencias: eléctricos, la carga cuesta mucho menos que la gasolina, un 60 % menos de averías y un 20 % menos de cansancio.',
-          niveles: [{ coste: 15, efecto: { gama: 'tesla' } }] },
+          niveles: [{ coste: 7, efecto: { gama: 'tesla' } }] },
         { id: 'mercedes', nombre: 'Mercedes Clase S', grupo: 'gamas', requiere: 'tesla',
           descripcion: 'Podrás comprar Mercedes Clase S (5.000 €): más del doble de propinas y más generosas, un 55 % menos de clientes sin pagar y más carreras en Centro y Aeropuerto; gasta un 30 % más y sus reparaciones cuestan un 50 % más.',
-          niveles: [{ coste: 24, efecto: { gama: 'mercedes' } }] }
+          niveles: [{ coste: 10, efecto: { gama: 'mercedes' } }] }
       ]
     },
     // Iván, 03-12-2026: la primera carrera encadenada suma `primera` y cada

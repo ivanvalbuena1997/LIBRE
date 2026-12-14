@@ -301,3 +301,4 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 232. Tu taxista gana cualidades: cada vez que empiezas de cero eliges una entre tres al azar (las de los conductores, menos De hierro y Urraca), hasta tres; con tres, la nueva entra por una que eliges. Y una mejora nueva del personaje, Tarifa de la casa: cobras un 10, 25 o 50 % más en tus carreras (3, 6 y 10 puntos).
 233. Daniela, más fuerte: los demás conductores esperan un 20 % menos (antes un 15 %), se quedan 7 puntos menos de cada carrera (antes 6) y, si le equipas los Caramelos para clientes, no cobra su paga y sus chuches.
 234. Daniela ya no le baja a la mitad el ajuste de periodos anteriores a Paconi; sigue haciendo que se ponga malo la mitad.
+235. Las mejoras de tu personaje cuestan menos de la mitad: entre todas, 140 puntos de prestigio en vez de 319, así que llegando al nivel 7 las tienes todas en 5 reinicios (unas 22 horas en vez de unas 49).

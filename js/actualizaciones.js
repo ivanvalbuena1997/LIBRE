@@ -1073,6 +1073,10 @@
         {
           "n": 234,
           "texto": "Daniela ya no le baja a la mitad el ajuste de periodos anteriores a Paconi; sigue haciendo que se ponga malo la mitad."
+        },
+        {
+          "n": 235,
+          "texto": "Las mejoras de tu personaje cuestan menos de la mitad: entre todas, 140 puntos de prestigio en vez de 319, así que llegando al nivel 7 las tienes todas en 5 reinicios (unas 22 horas en vez de unas 49)."
         }
       ]
     }

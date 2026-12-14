@@ -712,7 +712,7 @@ nombra sin decir en qué archivo están: búscalas con grep.
   el fondo o Escape; barra y cifra al día en `actualizar`). La marca de la
   cabecera deja 124 px a la derecha para los dos botones. Mejoras del
   personaje (paso 3; versión 34): `config.personaje.mejoras` (grupo,
-  requiere y `niveles` con `coste` en puntos y efecto total; 319 puntos
+  requiere y `niveles` con `coste` en puntos y efecto total; 140 puntos (5 × 28: todo en 5 reinicios en el nivel 7; Iván, 14-12-2026)
   entre todas, hay una prueba) y `estado.personaje = { xp, puntos,
   mejoras: { id: nivel } }`. `modificadoresPersonaje()` las suma (racha,
   incognitoTu, rachaPaso y rachaCarreras (el del nivel), rachaReaccion, cansancio y espera solo tuyos en

@@ -64,3 +64,20 @@ a medir):
 La Tarifa de la casa no acorta los reinicios (la experiencia sale de las
 carreras, no del dinero), pero cada partida rinde más: se reinicia con 11–12
 licencias en vez de 8. Las cualidades ahorran cerca de una hora.
+
+## Todo en 5 reinicios (14-12-2026)
+
+Iván pide que tener todas las mejoras del personaje cueste 5 reinicios. En
+el nivel 7 cada partida da 28 puntos: 5 × 28 = 140. Los costes de antes
+(319 en total) × 0,44, redondeados (Fondo físico V y Mercedes, uno menos).
+`node tests/prestigio.js 4 <nivel>`:
+
+| Reinicia en | Reinicios | Tiempo total | 1.º | Último |
+| --- | --- | --- | --- | --- |
+| Nivel 7, antes (319 puntos) | 12 | ~49,5 h | ~6 h 15 min | ~3 h |
+| Nivel 5 | 10 | ~20 h | ~3 h 15 min | ~1 h 25 min |
+| Nivel 7 | 5 | ~22 h 20 min | ~6 h 15 min | ~3 h 30 min |
+| Nivel 9 | 4 | ~26 h 40 min | ~8 h 40 min | ~5 h |
+
+Reiniciar antes sigue sin compensar: en el nivel 5 se ahorran unas 2 h a
+cambio del doble de reinicios.
