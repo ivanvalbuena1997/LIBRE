@@ -127,6 +127,21 @@
   };
 
   /*
+   * Para probar el prestigio desde la consola: suma puntos de prestigio
+   * guardados (los que se gastan al empezar de cero, además de los de tu
+   * nivel; el botón sale desde el nivel 3).
+   *   Libre.darPuntosPrestigio(140)
+   */
+  Libre.darPuntosPrestigio = function (puntos) {
+    const n = Math.round(Number(puntos));
+    if (!isFinite(n)) return 'Pon una cantidad, por ejemplo Libre.darPuntosPrestigio(140)';
+    estado.personaje.puntos = Math.max(0, (estado.personaje.puntos || 0) + n);
+    guardar();
+    ui.dibujar(estado);
+    return 'Puntos guardados: ' + estado.personaje.puntos + ' (con los de tu nivel: ' + sim.puntosPrestigio(estado) + ')';
+  };
+
+  /*
    * Para probar los conductores ÚNICOS hasta que lleguen con los eventos:
    *   Libre.forzarUnico('paconi')   → sale el primero entre los candidatos
    */
