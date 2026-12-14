@@ -154,7 +154,7 @@ de tocar un sistema y cambia su apartado si lo cambias.
 - Para probar en la consola: `Libre.darDinero(n)`, `Libre.darExperiencia()`,
   `Libre.forzarEvento()`, `Libre.forzarEventoCliente()`,
   `Libre.forzarUnico()`, `Libre.darMejoraPersonaje()`,
-  `Libre.darPuntosPrestigio(n)`.
+  `Libre.darPuntosPrestigio(n)`, `Libre.darNivelPersonaje(n)`.
 
 ## Valores PROVISIONALES (falta el dato real)
 

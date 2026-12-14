@@ -142,6 +142,21 @@
   };
 
   /*
+   * Para probar el prestigio desde la consola: sube a tu personaje (no a
+   * un conductor) al nivel que digas, con la experiencia justa. Nunca baja.
+   *   Libre.darNivelPersonaje(3)
+   */
+  Libre.darNivelPersonaje = function (nivel) {
+    const n = Math.round(Number(nivel));
+    if (!(n > 0)) return 'Pon un nivel, por ejemplo Libre.darNivelPersonaje(3)';
+    const xp = sim.experienciaParaNivel(n);
+    if (estado.personaje.xp < xp) estado.personaje.xp = xp;
+    guardar();
+    ui.dibujar(estado);
+    return 'Tu personaje: nivel ' + sim.nivelPersonaje(estado).nivel;
+  };
+
+  /*
    * Para probar los conductores ÚNICOS hasta que lleguen con los eventos:
    *   Libre.forzarUnico('paconi')   → sale el primero entre los candidatos
    */
