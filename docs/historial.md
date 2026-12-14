@@ -302,3 +302,4 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 233. Daniela, más fuerte: los demás conductores esperan un 20 % menos (antes un 15 %), se quedan 7 puntos menos de cada carrera (antes 6) y, si le equipas los Caramelos para clientes, no cobra su paga y sus chuches.
 234. Daniela ya no le baja a la mitad el ajuste de periodos anteriores a Paconi; sigue haciendo que se ponga malo la mitad.
 235. Las mejoras de tu personaje cuestan menos de la mitad: entre todas, 140 puntos de prestigio en vez de 319, así que llegando al nivel 7 las tienes todas en 5 reinicios (unas 22 horas en vez de unas 49).
+236. Más baratas: Enchufe en los hoteles cuesta 900 € (antes 1.200) y Sacudir esterillas, 400 / 640 / 880 / 1.200 / 1.600 € (antes 450 / 720 / 990 / 1.350 / 1.800).

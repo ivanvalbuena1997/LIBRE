@@ -1077,6 +1077,10 @@
         {
           "n": 235,
           "texto": "Las mejoras de tu personaje cuestan menos de la mitad: entre todas, 140 puntos de prestigio en vez de 319, así que llegando al nivel 7 las tienes todas en 5 reinicios (unas 22 horas en vez de unas 49)."
+        },
+        {
+          "n": 236,
+          "texto": "Más baratas: Enchufe en los hoteles cuesta 900 € (antes 1.200) y Sacudir esterillas, 400 / 640 / 880 / 1.200 / 1.600 € (antes 450 / 720 / 990 / 1.350 / 1.800)."
         }
       ]
     }

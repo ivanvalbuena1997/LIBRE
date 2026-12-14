@@ -2229,8 +2229,9 @@
       },
       // ---- Rama: Ciudad y radio
       {
-        // Iván, 18-11-2026: los hoteles del centro te llaman. Equilibrio.
-        id: 'hoteles', nombre: 'Enchufe en los hoteles', rama: 'ciudad', precio: 1200,
+        // Iván, 18-11-2026: los hoteles del centro te llaman. Equilibrio:
+        // 1.200 € hasta el 14-12-2026, 900 desde entonces (Iván).
+        id: 'hoteles', nombre: 'Enchufe en los hoteles', rama: 'ciudad', precio: 900,
         descripcion: 'Los conserjes de los hoteles del centro te llaman cuando tienen un cliente: un 25 % menos de tiempo buscando en el Centro.',
         efecto: { busqueda: 0.75, soloZona: 'centro' }
       },
@@ -2420,14 +2421,16 @@
       // ---- Rama: Conductores y jornada (Incógnito al volante pasó a las
       // mejoras de tu personaje el 24-11-2026: personaje.mejoras).
       {
+        // Equilibrio: 450 / 720 / 990 / 1.350 / 1.800 € hasta el 14-12-2026;
+        // Iván pidió 400 el primero y algo menos los demás (unos ×0,89).
         id: 'esterillas', nombre: 'Sacudir esterillas', rama: 'jornada',
         descripcion: 'Al acabar su turno, cada conductor sacude las esterillas y encuentra unas monedas.',
         niveles: [
-          { precio: 450, descripcion: 'De 0,50 a 2 € por turno.', efecto: { monedasMin: 0.5, monedasMax: 2 } },
-          { precio: 720, descripcion: 'De 1 a 3 € por turno.', efecto: { monedasMin: 1, monedasMax: 3 } },
-          { precio: 990, descripcion: 'De 1,50 a 4,50 € por turno.', efecto: { monedasMin: 1.5, monedasMax: 4.5 } },
-          { precio: 1350, descripcion: 'De 2 a 6 € por turno.', efecto: { monedasMin: 2, monedasMax: 6 } },
-          { precio: 1800, descripcion: 'De 3 a 8 € por turno.', efecto: { monedasMin: 3, monedasMax: 8 } }
+          { precio: 400, descripcion: 'De 0,50 a 2 € por turno.', efecto: { monedasMin: 0.5, monedasMax: 2 } },
+          { precio: 640, descripcion: 'De 1 a 3 € por turno.', efecto: { monedasMin: 1, monedasMax: 3 } },
+          { precio: 880, descripcion: 'De 1,50 a 4,50 € por turno.', efecto: { monedasMin: 1.5, monedasMax: 4.5 } },
+          { precio: 1200, descripcion: 'De 2 a 6 € por turno.', efecto: { monedasMin: 2, monedasMax: 6 } },
+          { precio: 1600, descripcion: 'De 3 a 8 € por turno.', efecto: { monedasMin: 3, monedasMax: 8 } }
         ]
       },
       {
