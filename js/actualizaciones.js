@@ -1089,6 +1089,10 @@
         {
           "n": 238,
           "texto": "Sacudir esterillas da más en cada nivel: 0,50–2 / 1,50–3,50 / 2,50–5,50 / 3,50–8 / 5–13 € por turno (antes, del nivel 2 al 5, 1–3 / 1,50–4,50 / 2–6 / 3–8 €)."
+        },
+        {
+          "n": 239,
+          "texto": "En el Equipo de la flota del Almacén, cada conductor lleva en la cara su categoría y su nivel, como en Conductores, y salen de mejor a peor: primero los ÚNICOS, luego por categoría y, dentro de cada una, por nivel."
         }
       ]
     }

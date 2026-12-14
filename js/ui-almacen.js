@@ -328,7 +328,13 @@
       });
     });
     (estado.reserva || []).forEach(function (t, i) { lista.push({ t, lic: 'reserva', turno: String(i), donde: 'Reserva' }); });
-    return lista;
+    // De mejor a peor (Iván, 14-12-2026): los ÚNICOS, luego por categoría y,
+    // dentro de cada una, por nivel; a igualdad, como estaban.
+    const orden = Libre.config.categorias.map(function (c) { return c.id; });
+    function rango(t) { return t.unico ? orden.length : orden.indexOf(t.categoria); }
+    return lista.map(function (x, i) { return { x, i }; }).sort(function (a, b) {
+      return (rango(b.x.t) - rango(a.x.t)) || (Libre.sim.nivelConductor(b.x.t) - Libre.sim.nivelConductor(a.x.t)) || (a.i - b.i);
+    }).map(function (y) { return y.x; });
   }
   function htmlFilaEquipo(estado, x) {
     const t = x.t;
@@ -350,7 +356,9 @@
     for (let n = nivel + 1; n <= tabla.length && casillas.length < tabla[tabla.length - 1]; n++) {
       if (tabla[n - 1] > tabla[n - 2]) casillas.push('<span class="equipo-hueco equipo-hueco--cerrado">Nivel ' + n + '</span>');
     }
-    return '<li class="equipo-fila"><span class="equipo-cara retrato">' + Libre.retratos.svg(Libre.sim.caraDe(t)) + '</span>' +
+    // Con la insignia de categoría y el nivel, como en Conductores (Iván, 14-12-2026).
+    return '<li class="equipo-fila"><span class="cara-foto equipo-cara"><span class="retrato">' + Libre.retratos.svg(Libre.sim.caraDe(t)) + '</span>' +
+      ui.htmlCirculos(t) + '</span>' +
       '<span class="equipo-quien"><strong>' + ui.esc(t.nombre) + '</strong><small>Nivel ' + nivel + ' · ' + ui.esc(x.donde) + '</small></span>' +
       '<span class="equipo-huecos">' + casillas.join('') + '</span></li>';
   }

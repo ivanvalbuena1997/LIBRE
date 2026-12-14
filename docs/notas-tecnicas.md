@@ -210,7 +210,7 @@ nombra sin decir en qué archivo están: búscalas con grep.
   (×2) en `modificadores()`: multiplica la experiencia de tu personaje por
   cada carrera de un conductor (`terminarCarreraConductor()`). La
   migración 47 → 48 da `reunionLunes` a quien tenía `todoRiesgo`.
-- Equipo de la flota (Iván, 03-12-2026; `ui-almacen.js`): `htmlEquipo()`
+- Equipo de la flota (Iván, 03-12-2026; `ui-almacen.js`; orden y cara con `ui.htmlCirculos()` del 14-12-2026): `conductoresDelEquipo()` los ordena de mejor a peor (ÚNICOS, categoría, nivel); `htmlEquipo()`
   (desplegable; `ui.equipoAbierto`, localStorage `libre-equipo-flota`,
   `data-equipo-flota`) y `htmlHojaElegirObjeto()` (`ui.equipoEligiendo` =
   'licencia|turno', `data-equipo-elegir`, `data-cerrar-equipo-elegir`,
