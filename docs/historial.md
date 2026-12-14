@@ -304,3 +304,4 @@ Todas las actualizaciones del juego, numeradas (las pequeñas, agrupadas). Es el
 235. Las mejoras de tu personaje cuestan menos de la mitad: entre todas, 140 puntos de prestigio en vez de 319, así que llegando al nivel 7 las tienes todas en 5 reinicios (unas 22 horas en vez de unas 49).
 236. Más baratas: Enchufe en los hoteles cuesta 900 € (antes 1.200) y Sacudir esterillas, 400 / 640 / 880 / 1.200 / 1.600 € (antes 450 / 720 / 990 / 1.350 / 1.800).
 237. Más baratas: Emisora de radio-taxi, 1.400 € (antes 1.800); Parada en Atocha y Chamartín, 1.900 € (antes 2.200); Acreditación de Barajas, 2.300 € (antes 2.600), y Parada junto a las salas de fiesta, 2.600 € (antes 2.700).
+238. Sacudir esterillas da más en cada nivel: 0,50–2 / 1,50–3,50 / 2,50–5,50 / 3,50–8 / 5–13 € por turno (antes, del nivel 2 al 5, 1–3 / 1,50–4,50 / 2–6 / 3–8 €).

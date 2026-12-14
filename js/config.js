@@ -2423,14 +2423,16 @@
       {
         // Equilibrio: 450 / 720 / 990 / 1.350 / 1.800 € hasta el 14-12-2026;
         // Iván pidió 400 el primero y algo menos los demás (unos ×0,89).
+        // Monedas (Iván, 14-12-2026): cada nivel sube más que el anterior;
+        // antes 1–3, 1,50–4,50, 2–6 y 3–8 € del nivel 2 al 5.
         id: 'esterillas', nombre: 'Sacudir esterillas', rama: 'jornada',
         descripcion: 'Al acabar su turno, cada conductor sacude las esterillas y encuentra unas monedas.',
         niveles: [
           { precio: 400, descripcion: 'De 0,50 a 2 € por turno.', efecto: { monedasMin: 0.5, monedasMax: 2 } },
-          { precio: 640, descripcion: 'De 1 a 3 € por turno.', efecto: { monedasMin: 1, monedasMax: 3 } },
-          { precio: 880, descripcion: 'De 1,50 a 4,50 € por turno.', efecto: { monedasMin: 1.5, monedasMax: 4.5 } },
-          { precio: 1200, descripcion: 'De 2 a 6 € por turno.', efecto: { monedasMin: 2, monedasMax: 6 } },
-          { precio: 1600, descripcion: 'De 3 a 8 € por turno.', efecto: { monedasMin: 3, monedasMax: 8 } }
+          { precio: 640, descripcion: 'De 1,50 a 3,50 € por turno.', efecto: { monedasMin: 1.5, monedasMax: 3.5 } },
+          { precio: 880, descripcion: 'De 2,50 a 5,50 € por turno.', efecto: { monedasMin: 2.5, monedasMax: 5.5 } },
+          { precio: 1200, descripcion: 'De 3,50 a 8 € por turno.', efecto: { monedasMin: 3.5, monedasMax: 8 } },
+          { precio: 1600, descripcion: 'De 5 a 13 € por turno.', efecto: { monedasMin: 5, monedasMax: 13 } }
         ]
       },
       {

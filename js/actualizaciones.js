@@ -1085,6 +1085,10 @@
         {
           "n": 237,
           "texto": "Más baratas: Emisora de radio-taxi, 1.400 € (antes 1.800); Parada en Atocha y Chamartín, 1.900 € (antes 2.200); Acreditación de Barajas, 2.300 € (antes 2.600), y Parada junto a las salas de fiesta, 2.600 € (antes 2.700)."
+        },
+        {
+          "n": 238,
+          "texto": "Sacudir esterillas da más en cada nivel: 0,50–2 / 1,50–3,50 / 2,50–5,50 / 3,50–8 / 5–13 € por turno (antes, del nivel 2 al 5, 1–3 / 1,50–4,50 / 2–6 / 3–8 €)."
         }
       ]
     }

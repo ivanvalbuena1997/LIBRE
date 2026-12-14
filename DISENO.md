@@ -484,7 +484,7 @@ Cinco ramas, y cada una es una cadena (Iván, 18-11-2026): solo la primera no pi
 
 | Mejora | Precio | Efecto |
 | --- | --- | --- |
-| Sacudir esterillas (5 niveles) | 400 / 640 / 880 / 1.200 / 1.600 € (450 / 720 / 990 / 1.350 / 1.800 hasta el 14-12-2026) | Cada conductor encuentra de 0,50–2 € a 3–8 € al acabar su turno |
+| Sacudir esterillas (5 niveles) | 400 / 640 / 880 / 1.200 / 1.600 € (450 / 720 / 990 / 1.350 / 1.800 hasta el 14-12-2026) | Cada conductor encuentra, al acabar su turno, 0,50–2 / 1,50–3,50 / 2,50–5,50 / 3,50–8 / 5–13 € (antes, del nivel 2 al 5: 1–3 / 1,50–4,50 / 2–6 / 3–8 €; Iván, 14-12-2026) |
 | Jornada larga (5 niveles) | 500 / 700 / 1.000 / 1.400 / 1.900 € | El día dura 10, 20, 30, 45 y 60 s más |
 | Taquillas (6 niveles) | 600 / 1.800 / 4.500 / 15.000 / 40.000 / 100.000 € | Almacén de 20, 30, 40, 60, 80 y 100 objetos (los tres últimos, desde el 29-11-2026) |
 | Máquina de café en la cochera (2 niveles) | 2.200 / 3.300 € | Cansancio (23-11-2026): descansos un 22 % y luego un 38 % más cortos (unos 23 y 18,5 min; Iván subió 5 puntos cada nivel el mismo día, antes 25 y 20 min) para toda la flota, tú incluido. Va entre las Taquillas y RRHH (al final de la rama costaría más de 25.000 €), así que RRHH la pide antes |
